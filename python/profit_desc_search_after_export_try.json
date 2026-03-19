@@ -1,0 +1,30 @@
+[
+  {
+    "text": "Indicadores",
+    "name": "Indicadores",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L186, T36, R214, B64)"
+  },
+  {
+    "text": "Aplicar em todos os layouts do ativo",
+    "name": "Aplicar em todos os layouts do ativo",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1879, T285, R1918, B313)"
+  },
+  {
+    "text": "Importar/Exportar",
+    "name": "Importar/Exportar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L233, T106, R262, B134)"
+  },
+  {
+    "text": "Importar/Exportar",
+    "name": "Importar/Exportar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L668, T394, R697, B422)"
+  }
+]

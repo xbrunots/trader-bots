@@ -1,0 +1,110 @@
+// ============================================================
+// START DAY
+// ------------------------------------------------------------
+// VERSAO DO DOCUMENTO: 1.1.0
+// ULTIMA ALTERACAO: 2026-03-18 15:50:00 -03:00
+// ------------------------------------------------------------
+// LOGICA SOBERANA:
+// 1. Compara o fechamento/preco atual do ativo do grafico com um
+//    ativo auxiliar declarado em multi-asset.
+// 2. Entre 08:59 e 09:02 inclusive:
+//    - compra se o fechamento do ativo auxiliar estiver maior
+//      que o fechamento do ativo do grafico
+//    - vende se o fechamento do ativo auxiliar estiver menor
+//      que o fechamento do ativo do grafico
+// 3. Enquanto nao houver posicao nem ordem pendente, envia uma
+//    ordem limite agressiva equivalente a mercado dentro da janela.
+// 4. Escreve COMPRA ou VENDA no grafico conforme a indicacao.
+// 5. Apos a primeira posicao abrir, nao opera mais no dia.
+// 6. Zera e cancela pendencias no fim do dia.
+//
+// OBSERVACAO IMPORTANTE:
+// O multi-asset da NTSL foi implementado via const Asset("INDJ26", feedBMF),
+// conforme o manual oficial. Se quiser trocar o ativo de comparacao,
+// ajuste a linha const abaixo.
+// ============================================================
+
+const
+  ATIVO_REFERENCIA = Asset("INDJ26", feedBMF);
+
+input
+  TickerReferenciaInfo("INDJ26");   // informativo: ajuste tambem na linha const
+  HoraInicioLeilao(859);
+  HoraFimLeilao(902);
+  OffsetEnvioAgressivo(2000);
+  HoraZeragem(1745);
+
+var
+  horarioLeilao         : Boolean;
+  entradaFeitaHoje      : Boolean;
+  diaControle           : Integer;
+  precoAtual            : Real;
+  precoReferencia       : Real;
+  precoEnvio            : Real;
+  sinalCompra           : Boolean;
+  sinalVenda            : Boolean;
+
+inicio
+
+  se (diaControle <> Date) entao
+  inicio
+    diaControle := Date;
+    entradaFeitaHoje := False;
+  fim;
+
+  precoAtual := Close;
+  precoReferencia := ATIVO_REFERENCIA.close;
+  horarioLeilao := (Time >= HoraInicioLeilao) e (Time <= HoraFimLeilao);
+  sinalCompra := precoReferencia >= precoAtual;
+  sinalVenda := not sinalCompra;
+  precoEnvio := 0;
+
+  se HasPosition entao
+    entradaFeitaHoje := True;
+
+  se (Time >= HoraZeragem) entao
+  inicio
+    se HasPendingOrders entao
+      CancelPendingOrders;
+
+    se HasPosition entao
+      ClosePosition;
+  fim
+  senao
+  inicio
+    se horarioLeilao entao
+    inicio
+      se sinalCompra entao
+      inicio
+        precoEnvio := Close + OffsetEnvioAgressivo;
+        PlotText("COMPRA", clLime, 0, 10);
+        PaintBar(clLime);
+      fim
+      senao se sinalVenda entao
+      inicio
+        precoEnvio := Close - OffsetEnvioAgressivo;
+        PlotText("VENDA", clRed, 2, 10);
+        PaintBar(clRed);
+      fim;
+    fim;
+
+    se horarioLeilao e (not entradaFeitaHoje) e (not HasPosition) entao
+    inicio
+      se sinalCompra  entao
+      inicio
+        se (not HasPendingOrders) entao
+          BuyLimit(precoEnvio);
+      fim
+      senao se sinalVenda  entao
+      inicio
+        se (not HasPendingOrders) entao
+          SellShortLimit(precoEnvio);
+      fim;
+    fim;
+  fim;
+
+  Plot(precoReferencia);
+  Plot2(precoAtual);
+  Plot3(precoEnvio);
+
+fim;

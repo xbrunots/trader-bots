@@ -1,0 +1,138 @@
+// ============================================================
+// RENKONATOR
+// ------------------------------------------------------------
+// VERSAO DO DOCUMENTO: 1.0.0
+// ULTIMA ALTERACAO: 2026-03-17 16:20:00 -03:00
+// ------------------------------------------------------------
+// ROBO PARA USO EM GRAFICO RENKO 11R.
+//
+// LOGICA SOBERANA:
+// 1. Aguarda o fechamento do primeiro tijolo de reversao.
+// 2. Compra quando o candle-sinal fechado for de alta e o
+//    candle anterior for de baixa.
+// 3. Venda quando o candle-sinal fechado for de baixa e o
+//    candle anterior for de alta.
+// 4. Para compra, abertura e fechamento do candle-sinal
+//    precisam estar acima da WK_MEDIA de 9.
+// 5. Para venda, abertura e fechamento do candle-sinal
+//    precisam estar abaixo da WK_MEDIA de 9.
+// 6. A entrada ocorre no primeiro tick do proximo candle.
+// 7. O alvo e de 30 pontos.
+// 8. O stop loss usa a WK_MEDIA de 9 como referencia dinamica.
+// ============================================================
+
+input
+  RenkoEsperado(11);             // Informativo: aplicar em grafico Renko 11R
+  PeriodoWKMedia(9);
+  AlvoScalp(30);
+  HoraInicio(900);
+  HoraFim(1745);
+
+var
+  horarioOk            : Boolean;
+  forcandoSaida        : Boolean;
+  sinalCompra          : Boolean;
+  sinalVenda           : Boolean;
+  sinalCompraFechado   : Boolean;
+  sinalVendaFechado    : Boolean;
+
+  precoAtual           : Real;
+  wkMedia9             : Real;
+  pontosAbertos        : Real;
+
+inicio
+
+  precoAtual := Close;
+  wkMedia9 := MediaExp(PeriodoWKMedia, Close);
+  horarioOk := (Time >= HoraInicio) e (Time < HoraFim);
+
+  se (CurrentBar <= (PeriodoWKMedia + 2)) entao
+  inicio
+    Plot(wkMedia9);
+  fim
+  senao
+  inicio
+    sinalCompraFechado :=
+      (Close[1] > Open[1]) e
+      (Close[2] < Open[2]) e
+      (Open[1] > wkMedia9[1]) e
+      (Close[1] > wkMedia9[1]);
+
+    sinalVendaFechado :=
+      (Close[1] < Open[1]) e
+      (Close[2] > Open[2]) e
+      (Open[1] < wkMedia9[1]) e
+      (Close[1] < wkMedia9[1]);
+
+    sinalCompra := horarioOk e sinalCompraFechado;
+    sinalVenda := horarioOk e sinalVendaFechado;
+
+    se (not horarioOk) entao
+    inicio
+      se HasPendingOrders entao
+        CancelPendingOrders;
+
+      se HasPosition entao
+        ClosePosition;
+
+      forcandoSaida := False;
+    fim
+    senao
+    inicio
+      se (not HasPosition) entao
+      inicio
+        forcandoSaida := False;
+
+        se HasPendingOrders entao
+          CancelPendingOrders;
+
+        se sinalCompra e (not sinalVenda) entao
+        inicio
+          BuyAtMarket;
+          PlotText("RC", clLime, 0, 8);
+          PaintBar(clLime);
+        fim
+        senao se sinalVenda e (not sinalCompra) entao
+        inicio
+          SellShortAtMarket;
+          PlotText("RV", clRed, 2, 8);
+          PaintBar(clRed);
+        fim;
+      fim;
+
+      se IsBought entao
+      inicio
+        pontosAbertos := precoAtual - BuyPrice;
+
+        se forcandoSaida ou (pontosAbertos >= AlvoScalp) ou (precoAtual <= wkMedia9) entao
+        inicio
+          se HasPendingOrders entao
+            CancelPendingOrders;
+
+          SellToCoverAtMarket;
+          forcandoSaida := True;
+        fim;
+      fim
+      senao se IsSold entao
+      inicio
+        pontosAbertos := SellPrice - precoAtual;
+
+        se forcandoSaida ou (pontosAbertos >= AlvoScalp) ou (precoAtual >= wkMedia9) entao
+        inicio
+          se HasPendingOrders entao
+            CancelPendingOrders;
+
+          BuyToCoverAtMarket;
+          forcandoSaida := True;
+        fim;
+      fim
+      senao
+      inicio
+        forcandoSaida := False;
+      fim;
+    fim;
+
+    Plot(wkMedia9);
+  fim;
+
+fim;

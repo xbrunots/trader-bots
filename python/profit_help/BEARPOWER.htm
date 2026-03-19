@@ -1,0 +1,37 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Indicador BearPower</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+</head>
+
+<body>
+ <p style="text-align:left"><a href="Intro.htm">Home</a> &gt; Indicador BearPower</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Indicador BearPower</h1>
+<p>O indicador BearPower ou indicador Bear Power, retorna o valor do tipo 
+ <b>Float</b>, de acordo com o período, o período da média e o tipo de 
+ média desejados.</p>
+<h3>Sintaxe</h3>
+<p><b>BearPower(Periodo, Periodo da média, Tipo de Médias).</b></p>
+<h3>Parâmetros</h3>
+<ul>
+	<li><p><b>Período:</b> Período utilizado no momento do cálculo do indicador;</p></li>
+	<li><p><b>Período da média:</b> Período utilizado no momento do cálculo 
+	 da média utilizada no indicador.</p></li>
+	<li><p><b>Tipo de Média:</b> Determina o tipo da média utilizada, onde 
+	 &quot;<b>0</b>&quot; é <b>A</b>ritmética, &quot;<b>1</b>&quot; é <b>Exponencial</b>, 
+	 &quot;<b>2</b>&quot; é <b>Welles Wilder</b> e &quot;<b>3</b>&quot; 
+	 é <b>Ponderada</b>; </p></li>
+</ul>
+<h3>Exemplo</h3>
+<p>A variável nBear do tipo <b>Float</b> irá receber o valor do indicador 
+ <b>BearPower</b> no período de &quot;<b>21</b>&quot;, período da média 
+ de &quot;<b>9</b>&quot; e tipo <b>Welles Wilder</b>.</p>
+<p><b>nBear := BearPower(21,9,2).</b></p>
+</body>
+</html>

@@ -1,0 +1,287 @@
+// ============================================================
+// START DAY
+// ------------------------------------------------------------
+// VERSAO DO DOCUMENTO: 1.2.1
+// ULTIMA ALTERACAO: 2026-03-18 16:36:00 -03:00
+// ------------------------------------------------------------
+// LOGICA SOBERANA:
+// 1. Compara o preco atual do ativo do grafico com o preco atual
+//    do ativo auxiliar declarado em multi-asset.
+// 2. Procura um gap relevante entre os dois ativos.
+// 3. Se o gap for maior que 100 pontos, assume que o precoAtual
+//    tende a buscar o ATIVO_REFERENCIA.
+// 4. Usa filtros avancados como reforco do contexto:
+//    EMA do gap, volume acima da media, agressao e VWAP/HMA.
+// 5. O gatilho principal de entrada continua sendo o gap minimo.
+// 6. Faz apenas um scalp por dia, com alvo e stop configuraveis.
+// 6. Cancela pendencias se o sinal perder validade antes da execucao.
+// 7. Zera e cancela pendencias no fim do dia.
+//
+// OBSERVACAO IMPORTANTE:
+// O multi-asset da NTSL foi implementado via const Asset("INDJ26", feedBMF),
+// conforme o manual oficial. Se quiser trocar o ativo de comparacao,
+// ajuste a linha const abaixo.
+// ============================================================
+
+const
+  ATIVO_REFERENCIA = Asset("INDJ26", feedBMF);
+
+input
+  TickerReferenciaInfo("INDJ26");   // informativo: ajuste tambem na linha const
+  HoraInicioLeilao(859);            // legado: ignorado
+  HoraInicioOperacao(859);
+  HoraFimLeilao(902);               // legado: ignorado
+  HoraZeragem(1745);
+  GapMinimo(100);
+  GapFechamento(20);
+  AlvoScalp(50);
+  StopScalp(200);
+  OffsetEnvioAgressivo(2000);
+  PeriodoEMAGap(9);
+  PeriodoMediaVolume(20);
+  FatorVolumeMinimo(1.00);
+  PeriodoHMACurta(9);
+  PeriodoHMALonga(21);
+
+var
+  horarioOperacao       : Boolean;
+  entradaFeitaHoje      : Boolean;
+  diaControle           : Integer;
+  precoAtual            : Real;
+  precoReferencia       : Real;
+  precoEnvio            : Real;
+  gapAtual              : Real;
+  gapAbs                : Real;
+  gapMedio              : Real;
+  volumeMedio           : Real;
+  agressaoCompra        : Real;
+  agressaoVenda         : Real;
+  vwapAtual             : Real;
+  hmaCurta              : Real;
+  hmaLonga              : Real;
+  alvoAtual             : Real;
+  stopAtual             : Real;
+  pontosAbertos         : Real;
+  sinalCompra           : Boolean;
+  sinalVenda            : Boolean;
+  compraGapOk           : Boolean;
+  vendaGapOk            : Boolean;
+  volumeOk              : Boolean;
+  contextoCompraOk      : Boolean;
+  contextoVendaOk       : Boolean;
+  confirmacoesCompra    : Integer;
+  confirmacoesVenda     : Integer;
+  ladoDesejado          : Integer;
+  ladoPendente          : Integer;
+  forcandoSaida         : Boolean;
+
+inicio
+
+  se (diaControle <> Date) entao
+  inicio
+    diaControle := Date;
+    entradaFeitaHoje := False;
+    ladoPendente := 0;
+    forcandoSaida := False;
+  fim;
+
+  precoAtual := Close;
+  precoReferencia := ATIVO_REFERENCIA.close;
+  horarioOperacao := (Time >= HoraInicioOperacao) e (Time < HoraZeragem);
+  precoEnvio := 0;
+
+  gapAtual := (precoReferencia - precoAtual);
+  gapAbs := Abs(gapAtual);
+  gapMedio := MediaExp(PeriodoEMAGap, gapAbs);
+  volumeMedio := MediaExp(PeriodoMediaVolume, Volume);
+  agressaoCompra := AgressionVolBuy;
+  agressaoVenda := AgressionVolSell;
+  vwapAtual := VWAP(1);
+  hmaCurta := HullMovingAverage(PeriodoHMACurta);
+  hmaLonga := HullMovingAverage(PeriodoHMALonga);
+
+  volumeOk := (Volume >= (volumeMedio * FatorVolumeMinimo));
+
+  contextoCompraOk :=
+    (Close <= vwapAtual) e
+    (hmaCurta >= hmaLonga) e
+    (agressaoCompra >= agressaoVenda);
+
+  contextoVendaOk :=
+    (Close >= vwapAtual) e
+    (hmaCurta <= hmaLonga) e
+    (agressaoVenda >= agressaoCompra);
+
+  confirmacoesCompra := 0;
+  confirmacoesVenda := 0;
+
+  se (gapAbs >= gapMedio) entao
+  inicio
+    confirmacoesCompra := confirmacoesCompra + 1;
+    confirmacoesVenda := confirmacoesVenda + 1;
+  fim;
+
+  se volumeOk entao
+  inicio
+    confirmacoesCompra := confirmacoesCompra + 1;
+    confirmacoesVenda := confirmacoesVenda + 1;
+  fim;
+
+  se contextoCompraOk entao
+    confirmacoesCompra := confirmacoesCompra + 1;
+
+  se contextoVendaOk entao
+    confirmacoesVenda := confirmacoesVenda + 1;
+
+  compraGapOk := (gapAtual >= GapMinimo);
+  vendaGapOk := (gapAtual <= (-GapMinimo));
+
+  se compraGapOk entao
+    ladoDesejado := 1
+  senao se vendaGapOk entao
+    ladoDesejado := -1
+  senao se ladoPendente <> 0 entao
+    ladoDesejado := ladoPendente
+  senao
+    ladoDesejado := 0;
+
+  sinalCompra := (ladoDesejado = 1);
+  sinalVenda := (ladoDesejado = -1);
+
+  se HasPosition entao
+    entradaFeitaHoje := True;
+
+  se (not HasPendingOrders) e (not HasPosition) entao
+    ladoPendente := 0;
+
+  se (Time >= HoraZeragem) entao
+  inicio
+    se HasPendingOrders entao
+      CancelPendingOrders;
+
+    se HasPosition entao
+      ClosePosition;
+  fim
+  senao
+  inicio
+    se horarioOperacao entao
+    inicio
+      se sinalCompra entao
+      inicio
+        precoEnvio := Close + OffsetEnvioAgressivo;
+        se (confirmacoesCompra >= 3) entao
+          PlotText("COMPRA GAP+", clLime, 0, 10)
+        senao
+          PlotText("COMPRA GAP", clGreen, 0, 10);
+        PaintBar(clLime);
+      fim
+      senao se sinalVenda entao
+      inicio
+        precoEnvio := Close - OffsetEnvioAgressivo;
+        se (confirmacoesVenda >= 3) entao
+          PlotText("VENDA GAP+", clRed, 2, 10)
+        senao
+          PlotText("VENDA GAP", clMaroon, 2, 10);
+        PaintBar(clRed);
+      fim;
+    fim;
+
+    se horarioOperacao e (not entradaFeitaHoje) e (not HasPosition) entao
+    inicio
+      se HasPendingOrders e (ladoPendente <> ladoDesejado) entao
+      inicio
+        CancelPendingOrders;
+        ladoPendente := 0;
+      fim;
+
+      se HasPendingOrders e (ladoDesejado = 0) entao
+      inicio
+        CancelPendingOrders;
+        ladoPendente := 0;
+      fim;
+
+      se sinalCompra entao
+      inicio
+        se (not HasPendingOrders) entao
+        inicio
+          BuyLimit(precoEnvio);
+          ladoPendente := 1;
+        fim;
+      fim
+      senao se sinalVenda entao
+      inicio
+        se (not HasPendingOrders) entao
+        inicio
+          SellShortLimit(precoEnvio);
+          ladoPendente := -1;
+        fim;
+      fim;
+    fim;
+
+    se IsBought entao
+    inicio
+      alvoAtual := BuyPrice + AlvoScalp;
+      stopAtual := BuyPrice - StopScalp;
+
+      se (MinPriceIncrement > 0) entao
+      inicio
+        alvoAtual := Round(alvoAtual / MinPriceIncrement) * MinPriceIncrement;
+        stopAtual := Round(stopAtual / MinPriceIncrement) * MinPriceIncrement;
+      fim;
+
+      SellToCoverLimit(alvoAtual);
+      SellToCoverStop(stopAtual, stopAtual - MinPriceIncrement);
+
+      pontosAbertos := (precoAtual - BuyPrice);
+
+      se forcandoSaida ou
+         (pontosAbertos >= AlvoScalp) ou
+         (pontosAbertos <= (-StopScalp)) ou
+         (gapAtual <= GapFechamento) ou
+         vendaGapOk entao
+      inicio
+        se HasPendingOrders entao
+          CancelPendingOrders;
+
+        SellToCoverAtMarket;
+        forcandoSaida := True;
+      fim;
+    fim
+    senao se IsSold entao
+    inicio
+      alvoAtual := SellPrice - AlvoScalp;
+      stopAtual := SellPrice + StopScalp;
+
+      se (MinPriceIncrement > 0) entao
+      inicio
+        alvoAtual := Round(alvoAtual / MinPriceIncrement) * MinPriceIncrement;
+        stopAtual := Round(stopAtual / MinPriceIncrement) * MinPriceIncrement;
+      fim;
+
+      BuyToCoverLimit(alvoAtual);
+      BuyToCoverStop(stopAtual, stopAtual + MinPriceIncrement);
+
+      pontosAbertos := (SellPrice - precoAtual);
+
+      se forcandoSaida ou
+         (pontosAbertos >= AlvoScalp) ou
+         (pontosAbertos <= (-StopScalp)) ou
+         (gapAtual >= (-GapFechamento)) ou
+         compraGapOk entao
+      inicio
+        se HasPendingOrders entao
+          CancelPendingOrders;
+
+        BuyToCoverAtMarket;
+        forcandoSaida := True;
+      fim;
+    fim
+    senao
+      forcandoSaida := False;
+  fim;
+
+  Plot(precoReferencia);
+  Plot2(precoAtual);
+  Plot3(precoEnvio);
+
+fim;

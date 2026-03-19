@@ -1,0 +1,36 @@
+{
+  "asset": "WINJ26",
+  "contracts": 1,
+  "poll_interval_ms": 120,
+  "dry_run": false,
+  "target_points": 20.0,
+  "stop_points": 15.0,
+  "breakeven_trigger": 9.0,
+  "breakeven_offset": 1.0,
+  "trailing_trigger": 14.0,
+  "trailing_distance": 6.0,
+  "time_stop_ms": 2500,
+  "min_progress_points": 4.0,
+  "max_daily_loss": -9999.0,
+  "max_consecutive_losses": 999,
+  "engine_profile": "absorption",
+  "min_signal_score": 4,
+  "telemetry_interval_ms": 1200,
+  "source_priority": [
+    "rtd_excel",
+    "dde"
+  ],
+  "indicator_ids": {
+    "aggr_balance": 103,
+    "aggr_buy": 98,
+    "aggr_sell": 89
+  },
+  "strategy_toggles": {
+    "dom_imbalance": true,
+    "liquidity_pull": true,
+    "absorption_reversal": true,
+    "momentum_breakout": true,
+    "vwap_reversion": true
+  },
+  "calibration_file": "S:\\jocksoft\\profit\\superdom_ui_calibration.json"
+}

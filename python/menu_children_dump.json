@@ -1,0 +1,156 @@
+[
+  {
+    "text": "ProfitUltra - Teste",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "ProfitUltra - Teste",
+    "auto_id": ""
+  },
+  {
+    "text": "ToggleToolbarMode",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "ToggleToolbarMode",
+    "auto_id": ""
+  },
+  {
+    "text": "TRIAL",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "TRIAL",
+    "auto_id": ""
+  },
+  {
+    "text": "ULTRA",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "ULTRA",
+    "auto_id": ""
+  },
+  {
+    "text": "Arquivo",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Arquivo",
+    "auto_id": ""
+  },
+  {
+    "text": "Gráfico",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Gráfico",
+    "auto_id": ""
+  },
+  {
+    "text": "Exibir",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Exibir",
+    "auto_id": ""
+  },
+  {
+    "text": "Estudos",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Estudos",
+    "auto_id": ""
+  },
+  {
+    "text": "Ferramentas",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Ferramentas",
+    "auto_id": ""
+  },
+  {
+    "text": "Opções",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Opções",
+    "auto_id": ""
+  },
+  {
+    "text": "Negociação",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Negociação",
+    "auto_id": ""
+  },
+  {
+    "text": "Notícias",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Notícias",
+    "auto_id": ""
+  },
+  {
+    "text": "Estratégias",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Estratégias",
+    "auto_id": ""
+  },
+  {
+    "text": "Copy Invest",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Copy Invest",
+    "auto_id": ""
+  },
+  {
+    "text": "Tape Reading",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Tape Reading",
+    "auto_id": ""
+  },
+  {
+    "text": "Cotações",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Cotações",
+    "auto_id": ""
+  },
+  {
+    "text": "Workspaces",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Workspaces",
+    "auto_id": ""
+  },
+  {
+    "text": "Janela",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Janela",
+    "auto_id": ""
+  },
+  {
+    "text": "Aprenda",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Aprenda",
+    "auto_id": ""
+  },
+  {
+    "text": "Ajuda",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Ajuda",
+    "auto_id": ""
+  },
+  {
+    "text": "Buscar",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Buscar",
+    "auto_id": ""
+  },
+  {
+    "text": "Compartilhar",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "name": "Compartilhar",
+    "auto_id": ""
+  }
+]

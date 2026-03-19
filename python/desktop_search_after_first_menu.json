@@ -1,0 +1,194 @@
+[
+  {
+    "window": "ProfitUltra - 5.0.3.233 - Teste",
+    "text": "Importar/Exportar",
+    "name": "Importar/Exportar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L233, T106, R262, B134)"
+  },
+  {
+    "window": "ProfitUltra - 5.0.3.233 - Teste",
+    "text": "Importar/Exportar",
+    "name": "Importar/Exportar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L668, T394, R697, B422)"
+  },
+  {
+    "window": "Codex",
+    "text": "RTD",
+    "name": "RTD",
+    "class": "Static",
+    "ctype": "Text",
+    "rect": "(L1548, T-4753, R1574, B-4734)"
+  },
+  {
+    "window": "Codex",
+    "text": "DDE",
+    "name": "DDE",
+    "class": "Static",
+    "ctype": "Text",
+    "rect": "(L703, T-4726, R729, B-4707)"
+  },
+  {
+    "window": "Codex",
+    "text": "RTD=false",
+    "name": "RTD=false",
+    "class": "Static",
+    "ctype": "Text",
+    "rect": "(L1131, T-4611, R1206, B-4592)"
+  },
+  {
+    "window": "Codex",
+    "text": "DDE=false",
+    "name": "DDE=false",
+    "class": "Static",
+    "ctype": "Text",
+    "rect": "(L1228, T-4611, R1303, B-4592)"
+  },
+  {
+    "window": "Codex",
+    "text": " o bot ficou mais lento de propósito para estabilizar a OCR. Ele funciona, mas não é tão rápido quanto RTD/DDE. Se quiser, no próximo passo eu posso otimizar esse modo visual para reduzir ainda mais a latência da leitura do SuperDOM.",
+    "name": " o bot ficou mais lento de propósito para estabilizar a OCR. Ele funciona, mas não é tão rápido quanto RTD/DDE. Se quiser, no próximo passo eu posso otimizar esse modo visual para reduzir ainda mais a latência da leitura do SuperDOM.",
+    "class": "Static",
+    "ctype": "Text",
+    "rect": "(L683, T-4312, R1582, B-4236)"
+  },
+  {
+    "window": "Codex",
+    "text": ", então os logs aparecem em tempo real em vez de “parecer que nada aconteceu”.",
+    "name": ", então os logs aparecem em tempo real em vez de “parecer que nada aconteceu”.",
+    "class": "Static",
+    "ctype": "Text",
+    "rect": "(L683, T-3321, R1586, B-3271)"
+  },
+  {
+    "window": "Codex",
+    "text": "RTD",
+    "name": "RTD",
+    "class": "Static",
+    "ctype": "Text",
+    "rect": "(L1467, T-3254, R1492, B-3235)"
+  },
+  {
+    "window": "Codex",
+    "text": "DDE",
+    "name": "DDE",
+    "class": "Static",
+    "ctype": "Text",
+    "rect": "(L1524, T-3254, R1550, B-3235)"
+  },
+  {
+    "window": "Codex",
+    "text": "O diagnóstico e o bot agora trabalham em modo nativo, usando só DDE e RTD/Excel, em profit_market_data.py (line 100), profit_market_data.py (line 167) e superdom_python_bot.py (line 453).",
+    "name": "O diagnóstico e o bot agora trabalham em modo nativo, usando só DDE e RTD/Excel, em profit_market_data.py (line 100), profit_market_data.py (line 167) e superdom_python_bot.py (line 453).",
+    "class": "ListItem",
+    "ctype": "ListItem",
+    "rect": "(L703, T-722, R1593, B-668)"
+  },
+  {
+    "window": "Codex",
+    "text": "O seu perfil do Profit ainda esta com a exportacao em tempo real vazia: export_assets_configured=false e indicator_exports_configured=false.",
+    "name": "O seu perfil do Profit ainda esta com a exportacao em tempo real vazia: export_assets_configured=false e indicator_exports_configured=false.",
+    "class": "ListItem",
+    "ctype": "ListItem",
+    "rect": "(L703, T-247, R1593, B-193)"
+  },
+  {
+    "window": "Codex",
+    "text": "Eu ja habilitei os campos nativos essenciais no perfil, e o ativo do WIN foi resolvido para INDFUT_F_0, mas sem essa exportacao RTD/DDE preenchida o Profit continua sem entregar snapshots nativos.",
+    "name": "Eu ja habilitei os campos nativos essenciais no perfil, e o ativo do WIN foi resolvido para INDFUT_F_0, mas sem essa exportacao RTD/DDE preenchida o Profit continua sem entregar snapshots nativos.",
+    "class": "ListItem",
+    "ctype": "ListItem",
+    "rect": "(L703, T-187, R1593, B-133)"
+  },
+  {
+    "window": "Codex",
+    "text": "Exportar em Tempo Real",
+    "name": "Exportar em Tempo Real",
+    "class": "Static",
+    "ctype": "Text",
+    "rect": "(L1293, T9, R1475, B28)"
+  },
+  {
+    "window": "Codex",
+    "text": "RTD no Excel - Nelogica",
+    "name": "RTD no Excel - Nelogica",
+    "class": "ListItem",
+    "ctype": "ListItem",
+    "rect": "(L703, T102, R1593, B129)"
+  },
+  {
+    "window": "Codex",
+    "text": "RTD no Excel - Nelogica",
+    "name": "RTD no Excel - Nelogica",
+    "class": "Hyperlink",
+    "ctype": "Hyperlink",
+    "rect": "(L703, T104, R874, B127)"
+  },
+  {
+    "window": "Codex",
+    "text": "Sintaxe do RTD - Nelogica",
+    "name": "Sintaxe do RTD - Nelogica",
+    "class": "ListItem",
+    "ctype": "ListItem",
+    "rect": "(L703, T136, R1593, B163)"
+  },
+  {
+    "window": "Codex",
+    "text": "Sintaxe do RTD - Nelogica",
+    "name": "Sintaxe do RTD - Nelogica",
+    "class": "Hyperlink",
+    "ctype": "Hyperlink",
+    "rect": "(L703, T138, R891, B161)"
+  },
+  {
+    "window": "Codex",
+    "text": "Servidor DDE local do Profit",
+    "name": "Servidor DDE local do Profit",
+    "class": "ListItem",
+    "ctype": "ListItem",
+    "rect": "(L703, T170, R1593, B197)"
+  },
+  {
+    "window": "Codex",
+    "text": "Servidor DDE local do Profit",
+    "name": "Servidor DDE local do Profit",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L703, T170, R903, B197)"
+  },
+  {
+    "window": "Codex",
+    "text": "exportação ",
+    "name": "exportação ",
+    "class": "Static",
+    "ctype": "Text",
+    "rect": "(L982, T801, R1067, B824)"
+  },
+  {
+    "window": "Codex",
+    "text": "tempo ",
+    "name": "tempo ",
+    "class": "Static",
+    "ctype": "Text",
+    "rect": "(L1093, T801, R1146, B824)"
+  },
+  {
+    "window": "S:\\jocksoft\\profit – Explorador de Arquivos",
+    "text": "rtd_test_log.txt",
+    "name": "rtd_test_log.txt",
+    "class": "ListItem",
+    "ctype": "ListItem",
+    "rect": "(L218, T830, R1158, B861)"
+  },
+  {
+    "window": "* [000213] Hub iniciado. Use Diagnost - Bloco de notas",
+    "text": "[00:02:13] Hub iniciado. Use Diagnosticar para conferir o ambiente.\r[00:02:29] {\r  \"profit_ui\": {\r    \"process_id\": 10848,\r    \"main_window\": \"ProfitUltra - 5.0.3.233 - Teste\",\r    \"superdom_open\": true,\r    \"superdom_hwnd\": 659608,\r    \"superdom_rect\": [\r      0,\r      68,\r      938,\r      1058\r    ]\r  },\r  \"rtd\": {\r    \"source\": \"rtd_excel\",\r    \"ok\": false,\r    \"details\": {\r      \"asset\": \"WINJ26\",\r      \"hint\": \"RTD ativo, mas sem dados validos. No Profit, abra Exportar em Tempo Real e inclua o ativo.\"\r    }\r  },\r  \"dde\": {\r    \"source\": \"dde\",\r    \"ok\": false,\r    \"details\": {\r      \"asset\": \"WINJ26\",\r      \"service\": \"profitchart\",\r      \"topic\": \"COT\",\r      \"hint\": \"DDE conectado, mas sem retorno para o item. Verifique se o ativo esta habilitado no servico DDE do Profit.\"\r    }\r  },\r  \"visual_dom\": {\r    \"source\": \"visual_dom\",\r    \"ok\": true,\r    \"details\": {\r      \"asset\": \"WINJ26\",\r      \"last_price\": 183.965,\r      \"bid_price\": 183.965,\r      \"ask_price\": 183.97,\r      \"mode\": \"ocr_top_panel\"\r    }\r  },\r  \"calibration_exists\": true\r}\r[00:02:29] Configuracao salva em S:\\jocksoft\\profit\\superdom_python_config.json\r[00:02:29] {\r  \"profile_dir\": \"C:\\\\Users\\\\xbrun\\\\AppData\\\\Roaming\\\\Nelogica\\\\Profit\\\\Profile\\\\c0bce3afa22d9c0ecafdc79892ed81c2\",\r  \"patched\": [\r    \"C:\\\\Users\\\\xbrun\\\\AppData\\\\Roaming\\\\Nelogica\\\\Profit\\\\Profile\\\\c0bce3afa22d9c0ecafdc79892ed81c2\\\\ProfitConfig\\\\Roteamento.json\",\r    \"C:\\\\Users\\\\xbrun\\\\AppData\\\\Roaming\\\\Nelogica\\\\Profit\\\\Profile\\\\c0bce3afa22d9c0ecafdc79892ed81c2\\\\ProfitConfig\\\\Livro.json\"\r  ]\r}\r\r",
+    "name": "Editor de texto",
+    "class": "Document",
+    "ctype": "Document",
+    "rect": "(L438, T409, R1766, B1098)"
+  }
+]

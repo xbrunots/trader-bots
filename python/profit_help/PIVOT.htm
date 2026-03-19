@@ -1,0 +1,46 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Indicador Pivot</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+</head>
+
+<body>
+ <p style="text-align:left"><a href="Intro.htm">Home</a> &gt; Indicador Pivot</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Indicador Pivot</h1>
+<p>O indicador Pivot, retorna o valor do tipo <b>Float</b>, de acordo com 
+ o tipo de cálculo, e quantidade de Linhas desejadas e qual linha se deseja.</p>
+<h3>Sintaxe</h3>
+<p><b>Pivot(Normal, TresLinhas)|Linha Desejada|.</b></p>
+<h3>Parâmetros</h3>
+<ul>
+	<li><p><b>Normal:</b> Determina se o cálculo do Pivot será o normal 
+	 <b>(Máximo + Mínimo + Fechamento)/3</b> ou <b>(Abertura +Máximo + 
+	 Mínimo + Fechamento)</b>;</p></li>
+	<li><p><b>TresLinhas:</b> Determina se o cálculo terá <b>três Linhas</b> 
+	 ou <b>duas linhas</b>;</p></li>
+</ul>
+<p>As linhas Disponíveis ao usuário para o campo &quot;<b>Linha Desejada</b>&quot;, 
+ são:</p>
+<ul>
+	<li><p>Pivot, linha &quot;<b>0&quot;</b>;</p></li>
+	<li><p>*R3, linha &quot;<b>1</b>&quot;;</p></li>
+	<li><p>*S3, linha &quot;<b>2</b>&quot;;</p></li>
+	<li><p>R2, linha &quot;<b>1</b>&quot;;</p></li>
+	<li><p>S2, linha &quot;<b>2</b>&quot;;</p></li>
+	<li><p>R1, linha &quot;<b>3</b>&quot;;</p></li>
+	<li><p>S1, linha &quot;<b>4</b>&quot;;</p></li>
+</ul>
+<p>* Linhas disponíveis para Pivot contendo três linhas.</p>
+<h3>Exemplo</h3>
+<p>A variável fPi do tipo <b>Float</b> irá receber o valor do indicador 
+ <b>Pivot</b> de cálculo &quot;<b>Normal</b>&quot; com &quot;<b>Três Linhas</b>&quot; 
+ e receberá o valor da linha &quot;<b>S3</b>&quot;. </p>
+<p><b>fPi := Pivot(true, true)|2|.</b></p>
+</body>
+</html>

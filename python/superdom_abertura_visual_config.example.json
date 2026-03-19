@@ -1,0 +1,17 @@
+{
+  "asset": "WINJ26",
+  "contracts": 1,
+  "dry_run": true,
+  "calibration_file": "S:\\jocksoft\\profit\\python\\superdom_ui_calibration.json",
+  "poll_interval_ms": 250,
+  "analysis_start": "08:58:00",
+  "order_ready_at": "08:59:00",
+  "latest_send_time": "09:00:00",
+  "dominance_ratio": 1.6,
+  "entry_offset_points": 50.0,
+  "min_wall_qty": 1.0,
+  "max_rows": 48,
+  "max_row_distance": 18,
+  "target_points": 60,
+  "stop_points": 60
+}

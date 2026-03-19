@@ -1,0 +1,4369 @@
+[
+  {
+    "hwnd": 593932,
+    "title": "",
+    "cls": "TFooterBarFrame",
+    "rect": [
+      0,
+      1108,
+      1920,
+      1141
+    ]
+  },
+  {
+    "hwnd": 2952854,
+    "title": "pnlLeft",
+    "cls": "TGradientPanel",
+    "rect": [
+      1310,
+      1108,
+      1920,
+      1141
+    ]
+  },
+  {
+    "hwnd": 10357190,
+    "title": "TBXInfoBar",
+    "cls": "TTBToolbar",
+    "rect": [
+      1311,
+      1110,
+      1919,
+      1138
+    ]
+  },
+  {
+    "hwnd": 660236,
+    "title": "pnlWindows",
+    "cls": "TGradientPanel",
+    "rect": [
+      0,
+      1108,
+      1310,
+      1141
+    ]
+  },
+  {
+    "hwnd": 11405682,
+    "title": "TBXWindows",
+    "cls": "TTBToolbar",
+    "rect": [
+      10,
+      1109,
+      1310,
+      1140
+    ]
+  },
+  {
+    "hwnd": 1184142,
+    "title": "",
+    "cls": "TTBDock",
+    "rect": [
+      0,
+      68,
+      1920,
+      68
+    ]
+  },
+  {
+    "hwnd": 789970,
+    "title": "",
+    "cls": "TProfitDockablePanel",
+    "rect": [
+      0,
+      68,
+      160,
+      113
+    ]
+  },
+  {
+    "hwnd": 2363494,
+    "title": "",
+    "cls": "TTBDock",
+    "rect": [
+      0,
+      0,
+      1920,
+      33
+    ]
+  },
+  {
+    "hwnd": 594654,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1551,
+      0,
+      1920,
+      33
+    ]
+  },
+  {
+    "hwnd": 3411254,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      1806,
+      0,
+      1920,
+      33
+    ]
+  },
+  {
+    "hwnd": 3543588,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1845,
+      0,
+      1883,
+      33
+    ]
+  },
+  {
+    "hwnd": 1642958,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1808,
+      0,
+      1846,
+      33
+    ]
+  },
+  {
+    "hwnd": 4918082,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1845,
+      0,
+      1883,
+      33
+    ]
+  },
+  {
+    "hwnd": 3542980,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1883,
+      0,
+      1921,
+      33
+    ]
+  },
+  {
+    "hwnd": 5115336,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      1553,
+      0,
+      1794,
+      33
+    ]
+  },
+  {
+    "hwnd": 462172,
+    "title": "",
+    "cls": "TResumeAccountForm",
+    "rect": [
+      1553,
+      0,
+      1794,
+      33
+    ]
+  },
+  {
+    "hwnd": 11012374,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1553,
+      0,
+      1794,
+      33
+    ]
+  },
+  {
+    "hwnd": 790158,
+    "title": "Menu",
+    "cls": "TTBToolbar",
+    "rect": [
+      0,
+      0,
+      1626,
+      33
+    ]
+  },
+  {
+    "hwnd": 594598,
+    "title": "",
+    "cls": "TTBXMultiDock",
+    "rect": [
+      1920,
+      68,
+      1920,
+      1058
+    ]
+  },
+  {
+    "hwnd": 527998,
+    "title": "",
+    "cls": "TTBXMultiDock",
+    "rect": [
+      0,
+      68,
+      0,
+      1058
+    ]
+  },
+  {
+    "hwnd": 462210,
+    "title": "Livro de Ofertas",
+    "cls": "TTBXDockablePanel",
+    "rect": [
+      0,
+      68,
+      434,
+      228
+    ]
+  },
+  {
+    "hwnd": 987540,
+    "title": "Cotações",
+    "cls": "TTBXDockablePanel",
+    "rect": [
+      0,
+      443,
+      160,
+      603
+    ]
+  },
+  {
+    "hwnd": 1249332,
+    "title": "",
+    "cls": "TTBDock",
+    "rect": [
+      0,
+      33,
+      1920,
+      68
+    ]
+  },
+  {
+    "hwnd": 921578,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1798,
+      36,
+      1921,
+      64
+    ]
+  },
+  {
+    "hwnd": 921968,
+    "title": "",
+    "cls": "TTBToolbar",
+    "rect": [
+      1799,
+      36,
+      1920,
+      64
+    ]
+  },
+  {
+    "hwnd": 331092,
+    "title": "",
+    "cls": "TTBToolbar",
+    "rect": [
+      795,
+      33,
+      1045,
+      67
+    ]
+  },
+  {
+    "hwnd": 396702,
+    "title": "",
+    "cls": "TAssetComboBox",
+    "rect": [
+      855,
+      36,
+      998,
+      64
+    ]
+  },
+  {
+    "hwnd": 3411794,
+    "title": "",
+    "cls": "TTBToolbar",
+    "rect": [
+      1045,
+      33,
+      1241,
+      67
+    ]
+  },
+  {
+    "hwnd": 791228,
+    "title": "",
+    "cls": "TTBToolbar",
+    "rect": [
+      494,
+      33,
+      795,
+      67
+    ]
+  },
+  {
+    "hwnd": 529006,
+    "title": "",
+    "cls": "TTBToolbar",
+    "rect": [
+      1241,
+      33,
+      1605,
+      67
+    ]
+  },
+  {
+    "hwnd": 528128,
+    "title": "",
+    "cls": "TTBToolbar",
+    "rect": [
+      366,
+      33,
+      494,
+      67
+    ]
+  },
+  {
+    "hwnd": 11602320,
+    "title": "",
+    "cls": "TTBToolbar",
+    "rect": [
+      0,
+      33,
+      366,
+      67
+    ]
+  },
+  {
+    "hwnd": 656020,
+    "title": "TBToolbarDockHeight",
+    "cls": "TTBToolWindow",
+    "rect": [
+      1605,
+      33,
+      1605,
+      67
+    ]
+  },
+  {
+    "hwnd": 594628,
+    "title": "",
+    "cls": "TTBDock",
+    "rect": [
+      0,
+      1058,
+      1920,
+      1108
+    ]
+  },
+  {
+    "hwnd": 656034,
+    "title": "DockablePanelReplay",
+    "cls": "TTBXDockablePanel",
+    "rect": [
+      0,
+      1058,
+      1920,
+      1108
+    ]
+  },
+  {
+    "hwnd": 2953656,
+    "title": "",
+    "cls": "TReplayFrame",
+    "rect": [
+      1,
+      1059,
+      1921,
+      1107
+    ]
+  },
+  {
+    "hwnd": 856518,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1,
+      1059,
+      1921,
+      1107
+    ]
+  },
+  {
+    "hwnd": 6097802,
+    "title": "",
+    "cls": "TProgressBar",
+    "rect": [
+      1451,
+      1075,
+      1571,
+      1090
+    ]
+  },
+  {
+    "hwnd": 1052804,
+    "title": "pnlButton",
+    "cls": "TGradientPanel",
+    "rect": [
+      336,
+      1060,
+      470,
+      1105
+    ]
+  },
+  {
+    "hwnd": 1381114,
+    "title": "pnlTicker",
+    "cls": "TGradientPanel",
+    "rect": [
+      78,
+      1059,
+      183,
+      1107
+    ]
+  },
+  {
+    "hwnd": 463504,
+    "title": "WINJ26",
+    "cls": "TGradientPanel",
+    "rect": [
+      79,
+      1071,
+      168,
+      1095
+    ]
+  },
+  {
+    "hwnd": 1510458,
+    "title": "",
+    "cls": "TAssetEdit",
+    "rect": [
+      78,
+      1070,
+      168,
+      1096
+    ]
+  },
+  {
+    "hwnd": 527736,
+    "title": "pnlDate",
+    "cls": "TGradientPanel",
+    "rect": [
+      226,
+      1059,
+      329,
+      1107
+    ]
+  },
+  {
+    "hwnd": 1969472,
+    "title": "",
+    "cls": "TProfitCalendar",
+    "rect": [
+      226,
+      1070,
+      327,
+      1096
+    ]
+  },
+  {
+    "hwnd": 1182960,
+    "title": "",
+    "cls": "TNelogicaSlider",
+    "rect": [
+      735,
+      1063,
+      1471,
+      1104
+    ]
+  },
+  {
+    "hwnd": 725398,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      478,
+      1063,
+      503,
+      1103
+    ]
+  },
+  {
+    "hwnd": 791278,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      510,
+      1063,
+      550,
+      1103
+    ]
+  },
+  {
+    "hwnd": 791216,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      558,
+      1063,
+      583,
+      1103
+    ]
+  },
+  {
+    "hwnd": 920724,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1884,
+      1063,
+      1909,
+      1103
+    ]
+  },
+  {
+    "hwnd": 2952022,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      624,
+      1063,
+      649,
+      1103
+    ]
+  },
+  {
+    "hwnd": 7146324,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      591,
+      1063,
+      616,
+      1103
+    ]
+  },
+  {
+    "hwnd": 529060,
+    "title": "",
+    "cls": "TTBDock",
+    "rect": [
+      1875,
+      68,
+      1920,
+      1058
+    ]
+  },
+  {
+    "hwnd": 1708432,
+    "title": "Estudos",
+    "cls": "TStudiesToolbar",
+    "rect": [
+      1876,
+      68,
+      1920,
+      1058
+    ]
+  },
+  {
+    "hwnd": 1511338,
+    "title": "",
+    "cls": "MDIClient",
+    "rect": [
+      0,
+      68,
+      1875,
+      1058
+    ]
+  },
+  {
+    "hwnd": 331234,
+    "title": "JOCK_VOLUME_5MIN_WIN",
+    "cls": "TStrategyStoreForm",
+    "rect": [
+      986,
+      120,
+      1875,
+      1041
+    ]
+  },
+  {
+    "hwnd": 2361950,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      988,
+      154,
+      1874,
+      1040
+    ]
+  },
+  {
+    "hwnd": 594582,
+    "title": "Automação de Estratégias",
+    "cls": "TLanguageRobotListFrame",
+    "rect": [
+      988,
+      154,
+      1874,
+      1040
+    ]
+  },
+  {
+    "hwnd": 4129266,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      988,
+      154,
+      1874,
+      1040
+    ]
+  },
+  {
+    "hwnd": 1446118,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      988,
+      1009,
+      1874,
+      1040
+    ]
+  },
+  {
+    "hwnd": 1183874,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1841,
+      1011,
+      1874,
+      1039
+    ]
+  },
+  {
+    "hwnd": 12520012,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1616,
+      1014,
+      1719,
+      1039
+    ]
+  },
+  {
+    "hwnd": 8915788,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1150,
+      1014,
+      1321,
+      1039
+    ]
+  },
+  {
+    "hwnd": 1446184,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      994,
+      1014,
+      1144,
+      1039
+    ]
+  },
+  {
+    "hwnd": 6293600,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1461,
+      1014,
+      1610,
+      1039
+    ]
+  },
+  {
+    "hwnd": 10357330,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1328,
+      1014,
+      1456,
+      1039
+    ]
+  },
+  {
+    "hwnd": 725200,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      988,
+      154,
+      1874,
+      190
+    ]
+  },
+  {
+    "hwnd": 594584,
+    "title": "TTBToolBarMiddle",
+    "cls": "TTBToolbar",
+    "rect": [
+      1415,
+      159,
+      1454,
+      187
+    ]
+  },
+  {
+    "hwnd": 3149208,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      1454,
+      159,
+      1874,
+      190
+    ]
+  },
+  {
+    "hwnd": 7801424,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1488,
+      159,
+      1498,
+      210
+    ]
+  },
+  {
+    "hwnd": 13175322,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1538,
+      159,
+      1548,
+      210
+    ]
+  },
+  {
+    "hwnd": 4197620,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1498,
+      159,
+      1538,
+      199
+    ]
+  },
+  {
+    "hwnd": 10095158,
+    "title": "   ",
+    "cls": "TTBToolbar",
+    "rect": [
+      1460,
+      159,
+      1489,
+      187
+    ]
+  },
+  {
+    "hwnd": 1904644,
+    "title": "TTBToolbarRight",
+    "cls": "TTBToolbar",
+    "rect": [
+      1460,
+      159,
+      1489,
+      187
+    ]
+  },
+  {
+    "hwnd": 725068,
+    "title": "",
+    "cls": "TAccComboBox",
+    "rect": [
+      1174,
+      159,
+      1487,
+      187
+    ]
+  },
+  {
+    "hwnd": 1249232,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      988,
+      190,
+      1874,
+      1009
+    ]
+  },
+  {
+    "hwnd": 1380278,
+    "title": "pnlStrategiesBottom",
+    "cls": "TPanel",
+    "rect": [
+      988,
+      581,
+      1874,
+      1009
+    ]
+  },
+  {
+    "hwnd": 725170,
+    "title": "pnlStrategyDetails",
+    "cls": "TGradientPanel",
+    "rect": [
+      988,
+      581,
+      1874,
+      1009
+    ]
+  },
+  {
+    "hwnd": 790478,
+    "title": "",
+    "cls": "TLanguageDetailsFrame",
+    "rect": [
+      988,
+      581,
+      1874,
+      1009
+    ]
+  },
+  {
+    "hwnd": 1313646,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      988,
+      581,
+      1874,
+      1009
+    ]
+  },
+  {
+    "hwnd": 1838360,
+    "title": "pnlStrategiesTop",
+    "cls": "TPanel",
+    "rect": [
+      988,
+      190,
+      1874,
+      575
+    ]
+  },
+  {
+    "hwnd": 7015872,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      988,
+      190,
+      1874,
+      575
+    ]
+  },
+  {
+    "hwnd": 331226,
+    "title": "pnlAcquired",
+    "cls": "TGradientPanel",
+    "rect": [
+      988,
+      176,
+      2131,
+      930
+    ]
+  },
+  {
+    "hwnd": 1051956,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      988,
+      210,
+      2131,
+      930
+    ]
+  },
+  {
+    "hwnd": 331258,
+    "title": "pnlAdvertised",
+    "cls": "TGradientPanel",
+    "rect": [
+      988,
+      176,
+      2131,
+      930
+    ]
+  },
+  {
+    "hwnd": 331256,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      988,
+      221,
+      2131,
+      930
+    ]
+  },
+  {
+    "hwnd": 396620,
+    "title": "pnlSearch",
+    "cls": "TGradientPanel",
+    "rect": [
+      988,
+      176,
+      2131,
+      930
+    ]
+  },
+  {
+    "hwnd": 331228,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      988,
+      221,
+      2131,
+      930
+    ]
+  },
+  {
+    "hwnd": 1052818,
+    "title": "",
+    "cls": "TScrollBar",
+    "rect": [
+      1031,
+      96,
+      1057,
+      104
+    ]
+  },
+  {
+    "hwnd": 5835576,
+    "title": "",
+    "cls": "TScrollBar",
+    "rect": [
+      1046,
+      96,
+      1071,
+      104
+    ]
+  },
+  {
+    "hwnd": 725634,
+    "title": "JOCK_VOLUME_5MIN_WIN",
+    "cls": "TGradientPanel",
+    "rect": [
+      988,
+      121,
+      1874,
+      154
+    ]
+  },
+  {
+    "hwnd": 987126,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      988,
+      124,
+      993,
+      154
+    ]
+  },
+  {
+    "hwnd": 987280,
+    "title": "JOCK_VOLUME_5MIN_WIN",
+    "cls": "TGradientPanel",
+    "rect": [
+      990,
+      124,
+      1031,
+      154
+    ]
+  },
+  {
+    "hwnd": 921708,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1031,
+      124,
+      1756,
+      154
+    ]
+  },
+  {
+    "hwnd": 790682,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      1031,
+      124,
+      1756,
+      154
+    ]
+  },
+  {
+    "hwnd": 1642774,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1756,
+      124,
+      1871,
+      154
+    ]
+  },
+  {
+    "hwnd": 594148,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1756,
+      124,
+      1784,
+      149
+    ]
+  },
+  {
+    "hwnd": 856192,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1784,
+      124,
+      1812,
+      149
+    ]
+  },
+  {
+    "hwnd": 725168,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1811,
+      124,
+      1839,
+      149
+    ]
+  },
+  {
+    "hwnd": 1249352,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1839,
+      124,
+      1872,
+      149
+    ]
+  },
+  {
+    "hwnd": 529030,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      988,
+      121,
+      2131,
+      146
+    ]
+  },
+  {
+    "hwnd": 8588562,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      2105,
+      121,
+      2130,
+      146
+    ]
+  },
+  {
+    "hwnd": 5442020,
+    "title": "pnlStartPage",
+    "cls": "TGradientPanel",
+    "rect": [
+      988,
+      154,
+      2149,
+      1040
+    ]
+  },
+  {
+    "hwnd": 3084398,
+    "title": "m_StartPageAutomation",
+    "cls": "TAutomationStartPage",
+    "rect": [
+      988,
+      154,
+      2149,
+      1040
+    ]
+  },
+  {
+    "hwnd": 5311348,
+    "title": "pnlComponents",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1025,
+      154,
+      2111,
+      904
+    ]
+  },
+  {
+    "hwnd": 1052820,
+    "title": "btnUpgrade",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1594,
+      415,
+      1735,
+      440
+    ]
+  },
+  {
+    "hwnd": 5834964,
+    "title": "ON",
+    "cls": "TOnOffSwitch",
+    "rect": [
+      2059,
+      169,
+      2097,
+      189
+    ]
+  },
+  {
+    "hwnd": 3935112,
+    "title": "pnlStrategiesList",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1039,
+      425,
+      1544,
+      886
+    ]
+  },
+  {
+    "hwnd": 2689992,
+    "title": "",
+    "cls": "TStrategyCardItem",
+    "rect": [
+      1039,
+      548,
+      1544,
+      594
+    ]
+  },
+  {
+    "hwnd": 594004,
+    "title": "m_StartPage",
+    "cls": "TStrategyCenterStartPage",
+    "rect": [
+      988,
+      154,
+      2149,
+      1040
+    ]
+  },
+  {
+    "hwnd": 6949438,
+    "title": "pnlComponents",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1000,
+      154,
+      2135,
+      904
+    ]
+  },
+  {
+    "hwnd": 1314836,
+    "title": "ON",
+    "cls": "TOnOffSwitch",
+    "rect": [
+      2084,
+      173,
+      2122,
+      193
+    ]
+  },
+  {
+    "hwnd": 4721256,
+    "title": "btnAutoFirstStrat",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1594,
+      393,
+      1793,
+      433
+    ]
+  },
+  {
+    "hwnd": 659608,
+    "title": "SuperDOM",
+    "cls": "TBookMDIForm",
+    "rect": [
+      0,
+      68,
+      938,
+      1058
+    ]
+  },
+  {
+    "hwnd": 2034640,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1,
+      96,
+      2,
+      100
+    ]
+  },
+  {
+    "hwnd": 2034756,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1,
+      1030,
+      936,
+      1056
+    ]
+  },
+  {
+    "hwnd": 2296758,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      3,
+      1030,
+      936,
+      1055
+    ]
+  },
+  {
+    "hwnd": 1249168,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1,
+      170,
+      936,
+      1030
+    ]
+  },
+  {
+    "hwnd": 725266,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      1,
+      203,
+      936,
+      899
+    ]
+  },
+  {
+    "hwnd": 2822350,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      1,
+      170,
+      936,
+      203
+    ]
+  },
+  {
+    "hwnd": 5639926,
+    "title": "",
+    "cls": "TAccComboBox",
+    "rect": [
+      5,
+      171,
+      933,
+      199
+    ]
+  },
+  {
+    "hwnd": 2035586,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1,
+      899,
+      936,
+      1030
+    ]
+  },
+  {
+    "hwnd": 1773922,
+    "title": "pnlStatusConn",
+    "cls": "TGradientPanel",
+    "rect": [
+      910,
+      1005,
+      935,
+      1030
+    ]
+  },
+  {
+    "hwnd": 789842,
+    "title": "",
+    "cls": "TConnectionPanel",
+    "rect": [
+      910,
+      1005,
+      935,
+      1030
+    ]
+  },
+  {
+    "hwnd": 5376582,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      236,
+      899,
+      714,
+      1030
+    ]
+  },
+  {
+    "hwnd": 2429178,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      236,
+      899,
+      714,
+      928
+    ]
+  },
+  {
+    "hwnd": 4456538,
+    "title": "pnlPositionEd",
+    "cls": "TGradientPanel",
+    "rect": [
+      236,
+      899,
+      335,
+      927
+    ]
+  },
+  {
+    "hwnd": 2494800,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      236,
+      993,
+      714,
+      1031
+    ]
+  },
+  {
+    "hwnd": 17434954,
+    "title": "Percentual (%)",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      484,
+      1028,
+      600,
+      1056
+    ]
+  },
+  {
+    "hwnd": 1249472,
+    "title": "Financeiro",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      393,
+      1028,
+      479,
+      1056
+    ]
+  },
+  {
+    "hwnd": 2167018,
+    "title": "Ticks (Padrão)",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      278,
+      1028,
+      388,
+      1056
+    ]
+  },
+  {
+    "hwnd": 3869926,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      556,
+      994,
+      696,
+      1020
+    ]
+  },
+  {
+    "hwnd": 3215230,
+    "title": "",
+    "cls": "TProfitComboBox",
+    "rect": [
+      339,
+      994,
+      455,
+      1020
+    ]
+  },
+  {
+    "hwnd": 4394868,
+    "title": " ",
+    "cls": "TNelogicaGroupBox",
+    "rect": [
+      264,
+      1033,
+      698,
+      1124
+    ]
+  },
+  {
+    "hwnd": 2428652,
+    "title": "",
+    "cls": "TProfitComboBox",
+    "rect": [
+      534,
+      1083,
+      640,
+      1109
+    ]
+  },
+  {
+    "hwnd": 3476604,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      1514,
+      1083,
+      1570,
+      1109
+    ]
+  },
+  {
+    "hwnd": 1118518,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      449,
+      1083,
+      525,
+      1109
+    ]
+  },
+  {
+    "hwnd": 5443560,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      364,
+      1083,
+      440,
+      1109
+    ]
+  },
+  {
+    "hwnd": 3608270,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      279,
+      1083,
+      355,
+      1109
+    ]
+  },
+  {
+    "hwnd": 1970378,
+    "title": "Loss",
+    "cls": "TProfitCheckBox",
+    "rect": [
+      449,
+      1056,
+      524,
+      1077
+    ]
+  },
+  {
+    "hwnd": 5112302,
+    "title": "Gain",
+    "cls": "TProfitCheckBox",
+    "rect": [
+      364,
+      1056,
+      439,
+      1077
+    ]
+  },
+  {
+    "hwnd": 12847522,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      236,
+      960,
+      714,
+      993
+    ]
+  },
+  {
+    "hwnd": 1445534,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      556,
+      994,
+      696,
+      1020
+    ]
+  },
+  {
+    "hwnd": 5508058,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      339,
+      961,
+      479,
+      987
+    ]
+  },
+  {
+    "hwnd": 2166684,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      556,
+      961,
+      696,
+      987
+    ]
+  },
+  {
+    "hwnd": 2101514,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      236,
+      928,
+      714,
+      961
+    ]
+  },
+  {
+    "hwnd": 5178024,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      1,
+      203,
+      936,
+      899
+    ]
+  },
+  {
+    "hwnd": 3148844,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      1,
+      203,
+      936,
+      899
+    ]
+  },
+  {
+    "hwnd": 1249338,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      1,
+      203,
+      936,
+      899
+    ]
+  },
+  {
+    "hwnd": 1576126,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      1,
+      228,
+      919,
+      312
+    ]
+  },
+  {
+    "hwnd": 1118126,
+    "title": "HeaderPanel",
+    "cls": "TPanel",
+    "rect": [
+      1,
+      101,
+      936,
+      142
+    ]
+  },
+  {
+    "hwnd": 1183582,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      1,
+      101,
+      936,
+      142
+    ]
+  },
+  {
+    "hwnd": 5440182,
+    "title": "",
+    "cls": "TScrollBar",
+    "rect": [
+      45,
+      44,
+      71,
+      52
+    ]
+  },
+  {
+    "hwnd": 921820,
+    "title": "",
+    "cls": "TScrollBar",
+    "rect": [
+      60,
+      44,
+      85,
+      52
+    ]
+  },
+  {
+    "hwnd": 4852544,
+    "title": "SuperDOM",
+    "cls": "TGradientPanel",
+    "rect": [
+      1,
+      69,
+      936,
+      102
+    ]
+  },
+  {
+    "hwnd": 1707656,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1,
+      71,
+      6,
+      101
+    ]
+  },
+  {
+    "hwnd": 6884550,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      791,
+      71,
+      819,
+      101
+    ]
+  },
+  {
+    "hwnd": 2100254,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      791,
+      71,
+      819,
+      96
+    ]
+  },
+  {
+    "hwnd": 1642728,
+    "title": "SuperDOM",
+    "cls": "TGradientPanel",
+    "rect": [
+      4,
+      71,
+      45,
+      101
+    ]
+  },
+  {
+    "hwnd": 10227472,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      45,
+      71,
+      791,
+      101
+    ]
+  },
+  {
+    "hwnd": 3018564,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      45,
+      71,
+      791,
+      101
+    ]
+  },
+  {
+    "hwnd": 3279766,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      45,
+      71,
+      791,
+      101
+    ]
+  },
+  {
+    "hwnd": 987448,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      819,
+      71,
+      934,
+      101
+    ]
+  },
+  {
+    "hwnd": 3478224,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      819,
+      71,
+      847,
+      96
+    ]
+  },
+  {
+    "hwnd": 986818,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      874,
+      71,
+      902,
+      96
+    ]
+  },
+  {
+    "hwnd": 921822,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      846,
+      71,
+      874,
+      96
+    ]
+  },
+  {
+    "hwnd": 2167064,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      874,
+      71,
+      902,
+      96
+    ]
+  },
+  {
+    "hwnd": 1773902,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      901,
+      71,
+      934,
+      96
+    ]
+  },
+  {
+    "hwnd": 2035746,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1,
+      101,
+      936,
+      126
+    ]
+  },
+  {
+    "hwnd": 3149184,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1,
+      101,
+      1,
+      126
+    ]
+  },
+  {
+    "hwnd": 1773690,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      551,
+      101,
+      576,
+      126
+    ]
+  },
+  {
+    "hwnd": 5901160,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      1,
+      143,
+      936,
+      168
+    ]
+  },
+  {
+    "hwnd": 1380674,
+    "title": "",
+    "cls": "TPowerMeterPnl",
+    "rect": [
+      1,
+      143,
+      469,
+      168
+    ]
+  },
+  {
+    "hwnd": 1969410,
+    "title": "Não existem dados para este período",
+    "cls": "TPowerMeterPnl",
+    "rect": [
+      469,
+      143,
+      937,
+      168
+    ]
+  },
+  {
+    "hwnd": 593542,
+    "title": "Editor de Estratégias",
+    "cls": "TLanguageEditorForm",
+    "rect": [
+      0,
+      68,
+      1875,
+      1058
+    ]
+  },
+  {
+    "hwnd": 5769828,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      1586,
+      139,
+      1874,
+      1057
+    ]
+  },
+  {
+    "hwnd": 7276864,
+    "title": "",
+    "cls": "TFenixScrollBox",
+    "rect": [
+      1586,
+      139,
+      1874,
+      1020
+    ]
+  },
+  {
+    "hwnd": 1051730,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1586,
+      139,
+      1870,
+      800
+    ]
+  },
+  {
+    "hwnd": 2166074,
+    "title": "pnlCosts",
+    "cls": "TGradientPanel",
+    "rect": [
+      1586,
+      523,
+      1870,
+      762
+    ]
+  },
+  {
+    "hwnd": 2034794,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1586,
+      554,
+      1870,
+      762
+    ]
+  },
+  {
+    "hwnd": 10422494,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      1594,
+      726,
+      1682,
+      754
+    ]
+  },
+  {
+    "hwnd": 921844,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      1594,
+      609,
+      1682,
+      637
+    ]
+  },
+  {
+    "hwnd": 2100300,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      1594,
+      668,
+      1682,
+      696
+    ]
+  },
+  {
+    "hwnd": 4196412,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1586,
+      489,
+      1870,
+      520
+    ]
+  },
+  {
+    "hwnd": 396836,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1586,
+      455,
+      1870,
+      486
+    ]
+  },
+  {
+    "hwnd": 920558,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1586,
+      486,
+      1870,
+      627
+    ]
+  },
+  {
+    "hwnd": 2362290,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1586,
+      139,
+      1870,
+      453
+    ]
+  },
+  {
+    "hwnd": 3672892,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1586,
+      170,
+      1870,
+      453
+    ]
+  },
+  {
+    "hwnd": 1707426,
+    "title": "ON",
+    "cls": "TOnOffSwitch",
+    "rect": [
+      1745,
+      425,
+      1783,
+      445
+    ]
+  },
+  {
+    "hwnd": 2297038,
+    "title": "",
+    "cls": "TTBToolbar",
+    "rect": [
+      1593,
+      259,
+      1726,
+      287
+    ]
+  },
+  {
+    "hwnd": 1641826,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      1594,
+      381,
+      1727,
+      407
+    ]
+  },
+  {
+    "hwnd": 1313966,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      1735,
+      318,
+      1868,
+      344
+    ]
+  },
+  {
+    "hwnd": 396790,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      1593,
+      318,
+      1726,
+      344
+    ]
+  },
+  {
+    "hwnd": 1641600,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1586,
+      1020,
+      1874,
+      1056
+    ]
+  },
+  {
+    "hwnd": 1445124,
+    "title": "Abrir ao executar",
+    "cls": "TProfitCheckBox",
+    "rect": [
+      1594,
+      1028,
+      1743,
+      1049
+    ]
+  },
+  {
+    "hwnd": 396962,
+    "title": "pnlConfigurationWrapper",
+    "cls": "TGradientPanel",
+    "rect": [
+      1586,
+      139,
+      1874,
+      1020
+    ]
+  },
+  {
+    "hwnd": 4852210,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1,
+      138,
+      1874,
+      139
+    ]
+  },
+  {
+    "hwnd": 396848,
+    "title": "",
+    "cls": "TScrollBar",
+    "rect": [
+      45,
+      44,
+      71,
+      52
+    ]
+  },
+  {
+    "hwnd": 462446,
+    "title": "",
+    "cls": "TScrollBar",
+    "rect": [
+      60,
+      44,
+      85,
+      52
+    ]
+  },
+  {
+    "hwnd": 528042,
+    "title": "",
+    "cls": "TTBXMultiDock",
+    "rect": [
+      1586,
+      139,
+      1586,
+      1057
+    ]
+  },
+  {
+    "hwnd": 396780,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      1,
+      101,
+      1874,
+      137
+    ]
+  },
+  {
+    "hwnd": 331264,
+    "title": "",
+    "cls": "TTBDock",
+    "rect": [
+      5,
+      104,
+      1874,
+      137
+    ]
+  },
+  {
+    "hwnd": 528038,
+    "title": "",
+    "cls": "TTBToolbar",
+    "rect": [
+      1746,
+      104,
+      1874,
+      137
+    ]
+  },
+  {
+    "hwnd": 4852044,
+    "title": "Exibir",
+    "cls": "TTBToolbar",
+    "rect": [
+      5,
+      104,
+      1746,
+      137
+    ]
+  },
+  {
+    "hwnd": 396898,
+    "title": "DevelopmentPanel",
+    "cls": "TPanel",
+    "rect": [
+      731,
+      99,
+      992,
+      600
+    ]
+  },
+  {
+    "hwnd": 1772446,
+    "title": "Panel1",
+    "cls": "TPanel",
+    "rect": [
+      856,
+      229,
+      992,
+      600
+    ]
+  },
+  {
+    "hwnd": 3870228,
+    "title": "GraphicPanel2",
+    "cls": "TPanel",
+    "rect": [
+      858,
+      499,
+      992,
+      599
+    ]
+  },
+  {
+    "hwnd": 528044,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      858,
+      499,
+      992,
+      599
+    ]
+  },
+  {
+    "hwnd": 527964,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      619,
+      139,
+      1587,
+      1057
+    ]
+  },
+  {
+    "hwnd": 1117282,
+    "title": "StatisticsPanel",
+    "cls": "TGradientPanel",
+    "rect": [
+      619,
+      485,
+      1587,
+      1056
+    ]
+  },
+  {
+    "hwnd": 396772,
+    "title": "VMDumpView",
+    "cls": "TPanel",
+    "rect": [
+      619,
+      485,
+      928,
+      583
+    ]
+  },
+  {
+    "hwnd": 11013932,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      619,
+      485,
+      928,
+      583
+    ]
+  },
+  {
+    "hwnd": 396804,
+    "title": "StatisticsTabPanel",
+    "cls": "TGradientPanel",
+    "rect": [
+      619,
+      1029,
+      1587,
+      1057
+    ]
+  },
+  {
+    "hwnd": 462268,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      620,
+      1029,
+      1585,
+      1055
+    ]
+  },
+  {
+    "hwnd": 331176,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      619,
+      485,
+      1587,
+      1029
+    ]
+  },
+  {
+    "hwnd": 396802,
+    "title": "",
+    "cls": "TScrollBox",
+    "rect": [
+      619,
+      485,
+      1587,
+      1029
+    ]
+  },
+  {
+    "hwnd": 396886,
+    "title": "pnlGrid",
+    "cls": "TPanel",
+    "rect": [
+      619,
+      485,
+      1587,
+      1029
+    ]
+  },
+  {
+    "hwnd": 462344,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      619,
+      485,
+      1587,
+      1029
+    ]
+  },
+  {
+    "hwnd": 856144,
+    "title": "pnlChart",
+    "cls": "TGradientPanel",
+    "rect": [
+      619,
+      485,
+      1587,
+      1029
+    ]
+  },
+  {
+    "hwnd": 4067120,
+    "title": "",
+    "cls": "TChart",
+    "rect": [
+      619,
+      485,
+      1587,
+      1029
+    ]
+  },
+  {
+    "hwnd": 921902,
+    "title": "GraphicPanel",
+    "cls": "TPanel",
+    "rect": [
+      619,
+      139,
+      1587,
+      482
+    ]
+  },
+  {
+    "hwnd": 1772764,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      621,
+      139,
+      1586,
+      169
+    ]
+  },
+  {
+    "hwnd": 5835572,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      621,
+      139,
+      1586,
+      169
+    ]
+  },
+  {
+    "hwnd": 856328,
+    "title": "Exibir",
+    "cls": "TTBToolbar",
+    "rect": [
+      1550,
+      139,
+      1584,
+      167
+    ]
+  },
+  {
+    "hwnd": 659554,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      619,
+      173,
+      928,
+      203
+    ]
+  },
+  {
+    "hwnd": 1117398,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      621,
+      173,
+      927,
+      203
+    ]
+  },
+  {
+    "hwnd": 16451786,
+    "title": "GraphicPanel",
+    "cls": "TPanel",
+    "rect": [
+      619,
+      171,
+      1587,
+      481
+    ]
+  },
+  {
+    "hwnd": 1051760,
+    "title": "",
+    "cls": "TGraphicOrganizerPnl",
+    "rect": [
+      619,
+      171,
+      1587,
+      481
+    ]
+  },
+  {
+    "hwnd": 11995198,
+    "title": "",
+    "cls": "TGraphicManager",
+    "rect": [
+      619,
+      171,
+      1587,
+      411
+    ]
+  },
+  {
+    "hwnd": 855292,
+    "title": "ScrollGraphicPanel",
+    "cls": "TPanel",
+    "rect": [
+      619,
+      458,
+      1587,
+      482
+    ]
+  },
+  {
+    "hwnd": 1183990,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      620,
+      458,
+      1585,
+      481
+    ]
+  },
+  {
+    "hwnd": 1248532,
+    "title": "",
+    "cls": "TTBDock",
+    "rect": [
+      619,
+      458,
+      1587,
+      458
+    ]
+  },
+  {
+    "hwnd": 4133256,
+    "title": "",
+    "cls": "TTBDock",
+    "rect": [
+      619,
+      171,
+      1587,
+      171
+    ]
+  },
+  {
+    "hwnd": 789820,
+    "title": "",
+    "cls": "TTBDock",
+    "rect": [
+      1586,
+      171,
+      1586,
+      457
+    ]
+  },
+  {
+    "hwnd": 593546,
+    "title": "",
+    "cls": "TTBDock",
+    "rect": [
+      619,
+      171,
+      619,
+      457
+    ]
+  },
+  {
+    "hwnd": 527718,
+    "title": "TimeScale",
+    "cls": "TTimeScale",
+    "rect": [
+      619,
+      409,
+      1515,
+      458
+    ]
+  },
+  {
+    "hwnd": 527986,
+    "title": "EditorPanel",
+    "cls": "TPanel",
+    "rect": [
+      1,
+      139,
+      615,
+      1057
+    ]
+  },
+  {
+    "hwnd": 8653208,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      3,
+      874,
+      614,
+      1055
+    ]
+  },
+  {
+    "hwnd": 527288,
+    "title": "EditorAuxPanel",
+    "cls": "TPanel",
+    "rect": [
+      3,
+      874,
+      614,
+      1055
+    ]
+  },
+  {
+    "hwnd": 461814,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      3,
+      874,
+      614,
+      1055
+    ]
+  },
+  {
+    "hwnd": 790620,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      3,
+      874,
+      614,
+      1055
+    ]
+  },
+  {
+    "hwnd": 2099748,
+    "title": "",
+    "cls": "TScrollingStyleHook.TScrollWindow",
+    "rect": [
+      593,
+      898,
+      614,
+      1056
+    ]
+  },
+  {
+    "hwnd": 1510518,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      3,
+      874,
+      614,
+      898
+    ]
+  },
+  {
+    "hwnd": 920588,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      591,
+      875,
+      614,
+      898
+    ]
+  },
+  {
+    "hwnd": 5049258,
+    "title": "",
+    "cls": "TRichEdit",
+    "rect": [
+      3,
+      898,
+      614,
+      1056
+    ]
+  },
+  {
+    "hwnd": 4786974,
+    "title": "",
+    "cls": "TScrollingStyleHook.TScrollWindow",
+    "rect": [
+      3,
+      898,
+      3,
+      898
+    ]
+  },
+  {
+    "hwnd": 396920,
+    "title": "EditorAuxPanel",
+    "cls": "TPanel",
+    "rect": [
+      3,
+      874,
+      378,
+      1074
+    ]
+  },
+  {
+    "hwnd": 1117298,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      3,
+      958,
+      378,
+      1074
+    ]
+  },
+  {
+    "hwnd": 462314,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      3,
+      898,
+      378,
+      954
+    ]
+  },
+  {
+    "hwnd": 2822214,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      3,
+      140,
+      614,
+      870
+    ]
+  },
+  {
+    "hwnd": 790810,
+    "title": "Lista de Funções",
+    "cls": "TGradientPanel",
+    "rect": [
+      3,
+      140,
+      253,
+      860
+    ]
+  },
+  {
+    "hwnd": 2886448,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      3,
+      198,
+      253,
+      861
+    ]
+  },
+  {
+    "hwnd": 396844,
+    "title": "EditorInnerPanel",
+    "cls": "TPanel",
+    "rect": [
+      3,
+      140,
+      614,
+      870
+    ]
+  },
+  {
+    "hwnd": 396786,
+    "title": "",
+    "cls": "TStartPageStrategyFrame",
+    "rect": [
+      3,
+      140,
+      1586,
+      870
+    ]
+  },
+  {
+    "hwnd": 2362788,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      3,
+      140,
+      1586,
+      870
+    ]
+  },
+  {
+    "hwnd": 2231392,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      821,
+      259,
+      1336,
+      859
+    ]
+  },
+  {
+    "hwnd": 986440,
+    "title": "",
+    "cls": "TWritePanel",
+    "rect": [
+      836,
+      539,
+      1322,
+      590
+    ]
+  },
+  {
+    "hwnd": 462424,
+    "title": "",
+    "cls": "TProfitPollEdit",
+    "rect": [
+      840,
+      551,
+      1273,
+      577
+    ]
+  },
+  {
+    "hwnd": 462250,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      268,
+      259,
+      768,
+      859
+    ]
+  },
+  {
+    "hwnd": 396768,
+    "title": "",
+    "cls": "TStrategyCardItem",
+    "rect": [
+      268,
+      653,
+      768,
+      703
+    ]
+  },
+  {
+    "hwnd": 1576260,
+    "title": "",
+    "cls": "TStrategyCardItem",
+    "rect": [
+      268,
+      601,
+      768,
+      651
+    ]
+  },
+  {
+    "hwnd": 10095062,
+    "title": "",
+    "cls": "TStrategyCardItem",
+    "rect": [
+      268,
+      550,
+      768,
+      600
+    ]
+  },
+  {
+    "hwnd": 7408560,
+    "title": "",
+    "cls": "TStrategyCardItem",
+    "rect": [
+      268,
+      499,
+      768,
+      549
+    ]
+  },
+  {
+    "hwnd": 528000,
+    "title": "",
+    "cls": "TStrategyCardItem",
+    "rect": [
+      268,
+      448,
+      768,
+      498
+    ]
+  },
+  {
+    "hwnd": 1118378,
+    "title": "",
+    "cls": "TStrategyCardItem",
+    "rect": [
+      268,
+      396,
+      768,
+      446
+    ]
+  },
+  {
+    "hwnd": 856364,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      644,
+      306,
+      754,
+      386
+    ]
+  },
+  {
+    "hwnd": 1117322,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      401,
+      306,
+      511,
+      386
+    ]
+  },
+  {
+    "hwnd": 1576522,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      523,
+      306,
+      633,
+      386
+    ]
+  },
+  {
+    "hwnd": 987196,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      280,
+      306,
+      390,
+      386
+    ]
+  },
+  {
+    "hwnd": 396776,
+    "title": "ON",
+    "cls": "TOnOffSwitch",
+    "rect": [
+      1284,
+      155,
+      1322,
+      175
+    ]
+  },
+  {
+    "hwnd": 986416,
+    "title": "Editor",
+    "cls": "TPanel",
+    "rect": [
+      3,
+      171,
+      614,
+      870
+    ]
+  },
+  {
+    "hwnd": 2822192,
+    "title": "",
+    "cls": "TLanguageEditor",
+    "rect": [
+      3,
+      171,
+      614,
+      870
+    ]
+  },
+  {
+    "hwnd": 396826,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      3,
+      140,
+      614,
+      171
+    ]
+  },
+  {
+    "hwnd": 659100,
+    "title": "Exibir",
+    "cls": "TTBToolbar",
+    "rect": [
+      465,
+      141,
+      611,
+      170
+    ]
+  },
+  {
+    "hwnd": 396840,
+    "title": "LayoutTabPanel",
+    "cls": "TPanel",
+    "rect": [
+      5,
+      144,
+      463,
+      169
+    ]
+  },
+  {
+    "hwnd": 462366,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      8,
+      144,
+      463,
+      169
+    ]
+  },
+  {
+    "hwnd": 1183004,
+    "title": "Editor de Estratégias",
+    "cls": "TGradientPanel",
+    "rect": [
+      1,
+      69,
+      1874,
+      102
+    ]
+  },
+  {
+    "hwnd": 1445136,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      45,
+      69,
+      1729,
+      102
+    ]
+  },
+  {
+    "hwnd": 396916,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      45,
+      71,
+      1729,
+      101
+    ]
+  },
+  {
+    "hwnd": 8063502,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1,
+      71,
+      6,
+      101
+    ]
+  },
+  {
+    "hwnd": 331314,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1729,
+      71,
+      1757,
+      101
+    ]
+  },
+  {
+    "hwnd": 1379402,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1729,
+      71,
+      1757,
+      96
+    ]
+  },
+  {
+    "hwnd": 396742,
+    "title": "Editor de Estratégias",
+    "cls": "TGradientPanel",
+    "rect": [
+      4,
+      71,
+      45,
+      101
+    ]
+  },
+  {
+    "hwnd": 1641412,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1756,
+      71,
+      1871,
+      101
+    ]
+  },
+  {
+    "hwnd": 331438,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1756,
+      71,
+      1784,
+      96
+    ]
+  },
+  {
+    "hwnd": 3674080,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1811,
+      71,
+      1839,
+      96
+    ]
+  },
+  {
+    "hwnd": 331450,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1784,
+      71,
+      1812,
+      96
+    ]
+  },
+  {
+    "hwnd": 18942260,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1811,
+      71,
+      1839,
+      96
+    ]
+  },
+  {
+    "hwnd": 331296,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1839,
+      71,
+      1872,
+      96
+    ]
+  },
+  {
+    "hwnd": 7015422,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1,
+      69,
+      1140,
+      94
+    ]
+  },
+  {
+    "hwnd": 6949566,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1115,
+      69,
+      1140,
+      94
+    ]
+  },
+  {
+    "hwnd": 462206,
+    "title": "Editor de Estratégias",
+    "cls": "TLanguageEditorForm",
+    "rect": [
+      521,
+      355,
+      2466,
+      1580
+    ]
+  },
+  {
+    "hwnd": 1903800,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      810,
+      426,
+      2465,
+      1579
+    ]
+  },
+  {
+    "hwnd": 1117276,
+    "title": "pnlLeftBackTest",
+    "cls": "TGradientPanel",
+    "rect": [
+      523,
+      426,
+      811,
+      1579
+    ]
+  },
+  {
+    "hwnd": 1511394,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      523,
+      426,
+      811,
+      550
+    ]
+  },
+  {
+    "hwnd": 396716,
+    "title": "",
+    "cls": "TTBToolbar",
+    "rect": [
+      671,
+      473,
+      804,
+      501
+    ]
+  },
+  {
+    "hwnd": 723910,
+    "title": "",
+    "cls": "TAssetEdit",
+    "rect": [
+      529,
+      473,
+      662,
+      501
+    ]
+  },
+  {
+    "hwnd": 1182756,
+    "title": "pnlLeftBackTest",
+    "cls": "TGradientPanel",
+    "rect": [
+      523,
+      550,
+      811,
+      1579
+    ]
+  },
+  {
+    "hwnd": 3342442,
+    "title": "",
+    "cls": "TFenixScrollBox",
+    "rect": [
+      523,
+      550,
+      811,
+      1579
+    ]
+  },
+  {
+    "hwnd": 1837696,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      523,
+      550,
+      807,
+      1145
+    ]
+  },
+  {
+    "hwnd": 2297802,
+    "title": "pnlCosts",
+    "cls": "TGradientPanel",
+    "rect": [
+      523,
+      1075,
+      807,
+      1106
+    ]
+  },
+  {
+    "hwnd": 3018690,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      523,
+      1041,
+      807,
+      1072
+    ]
+  },
+  {
+    "hwnd": 1773448,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      523,
+      866,
+      807,
+      1039
+    ]
+  },
+  {
+    "hwnd": 1314700,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      523,
+      898,
+      807,
+      1039
+    ]
+  },
+  {
+    "hwnd": 1314752,
+    "title": "",
+    "cls": "TProfitTimeEdit",
+    "rect": [
+      530,
+      936,
+      663,
+      964
+    ]
+  },
+  {
+    "hwnd": 790430,
+    "title": "",
+    "cls": "TProfitTimeEdit",
+    "rect": [
+      671,
+      936,
+      804,
+      964
+    ]
+  },
+  {
+    "hwnd": 7801220,
+    "title": "",
+    "cls": "TProfitComboBox",
+    "rect": [
+      530,
+      1005,
+      663,
+      1031
+    ]
+  },
+  {
+    "hwnd": 4919188,
+    "title": "Horários de operação",
+    "cls": "TProfitCheckBox",
+    "rect": [
+      530,
+      908,
+      703,
+      929
+    ]
+  },
+  {
+    "hwnd": 1378860,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      523,
+      550,
+      807,
+      864
+    ]
+  },
+  {
+    "hwnd": 3148268,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      523,
+      581,
+      807,
+      864
+    ]
+  },
+  {
+    "hwnd": 13371806,
+    "title": "ON",
+    "cls": "TOnOffSwitch",
+    "rect": [
+      681,
+      836,
+      719,
+      856
+    ]
+  },
+  {
+    "hwnd": 1444830,
+    "title": "",
+    "cls": "TTBToolbar",
+    "rect": [
+      529,
+      670,
+      662,
+      698
+    ]
+  },
+  {
+    "hwnd": 3934940,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      530,
+      793,
+      663,
+      819
+    ]
+  },
+  {
+    "hwnd": 2886442,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      671,
+      729,
+      804,
+      755
+    ]
+  },
+  {
+    "hwnd": 2556566,
+    "title": "",
+    "cls": "TNelogicaSpin",
+    "rect": [
+      529,
+      729,
+      662,
+      755
+    ]
+  },
+  {
+    "hwnd": 2493542,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      1065,
+      451,
+      1353,
+      1149
+    ]
+  },
+  {
+    "hwnd": 2952030,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      523,
+      425,
+      2466,
+      426
+    ]
+  },
+  {
+    "hwnd": 1379306,
+    "title": "",
+    "cls": "TScrollBar",
+    "rect": [
+      566,
+      331,
+      592,
+      339
+    ]
+  },
+  {
+    "hwnd": 1838052,
+    "title": "",
+    "cls": "TScrollBar",
+    "rect": [
+      581,
+      331,
+      606,
+      339
+    ]
+  },
+  {
+    "hwnd": 2427814,
+    "title": "",
+    "cls": "TTBXMultiDock",
+    "rect": [
+      2465,
+      426,
+      2465,
+      1579
+    ]
+  },
+  {
+    "hwnd": 1313924,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      523,
+      389,
+      2466,
+      425
+    ]
+  },
+  {
+    "hwnd": 2428044,
+    "title": "",
+    "cls": "TTBDock",
+    "rect": [
+      526,
+      391,
+      2465,
+      424
+    ]
+  },
+  {
+    "hwnd": 987780,
+    "title": "",
+    "cls": "TTBToolbar",
+    "rect": [
+      2338,
+      391,
+      2466,
+      424
+    ]
+  },
+  {
+    "hwnd": 331456,
+    "title": "Exibir",
+    "cls": "TTBToolbar",
+    "rect": [
+      526,
+      391,
+      2465,
+      424
+    ]
+  },
+  {
+    "hwnd": 1379316,
+    "title": "DevelopmentPanel",
+    "cls": "TPanel",
+    "rect": [
+      1253,
+      386,
+      1514,
+      887
+    ]
+  },
+  {
+    "hwnd": 3476466,
+    "title": "Panel1",
+    "cls": "TPanel",
+    "rect": [
+      1378,
+      516,
+      1514,
+      887
+    ]
+  },
+  {
+    "hwnd": 2886776,
+    "title": "GraphicPanel2",
+    "cls": "TPanel",
+    "rect": [
+      1379,
+      786,
+      1513,
+      886
+    ]
+  },
+  {
+    "hwnd": 789542,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      1379,
+      786,
+      1513,
+      886
+    ]
+  },
+  {
+    "hwnd": 4919988,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      810,
+      426,
+      2465,
+      1579
+    ]
+  },
+  {
+    "hwnd": 7015742,
+    "title": "StatisticsPanel",
+    "cls": "TGradientPanel",
+    "rect": [
+      810,
+      1086,
+      1331,
+      1809
+    ]
+  },
+  {
+    "hwnd": 660104,
+    "title": "VMDumpView",
+    "cls": "TPanel",
+    "rect": [
+      810,
+      1086,
+      1119,
+      1184
+    ]
+  },
+  {
+    "hwnd": 1051844,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      810,
+      1086,
+      1119,
+      1184
+    ]
+  },
+  {
+    "hwnd": 1969450,
+    "title": "StatisticsTabPanel",
+    "cls": "TGradientPanel",
+    "rect": [
+      810,
+      1781,
+      1331,
+      1809
+    ]
+  },
+  {
+    "hwnd": 1183050,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      811,
+      1781,
+      1330,
+      1807
+    ]
+  },
+  {
+    "hwnd": 3542082,
+    "title": "pnlGrid",
+    "cls": "TPanel",
+    "rect": [
+      810,
+      1086,
+      1331,
+      1781
+    ]
+  },
+  {
+    "hwnd": 1839110,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      810,
+      1086,
+      1331,
+      1781
+    ]
+  },
+  {
+    "hwnd": 1445092,
+    "title": "GraphicPanel",
+    "cls": "TPanel",
+    "rect": [
+      810,
+      426,
+      1331,
+      1082
+    ]
+  },
+  {
+    "hwnd": 4852288,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      813,
+      426,
+      1332,
+      456
+    ]
+  },
+  {
+    "hwnd": 1117210,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      813,
+      426,
+      1332,
+      456
+    ]
+  },
+  {
+    "hwnd": 1772794,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      810,
+      426,
+      1331,
+      456
+    ]
+  },
+  {
+    "hwnd": 1051910,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      813,
+      426,
+      1332,
+      456
+    ]
+  },
+  {
+    "hwnd": 8128846,
+    "title": "GraphicPanel",
+    "cls": "TPanel",
+    "rect": [
+      810,
+      456,
+      1331,
+      1082
+    ]
+  },
+  {
+    "hwnd": 8127134,
+    "title": "",
+    "cls": "TGraphicOrganizerPnl",
+    "rect": [
+      810,
+      456,
+      1331,
+      1082
+    ]
+  },
+  {
+    "hwnd": 4721714,
+    "title": "ScrollGraphicPanel",
+    "cls": "TPanel",
+    "rect": [
+      810,
+      1059,
+      1331,
+      1083
+    ]
+  },
+  {
+    "hwnd": 1642352,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      811,
+      1059,
+      1330,
+      1082
+    ]
+  },
+  {
+    "hwnd": 724730,
+    "title": "EditorPanel",
+    "cls": "TPanel",
+    "rect": [
+      810,
+      426,
+      2465,
+      1579
+    ]
+  },
+  {
+    "hwnd": 463644,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      811,
+      1161,
+      2464,
+      1577
+    ]
+  },
+  {
+    "hwnd": 2757058,
+    "title": "EditorAuxPanel",
+    "cls": "TPanel",
+    "rect": [
+      811,
+      1161,
+      2464,
+      1577
+    ]
+  },
+  {
+    "hwnd": 1315154,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      811,
+      1161,
+      2464,
+      1577
+    ]
+  },
+  {
+    "hwnd": 922330,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      811,
+      1161,
+      2464,
+      1577
+    ]
+  },
+  {
+    "hwnd": 2363134,
+    "title": "",
+    "cls": "TScrollingStyleHook.TScrollWindow",
+    "rect": [
+      2443,
+      1185,
+      2464,
+      1578
+    ]
+  },
+  {
+    "hwnd": 331446,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      811,
+      1161,
+      2464,
+      1185
+    ]
+  },
+  {
+    "hwnd": 331454,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      2441,
+      1163,
+      2464,
+      1186
+    ]
+  },
+  {
+    "hwnd": 3277490,
+    "title": "",
+    "cls": "TRichEdit",
+    "rect": [
+      811,
+      1185,
+      2464,
+      1578
+    ]
+  },
+  {
+    "hwnd": 331444,
+    "title": "",
+    "cls": "TScrollingStyleHook.TScrollWindow",
+    "rect": [
+      811,
+      1185,
+      811,
+      1185
+    ]
+  },
+  {
+    "hwnd": 463514,
+    "title": "EditorAuxPanel",
+    "cls": "TPanel",
+    "rect": [
+      811,
+      1161,
+      1186,
+      1361
+    ]
+  },
+  {
+    "hwnd": 987102,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      811,
+      1245,
+      1186,
+      1361
+    ]
+  },
+  {
+    "hwnd": 1904504,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      811,
+      1185,
+      1186,
+      1241
+    ]
+  },
+  {
+    "hwnd": 1444840,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      811,
+      428,
+      2464,
+      1158
+    ]
+  },
+  {
+    "hwnd": 725400,
+    "title": "Lista de Funções",
+    "cls": "TGradientPanel",
+    "rect": [
+      811,
+      428,
+      1061,
+      1158
+    ]
+  },
+  {
+    "hwnd": 4131256,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      811,
+      428,
+      1061,
+      453
+    ]
+  },
+  {
+    "hwnd": 3215076,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1036,
+      428,
+      1061,
+      453
+    ]
+  },
+  {
+    "hwnd": 1051794,
+    "title": "Busca Avançada",
+    "cls": "TGradientPanel",
+    "rect": [
+      811,
+      453,
+      1061,
+      486
+    ]
+  },
+  {
+    "hwnd": 920718,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      824,
+      456,
+      1049,
+      484
+    ]
+  },
+  {
+    "hwnd": 725342,
+    "title": "",
+    "cls": "TGridView",
+    "rect": [
+      811,
+      485,
+      1061,
+      1158
+    ]
+  },
+  {
+    "hwnd": 1118572,
+    "title": "EditorInnerPanel",
+    "cls": "TPanel",
+    "rect": [
+      1065,
+      428,
+      2464,
+      1158
+    ]
+  },
+  {
+    "hwnd": 5507792,
+    "title": "",
+    "cls": "TStartPageStrategyFrame",
+    "rect": [
+      1065,
+      428,
+      2751,
+      1158
+    ]
+  },
+  {
+    "hwnd": 6359782,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1065,
+      428,
+      2751,
+      1158
+    ]
+  },
+  {
+    "hwnd": 9897836,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1935,
+      546,
+      2450,
+      1146
+    ]
+  },
+  {
+    "hwnd": 3148834,
+    "title": "",
+    "cls": "TWritePanel",
+    "rect": [
+      1950,
+      826,
+      2436,
+      877
+    ]
+  },
+  {
+    "hwnd": 462532,
+    "title": "",
+    "cls": "TProfitPollEdit",
+    "rect": [
+      1954,
+      839,
+      2387,
+      865
+    ]
+  },
+  {
+    "hwnd": 2100086,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1381,
+      546,
+      1881,
+      1146
+    ]
+  },
+  {
+    "hwnd": 3345320,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1758,
+      594,
+      1868,
+      674
+    ]
+  },
+  {
+    "hwnd": 986984,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1515,
+      594,
+      1625,
+      674
+    ]
+  },
+  {
+    "hwnd": 2690916,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1636,
+      594,
+      1746,
+      674
+    ]
+  },
+  {
+    "hwnd": 2297660,
+    "title": "",
+    "cls": "TTransparentPanel",
+    "rect": [
+      1394,
+      594,
+      1504,
+      674
+    ]
+  },
+  {
+    "hwnd": 6884102,
+    "title": "ON",
+    "cls": "TOnOffSwitch",
+    "rect": [
+      2398,
+      443,
+      2436,
+      463
+    ]
+  },
+  {
+    "hwnd": 4132574,
+    "title": "Editor",
+    "cls": "TPanel",
+    "rect": [
+      1065,
+      459,
+      2464,
+      1158
+    ]
+  },
+  {
+    "hwnd": 789706,
+    "title": "",
+    "cls": "TLanguageEditor",
+    "rect": [
+      1065,
+      459,
+      2464,
+      1158
+    ]
+  },
+  {
+    "hwnd": 986276,
+    "title": "",
+    "cls": "TPanel",
+    "rect": [
+      1065,
+      428,
+      2464,
+      459
+    ]
+  },
+  {
+    "hwnd": 2362550,
+    "title": "Exibir",
+    "cls": "TTBToolbar",
+    "rect": [
+      2315,
+      429,
+      2461,
+      458
+    ]
+  },
+  {
+    "hwnd": 987700,
+    "title": "LayoutTabPanel",
+    "cls": "TPanel",
+    "rect": [
+      1068,
+      431,
+      2313,
+      456
+    ]
+  },
+  {
+    "hwnd": 1182974,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      1070,
+      431,
+      2313,
+      456
+    ]
+  },
+  {
+    "hwnd": 2624620,
+    "title": "Editor de Estratégias",
+    "cls": "TGradientPanel",
+    "rect": [
+      523,
+      356,
+      2466,
+      389
+    ]
+  },
+  {
+    "hwnd": 2100270,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      566,
+      356,
+      2320,
+      389
+    ]
+  },
+  {
+    "hwnd": 2296976,
+    "title": "",
+    "cls": "TFenixTabs",
+    "rect": [
+      566,
+      359,
+      2320,
+      389
+    ]
+  },
+  {
+    "hwnd": 2559018,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      523,
+      359,
+      528,
+      389
+    ]
+  },
+  {
+    "hwnd": 7015094,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      2320,
+      359,
+      2348,
+      389
+    ]
+  },
+  {
+    "hwnd": 6032078,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      2320,
+      359,
+      2348,
+      384
+    ]
+  },
+  {
+    "hwnd": 3017396,
+    "title": "Editor de Estratégias",
+    "cls": "TGradientPanel",
+    "rect": [
+      525,
+      359,
+      566,
+      389
+    ]
+  },
+  {
+    "hwnd": 3345068,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      2348,
+      359,
+      2463,
+      389
+    ]
+  },
+  {
+    "hwnd": 3672604,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      2348,
+      359,
+      2376,
+      384
+    ]
+  },
+  {
+    "hwnd": 2559796,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      2375,
+      359,
+      2403,
+      384
+    ]
+  },
+  {
+    "hwnd": 3215134,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      2403,
+      359,
+      2431,
+      384
+    ]
+  },
+  {
+    "hwnd": 5181212,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      2430,
+      359,
+      2463,
+      384
+    ]
+  },
+  {
+    "hwnd": 7932464,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      523,
+      356,
+      1662,
+      381
+    ]
+  },
+  {
+    "hwnd": 2363154,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      1636,
+      356,
+      1661,
+      381
+    ]
+  },
+  {
+    "hwnd": 791202,
+    "title": "Form1",
+    "cls": "TInternalSnapPreview",
+    "rect": [
+      1,
+      69,
+      171,
+      118
+    ]
+  }
+]

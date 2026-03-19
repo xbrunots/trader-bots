@@ -1,0 +1,300 @@
+// ============================================================
+// ABERTURA BOOK VAP
+// ------------------------------------------------------------
+// VERSAO DO DOCUMENTO: 1.0.1
+// ULTIMA ALTERACAO: 2026-03-17 17:20:00 -03:00
+// ------------------------------------------------------------
+// ROBO PARA A ABERTURA DO MERCADO.
+//
+// LOGICA SOBERANA:
+// 1. Comeca a trabalhar as 08:55.
+// 2. Procura acumulacao de lotes no VolumeAtPrice acima e abaixo
+//    do preco atual.
+// 3. Mede a dominancia do book usando BidSize / AskSize.
+// 4. So aceita compra quando a forca compradora do book for pelo
+//    menos 60% maior que a vendedora e a maior acumulacao do lado
+//    comprador tambem dominar o lado oposto.
+// 5. So aceita venda quando a forca vendedora do book for pelo
+//    menos 60% maior que a compradora e a maior acumulacao do lado
+//    vendedor tambem dominar o lado oposto.
+// 6. Todas as entradas sao por ordem limite no preco da acumulacao.
+// 7. Depois da entrada, usa scalp com alvo e stop fixos.
+//
+// OBSERVACAO:
+// Em NTSL nativa o book linha a linha do Super DOM nao fica exposto
+// no mesmo nivel de detalhe do DOM visual. Aqui usamos a melhor
+// aproximacao disponivel: BidSize/AskSize para dominancia
+// imediata e VolumeAtPrice para encontrar a acumulacao por preco.
+// ============================================================
+
+input
+  IntervaloVAPMin(1);
+  TipoVolumeVAP(2);              // 0=Quantidade, 1=Financeiro, 2=Negocios
+  LoteMinimoAcumulacao(1000);
+  MaxDistTicksBusca(160);
+  DistMinEntradaPontos(5);
+  DistMaxEntradaPontos(250);
+  OffsetEntrada(0);
+  DistMinReposicaoPontos(20);
+  FatorDominancia(1.60);
+  AlvoScalp(60);
+  StopScalp(60);
+  HoraInicio(855);
+  HoraFimEntrada(905);
+  HoraZerar(930);
+
+var
+  horarioEntradaOk       : Boolean;
+  horarioOperacaoOk      : Boolean;
+  saidaArmada            : Boolean;
+  forcandoSaida          : Boolean;
+  livroDisponivel        : Boolean;
+
+  dominioCompraLivro     : Boolean;
+  dominioVendaLivro      : Boolean;
+  dominioCompraZona      : Boolean;
+  dominioVendaZona       : Boolean;
+
+  i                      : Integer;
+  ladoDesejado           : Integer;   // 1 = compra, -1 = venda, 0 = nada
+  ladoPendente           : Integer;
+  ladoSaidaArmada        : Integer;
+
+  precoAtual             : Real;
+  precoBusca             : Real;
+  precoZonaCompra        : Real;
+  precoZonaVenda         : Real;
+  precoNovoPend          : Real;
+  precoPendente          : Real;
+  precoEntradaArmado     : Real;
+  qtdBusca               : Real;
+  qtdZonaCompra          : Real;
+  qtdZonaVenda           : Real;
+  bidTopo                : Real;
+  askTopo                : Real;
+  pontosAbertos          : Real;
+
+  gainAtingido           : Boolean;
+  lossAtingido           : Boolean;
+  zerarPosicaoAgora      : Boolean;
+
+inicio
+
+  precoAtual := Close;
+  horarioEntradaOk := (Time >= HoraInicio) e (Time < HoraFimEntrada);
+  horarioOperacaoOk := (Time < HoraZerar);
+
+  bidTopo := BidSize;
+  askTopo := AskSize;
+  livroDisponivel := ((bidTopo > 0) ou (askTopo > 0));
+
+  dominioCompraLivro := False;
+  dominioVendaLivro := False;
+
+  se ((bidTopo > 0) ou (askTopo > 0)) entao
+  inicio
+    dominioCompraLivro := (bidTopo > 0) e ((askTopo <= 0) ou (bidTopo >= (askTopo * FatorDominancia)));
+    dominioVendaLivro := (askTopo > 0) e ((bidTopo <= 0) ou (askTopo >= (bidTopo * FatorDominancia)));
+  fim;
+
+  gainAtingido := False;
+  lossAtingido := False;
+  zerarPosicaoAgora := False;
+
+  se (not horarioOperacaoOk) entao
+  inicio
+    se HasPendingOrders entao
+      CancelPendingOrders;
+
+    se HasPosition entao
+      ClosePosition;
+
+    saidaArmada := False;
+    forcandoSaida := False;
+    ladoSaidaArmada := 0;
+    ladoPendente := 0;
+    precoPendente := 0;
+    precoEntradaArmado := 0;
+  fim
+  senao
+  inicio
+    qtdZonaCompra := 0;
+    qtdZonaVenda := 0;
+    precoZonaCompra := 0;
+    precoZonaVenda := 0;
+
+    Para i := 1 ate MaxDistTicksBusca faca
+    inicio
+      precoBusca := precoAtual - (i * MinPriceIncrement);
+
+      se ((precoAtual - precoBusca) >= DistMinEntradaPontos) e
+         ((precoAtual - precoBusca) <= DistMaxEntradaPontos) entao
+      inicio
+        qtdBusca := VolumeAtPrice(IntervaloVAPMin, 0, TipoVolumeVAP, True, True, True)|precoBusca|;
+
+        se (qtdBusca >= LoteMinimoAcumulacao) e (qtdBusca > qtdZonaCompra) entao
+        inicio
+          precoZonaCompra := precoBusca + OffsetEntrada;
+
+          se (precoZonaCompra <= precoAtual) entao
+            qtdZonaCompra := qtdBusca;
+        fim;
+      fim;
+    fim;
+
+    Para i := 1 ate MaxDistTicksBusca faca
+    inicio
+      precoBusca := precoAtual + (i * MinPriceIncrement);
+
+      se ((precoBusca - precoAtual) >= DistMinEntradaPontos) e
+         ((precoBusca - precoAtual) <= DistMaxEntradaPontos) entao
+      inicio
+        qtdBusca := VolumeAtPrice(IntervaloVAPMin, 0, TipoVolumeVAP, True, True, True)|precoBusca|;
+
+        se (qtdBusca >= LoteMinimoAcumulacao) e (qtdBusca > qtdZonaVenda) entao
+        inicio
+          precoZonaVenda := precoBusca - OffsetEntrada;
+
+          se (precoZonaVenda >= precoAtual) entao
+            qtdZonaVenda := qtdBusca;
+        fim;
+      fim;
+    fim;
+
+    dominioCompraZona := (qtdZonaCompra >= LoteMinimoAcumulacao) e ((qtdZonaVenda <= 0) ou (qtdZonaCompra >= (qtdZonaVenda * FatorDominancia)));
+    dominioVendaZona := (qtdZonaVenda >= LoteMinimoAcumulacao) e ((qtdZonaCompra <= 0) ou (qtdZonaVenda >= (qtdZonaCompra * FatorDominancia)));
+
+    ladoDesejado := 0;
+    precoNovoPend := 0;
+
+    se horarioEntradaOk e livroDisponivel e dominioCompraLivro e dominioCompraZona e (precoZonaCompra > 0) entao
+    inicio
+      ladoDesejado := 1;
+      precoNovoPend := precoZonaCompra;
+    fim;
+
+    se horarioEntradaOk e livroDisponivel e dominioVendaLivro e dominioVendaZona e (precoZonaVenda > 0) entao
+    inicio
+      se (ladoDesejado = 0) ou (qtdZonaVenda > qtdZonaCompra) entao
+      inicio
+        ladoDesejado := -1;
+        precoNovoPend := precoZonaVenda;
+      fim;
+    fim;
+
+    se IsBought entao
+    inicio
+      ladoPendente := 0;
+      precoPendente := 0;
+
+      se (not saidaArmada) ou (ladoSaidaArmada <> 1) ou
+         (Abs(precoEntradaArmado - BuyPrice) >= MinPriceIncrement) entao
+      inicio
+        saidaArmada := True;
+        ladoSaidaArmada := 1;
+        precoEntradaArmado := BuyPrice;
+        forcandoSaida := False;
+      fim;
+
+      pontosAbertos := precoAtual - BuyPrice;
+      gainAtingido := (pontosAbertos >= AlvoScalp);
+      lossAtingido := (pontosAbertos <= (-StopScalp));
+      zerarPosicaoAgora := forcandoSaida ou gainAtingido ou lossAtingido;
+
+      se zerarPosicaoAgora entao
+      inicio
+        se HasPendingOrders entao
+          CancelPendingOrders;
+
+        SellToCoverAtMarket;
+        forcandoSaida := True;
+      fim;
+    fim
+    senao se IsSold entao
+    inicio
+      ladoPendente := 0;
+      precoPendente := 0;
+
+      se (not saidaArmada) ou (ladoSaidaArmada <> -1) ou
+         (Abs(precoEntradaArmado - SellPrice) >= MinPriceIncrement) entao
+      inicio
+        saidaArmada := True;
+        ladoSaidaArmada := -1;
+        precoEntradaArmado := SellPrice;
+        forcandoSaida := False;
+      fim;
+
+      pontosAbertos := SellPrice - precoAtual;
+      gainAtingido := (pontosAbertos >= AlvoScalp);
+      lossAtingido := (pontosAbertos <= (-StopScalp));
+      zerarPosicaoAgora := forcandoSaida ou gainAtingido ou lossAtingido;
+
+      se zerarPosicaoAgora entao
+      inicio
+        se HasPendingOrders entao
+          CancelPendingOrders;
+
+        BuyToCoverAtMarket;
+        forcandoSaida := True;
+      fim;
+    fim
+    senao
+    inicio
+      saidaArmada := False;
+      forcandoSaida := False;
+      ladoSaidaArmada := 0;
+      precoEntradaArmado := 0;
+
+      se (not horarioEntradaOk) e HasPendingOrders entao
+      inicio
+        CancelPendingOrders;
+        ladoPendente := 0;
+        precoPendente := 0;
+      fim;
+
+      se (ladoPendente <> 0) e (not HasPendingOrders) entao
+      inicio
+        ladoPendente := 0;
+        precoPendente := 0;
+      fim;
+
+      se (ladoPendente <> 0) e HasPendingOrders e ((ladoDesejado <> ladoPendente) ou (ladoDesejado = 0)) entao
+      inicio
+        CancelPendingOrders;
+        ladoPendente := 0;
+        precoPendente := 0;
+      fim;
+
+      se (ladoPendente <> 0) e HasPendingOrders e (ladoDesejado <> 0) e
+         (Abs(precoNovoPend - precoPendente) >= DistMinReposicaoPontos) entao
+      inicio
+        CancelPendingOrders;
+        ladoPendente := 0;
+        precoPendente := 0;
+      fim;
+
+      se horarioEntradaOk e (ladoPendente = 0) e (not HasPendingOrders) e (ladoDesejado <> 0) entao
+      inicio
+        se (ladoDesejado = 1) entao
+        inicio
+          BuyLimit(precoNovoPend);
+          PlotText("AB", clGreen, 0, 8);
+          ladoPendente := 1;
+          precoPendente := precoNovoPend;
+        fim;
+
+        se (ladoDesejado = -1) entao
+        inicio
+          SellShortLimit(precoNovoPend);
+          PlotText("AV", clRed, 2, 8);
+          ladoPendente := -1;
+          precoPendente := precoNovoPend;
+        fim;
+      fim;
+    fim;
+
+    Plot(precoZonaCompra);
+    Plot2(precoZonaVenda);
+  fim;
+
+fim;

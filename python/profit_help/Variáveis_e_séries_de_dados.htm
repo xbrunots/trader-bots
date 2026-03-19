@@ -1,0 +1,64 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Variáveis e séries de dados</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+</head>
+
+<body>
+ <p style="text-align:left"> <a href="Intro.htm">Home</a> &gt; <a href="Introdu&ccedil;&atilde;o_Estrategia.htm">Módulo de Estratégias</a> &gt; Variáveis e séries de dados</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Variáveis e séries de dados</h1>
+<p>As variáveis são utilizadas para armazenar valores a serem usados dentro 
+ do fluxo do código. Elas podem ser <b>três tipos:</b></p>
+<ul>
+	<li><p><b>Float (Real):</b> Representa números de ponto flutuante (reais)</p></li>
+	<li><p><b>Intege (Inteiro)r:</b> Representa números inteiros;</p></li>
+	<li><p><b>Boolean (Booleano):</b> Representa um tipo booleano (true 
+	 [verdadeiro] ou false [falso])</p></li>
+</ul>
+<p>As variáveis na linguagem oferecem uma flexibilidade muito maior do 
+ que na maioria dos sistemas de programação conhecidos. Na verdade, todas 
+ as variáveis são séries de dados, o que significa que é possível navegar 
+ entre valores atuais e passados.</p>
+<h3>Acessando dados anteriores</h3>
+<p>O dado atual de uma variável pode ser descrito por Variavel[0]. O número 
+ entre colchetes indica o dado de quantos períodos anteriores deseja-se 
+ acessar (sendo 0, portanto, da barra corrente). Para ilustrar melhor, 
+ vamos a um exemplo:</p>
+<p>sResult := Preco[1];</p>
+<p>A linha de código acima está atribuindo o valor da variável Preco[1] 
+ para a variável sResult. Imagine que Preço corresponde a todos os valores 
+ de fechamento da série de dados de um certo ativo, como na tabela abaixo:</p>
+<p style="text-align: center;"><img src="images/estrategias_2.jpg" alt="" style="border: none;" border="0"></p>
+<p>Portanto, Preco[1] refere-se ao valor de ontem do preço de fechamento 
+ (sResult vale então 12,40 em nosso exemplo). Dessa forma, o número inteiro 
+ que especificarmos entre colchetes indica ao sistema quantos períodos 
+ no passado deve-se acessar a informação.</p>
+<h3>Séries de dados</h3>
+<p>As séries de dados, são os valores decorrentes de cada candle do gráfico 
+ e são denominados da seguinte maneira:</p>
+<ul>
+	<li><p><b>Open (Abertura):</b> Retorna o valor de abertura da barra 
+	 atual.</p></li>
+	<br>
+	
+	<li><p><b>Close (Fechamento):</b> Retorna o valor de fechamento da 
+	 barra atual.</p></li>
+	<br>
+	
+	<li><p><b>Low (Minima):</b> Retorna o valor mínimo da barra atual.</p></li>
+	<br>
+	
+	<li><p><b>High (Fechamento):</b> Retorna o valor máximo da barra atual.</p></li>
+	<br>
+	
+	<li><p><b>Quantity (Quantidade): </b>Retorna o valor da quantidade 
+	 da barra atual.</p></li>
+</ul>
+</body>
+</html>

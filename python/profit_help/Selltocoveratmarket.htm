@@ -1,0 +1,27 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Função Selltocoveratmarket</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+</head>
+
+<body>
+ <p style="text-align:left"><a href="Intro.htm">Home</a> &gt; Função Selltocoveratmarket</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Função SellToCoverAtMarket</h1>
+<p>A função SellToCoverAtMarket tem como funcionalidade realizar o envio 
+ de ordem de venda à mercado caso exista uma posição de Compra no determinado 
+ ativo.</p>
+<h3>Sintaxe</h3>
+<p><b>SellToCoverAtMarket</b></p>
+<h3>Exemplo</h3>
+<p>No exemplo abaixo, caso a máxima atual seja maior que a máxima anterior 
+ e exista uma posição de compra, irá enviar uma ordem a mercado utilizando 
+ a função SellToCoverAtMarket para fechar a operação.</p>
+<p><b>if(High &gt; High[1] and Isbought) then SellToCoverAtMarket</b></p>
+</body>
+</html>

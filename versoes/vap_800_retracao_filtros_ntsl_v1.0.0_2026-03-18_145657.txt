@@ -1,0 +1,441 @@
+// ============================================================
+// VAP 800 RETRACAO FILTRADO
+// ------------------------------------------------------------
+// VERSAO DO DOCUMENTO: 1.0.0
+// ULTIMA ALTERACAO: 2026-03-16 16:13:34 -03:00
+// ------------------------------------------------------------
+// IDEIA:
+// 1. Procura niveis de Volume At Price com quantidade >= 800.
+// 2. Se o nivel estiver acima do preco atual, prepara venda
+//    1 tick antes do nivel.
+// 3. Se o nivel estiver abaixo do preco atual, prepara compra
+//    1 tick antes do nivel.
+// 4. Mantem apenas 1 ordem pendente por vez.
+// 5. Cancela a ordem quando o nivel perde a qualificacao.
+// 6. Depois da entrada, busca scalp de 50 pontos.
+//
+// OBSERVACAO IMPORTANTE:
+// Este codigo usa Volume At Price da NTSL, ou seja, volume/quantidade
+// negociado por preco. Ele nao le o lote vivo da escada do DOM linha
+// a linha. Sem ProfitDLL, esta e a aproximacao nativa correta no Profit.
+//
+// USO RECOMENDADO:
+// - WIN
+// - Automacao Tick a Tick
+// - Qtd da automacao = 1
+// ============================================================
+
+input
+  IntervaloVAPMin(5);
+  LoteMinimo(800);
+  MaxDistTicksBusca(40);
+  OffsetEntrada(5);
+  AlvoScalp(50);
+  StopScalp(100);
+  HoraInicio(900);
+  HoraFim(1745);
+
+  // ----------------------------------------------------------
+  // CHAVES BOOLEANAS DOS FILTROS
+  // True  = filtro ligado
+  // False = filtro desligado
+  // ----------------------------------------------------------
+  UsarFiltroHorario(True);
+  UsarFiltroDistancia(True);
+  UsarFiltroVWAP(True);
+  UsarFiltroEMA(True);
+  UsarFiltroVolumeFinanceiro(False);
+  UsarFiltroLivroTopo(False);
+  UsarFiltroCandleConfirmacao(True);
+  UsarFiltroExaustao(True);
+  UsarFiltroAgressao(False);
+
+  // ----------------------------------------------------------
+  // PARAMETROS DOS FILTROS
+  // ----------------------------------------------------------
+  DistMaxTicksEntrada(12);
+  PeriodoEMA(21);
+  DistMaxVWAP(80);
+  FatorVolumeFinanceiro(1.10);
+  PeriodoVolumeFinanceiro(20);
+  FatorLivroTopo(1.10);
+  FatorAgressao(1.15);
+  MinRangeExaustao(40);
+  MaxRangeExaustao(250);
+
+var
+  // Controle principal
+  horarioOk              : Boolean;
+  temNivelCompra         : Boolean;
+  temNivelVenda          : Boolean;
+  compraValida           : Boolean;
+  vendaValida            : Boolean;
+  precisaReposicionar    : Boolean;
+
+  // Filtros
+  filtroHorarioOk        : Boolean;
+  filtroDistanciaCompra  : Boolean;
+  filtroDistanciaVenda   : Boolean;
+  filtroVWAPCompra       : Boolean;
+  filtroVWAPVenda        : Boolean;
+  filtroEMACompra        : Boolean;
+  filtroEMAVenda         : Boolean;
+  filtroVolFinCompra     : Boolean;
+  filtroVolFinVenda      : Boolean;
+  filtroLivroCompra      : Boolean;
+  filtroLivroVenda       : Boolean;
+  filtroCandleCompra     : Boolean;
+  filtroCandleVenda      : Boolean;
+  filtroExaustaoCompra   : Boolean;
+  filtroExaustaoVenda    : Boolean;
+  filtroAgressaoCompra   : Boolean;
+  filtroAgressaoVenda    : Boolean;
+
+  // Busca dos niveis
+  i                      : Integer;
+  ladoNovo               : Integer;
+  ladoPendente           : Integer;
+  precoAtual             : Real;
+  precoBusca             : Real;
+  qtdBusca               : Real;
+  nivelCompra            : Real;
+  nivelVenda             : Real;
+  distCompra             : Real;
+  distVenda              : Real;
+  precoPendente          : Real;
+  precoNovoPend          : Real;
+
+  // Contexto de mercado
+  ema21                  : Real;
+  vwapAtual              : Real;
+  volumeFinanceiro       : Real;
+  mediaVolumeFinanceiro  : Real;
+  bidTopo                : Real;
+  askTopo                : Real;
+  agressaoCompra         : Real;
+  agressaoVenda          : Real;
+  rangeAtual             : Real;
+
+  // Saidas
+  alvoC                  : Real;
+  stopC                  : Real;
+  alvoV                  : Real;
+  stopV                  : Real;
+
+inicio
+
+  // ==========================================================
+  // BLOCO 1 - CONTEXTO BASE
+  // ==========================================================
+  precoAtual            := Close;
+  ema21                 := MediaExp(PeriodoEMA, Close);
+  vwapAtual             := VWAP(1);
+  volumeFinanceiro      := FinancialVol(False, False);
+  mediaVolumeFinanceiro := Media(PeriodoVolumeFinanceiro, volumeFinanceiro);
+  bidTopo               := BidSize;
+  askTopo               := AskSize;
+  agressaoCompra        := AgressionVolBuy;
+  agressaoVenda         := AgressionVolSell;
+  rangeAtual            := High - Low;
+
+  // ==========================================================
+  // BLOCO 2 - FILTRO DE HORARIO
+  // ==========================================================
+  horarioOk := (Time >= HoraInicio) e (Time < HoraFim);
+
+  se UsarFiltroHorario entao
+    filtroHorarioOk := horarioOk
+  senao
+    filtroHorarioOk := True;
+
+  // Fora do horario: cancela ordens e zera
+  se not filtroHorarioOk entao
+  inicio
+    se HasPendingOrders entao
+      CancelPendingOrders;
+
+    se HasPosition entao
+      ClosePosition;
+  fim
+  senao
+  inicio
+
+    // ========================================================
+    // BLOCO 3 - PROCURA NIVEIS DO VAP ACIMA E ABAIXO DO PRECO
+    // ========================================================
+    temNivelCompra := False;
+    temNivelVenda  := False;
+    nivelCompra    := 0;
+    nivelVenda     := 0;
+    distCompra     := 999999;
+    distVenda      := 999999;
+
+    Para i := 1 ate MaxDistTicksBusca faca
+    inicio
+      // ----------------------------------------------
+      // Nivel acima do preco atual: candidato de venda
+      // ----------------------------------------------
+      precoBusca := precoAtual + (i * MinPriceIncrement);
+      qtdBusca := VolumeAtPrice(IntervaloVAPMin, 0, 0, True, True, True)|precoBusca|;
+
+      se (qtdBusca >= LoteMinimo) e ((precoBusca - precoAtual) < distVenda) entao
+      inicio
+        temNivelVenda := True;
+        nivelVenda := precoBusca;
+        distVenda := precoBusca - precoAtual;
+      fim;
+
+      // ----------------------------------------------
+      // Nivel abaixo do preco atual: candidato de compra
+      // ----------------------------------------------
+      precoBusca := precoAtual - (i * MinPriceIncrement);
+      qtdBusca := VolumeAtPrice(IntervaloVAPMin, 0, 0, True, True, True)|precoBusca|;
+
+      se (qtdBusca >= LoteMinimo) e ((precoAtual - precoBusca) < distCompra) entao
+      inicio
+        temNivelCompra := True;
+        nivelCompra := precoBusca;
+        distCompra := precoAtual - precoBusca;
+      fim;
+    fim;
+
+    // ========================================================
+    // BLOCO 4 - FILTROS DE COMPRA
+    // ========================================================
+    se UsarFiltroDistancia entao
+      filtroDistanciaCompra := temNivelCompra e (distCompra <= (DistMaxTicksEntrada * MinPriceIncrement))
+    senao
+      filtroDistanciaCompra := temNivelCompra;
+
+    se UsarFiltroVWAP entao
+      filtroVWAPCompra := temNivelCompra e (nivelCompra <= (vwapAtual + DistMaxVWAP))
+    senao
+      filtroVWAPCompra := True;
+
+    // Compra procura fundo/retracao: idealmente preco abaixo da EMA ou perto dela
+    se UsarFiltroEMA entao
+      filtroEMACompra := temNivelCompra e (precoAtual <= (ema21 + MinPriceIncrement))
+    senao
+      filtroEMACompra := True;
+
+    se UsarFiltroVolumeFinanceiro entao
+      filtroVolFinCompra := (volumeFinanceiro >= (mediaVolumeFinanceiro * FatorVolumeFinanceiro))
+    senao
+      filtroVolFinCompra := True;
+
+    // Compra quer dominancia de compra no topo
+    se UsarFiltroLivroTopo entao
+      filtroLivroCompra := (bidTopo >= (askTopo * FatorLivroTopo))
+    senao
+      filtroLivroCompra := True;
+
+    // Candle de compra: fecha melhor do que abre e nao fecha no fundo
+    se UsarFiltroCandleConfirmacao entao
+      filtroCandleCompra := (Close >= Open) e ((Close - Low) >= ((High - Low) * 0.45))
+    senao
+      filtroCandleCompra := True;
+
+    // Exaustao compradora: range razoavel e fundo testado
+    se UsarFiltroExaustao entao
+      filtroExaustaoCompra := (rangeAtual >= MinRangeExaustao) e (rangeAtual <= MaxRangeExaustao) e (Low <= Low[1])
+    senao
+      filtroExaustaoCompra := True;
+
+    se UsarFiltroAgressao entao
+      filtroAgressaoCompra := (agressaoCompra >= (agressaoVenda * FatorAgressao))
+    senao
+      filtroAgressaoCompra := True;
+
+    compraValida :=
+      temNivelCompra e
+      filtroDistanciaCompra e
+      filtroVWAPCompra e
+      filtroEMACompra e
+      filtroVolFinCompra e
+      filtroLivroCompra e
+      filtroCandleCompra e
+      filtroExaustaoCompra e
+      filtroAgressaoCompra;
+
+    // ========================================================
+    // BLOCO 5 - FILTROS DE VENDA
+    // ========================================================
+    se UsarFiltroDistancia entao
+      filtroDistanciaVenda := temNivelVenda e (distVenda <= (DistMaxTicksEntrada * MinPriceIncrement))
+    senao
+      filtroDistanciaVenda := temNivelVenda;
+
+    se UsarFiltroVWAP entao
+      filtroVWAPVenda := temNivelVenda e (nivelVenda >= (vwapAtual - DistMaxVWAP))
+    senao
+      filtroVWAPVenda := True;
+
+    // Venda procura topo/retracao: idealmente preco acima da EMA ou perto dela
+    se UsarFiltroEMA entao
+      filtroEMAVenda := temNivelVenda e (precoAtual >= (ema21 - MinPriceIncrement))
+    senao
+      filtroEMAVenda := True;
+
+    se UsarFiltroVolumeFinanceiro entao
+      filtroVolFinVenda := (volumeFinanceiro >= (mediaVolumeFinanceiro * FatorVolumeFinanceiro))
+    senao
+      filtroVolFinVenda := True;
+
+    // Venda quer dominancia de venda no topo
+    se UsarFiltroLivroTopo entao
+      filtroLivroVenda := (askTopo >= (bidTopo * FatorLivroTopo))
+    senao
+      filtroLivroVenda := True;
+
+    // Candle de venda: fecha pior do que abre e nao fecha no topo
+    se UsarFiltroCandleConfirmacao entao
+      filtroCandleVenda := (Close <= Open) e ((High - Close) >= ((High - Low) * 0.45))
+    senao
+      filtroCandleVenda := True;
+
+    // Exaustao vendedora: range razoavel e topo testado
+    se UsarFiltroExaustao entao
+      filtroExaustaoVenda := (rangeAtual >= MinRangeExaustao) e (rangeAtual <= MaxRangeExaustao) e (High >= High[1])
+    senao
+      filtroExaustaoVenda := True;
+
+    se UsarFiltroAgressao entao
+      filtroAgressaoVenda := (agressaoVenda >= (agressaoCompra * FatorAgressao))
+    senao
+      filtroAgressaoVenda := True;
+
+    vendaValida :=
+      temNivelVenda e
+      filtroDistanciaVenda e
+      filtroVWAPVenda e
+      filtroEMAVenda e
+      filtroVolFinVenda e
+      filtroLivroVenda e
+      filtroCandleVenda e
+      filtroExaustaoVenda e
+      filtroAgressaoVenda;
+
+    // ========================================================
+    // BLOCO 6 - DECISAO: QUAL LADO FICA VALIDO
+    // --------------------------------------------------------
+    // Se os dois lados estiverem validos, pega o mais proximo.
+    // ========================================================
+    ladoNovo := 0;
+    precoNovoPend := 0;
+
+    se compraValida e (not vendaValida) entao
+    inicio
+      ladoNovo := 1;
+      precoNovoPend := nivelCompra + OffsetEntrada;
+    fim;
+
+    se vendaValida e (not compraValida) entao
+    inicio
+      ladoNovo := -1;
+      precoNovoPend := nivelVenda - OffsetEntrada;
+    fim;
+
+    se compraValida e vendaValida entao
+    inicio
+      se (distCompra < distVenda) entao
+      inicio
+        ladoNovo := 1;
+        precoNovoPend := nivelCompra + OffsetEntrada;
+      fim
+      senao
+      inicio
+        ladoNovo := -1;
+        precoNovoPend := nivelVenda - OffsetEntrada;
+      fim;
+    fim;
+
+    // ========================================================
+    // BLOCO 7 - GESTAO DA POSICAO
+    // ========================================================
+    se IsBought entao
+    inicio
+      alvoC := BuyPrice + AlvoScalp;
+      stopC := BuyPrice - StopScalp;
+
+      SellToCoverLimit(alvoC);
+      SellToCoverStop(stopC, stopC);
+    fim
+    senao se IsSold entao
+    inicio
+      alvoV := SellPrice - AlvoScalp;
+      stopV := SellPrice + StopScalp;
+
+      BuyToCoverLimit(alvoV);
+      BuyToCoverStop(stopV, stopV);
+    fim
+    senao
+    inicio
+      // ======================================================
+      // BLOCO 8 - GESTAO DE ORDEM PENDENTE
+      // ------------------------------------------------------
+      // Mantem somente 1 ordem pendente por vez.
+      // Se o nivel perder qualificacao, cancela.
+      // Se trocar o lado ou o preco, cancela e reapregoa.
+      // ======================================================
+      se (ladoNovo = 0) entao
+      inicio
+        se HasPendingOrders entao
+          CancelPendingOrders;
+
+        ladoPendente := 0;
+        precoPendente := 0;
+      fim
+      senao
+      inicio
+        precisaReposicionar := False;
+
+        se (not HasPendingOrders) entao
+          precisaReposicionar := True;
+
+        se (ladoPendente <> ladoNovo) entao
+          precisaReposicionar := True;
+
+        se (Abs(precoPendente - precoNovoPend) >= MinPriceIncrement) entao
+          precisaReposicionar := True;
+
+        se precisaReposicionar entao
+        inicio
+          se HasPendingOrders entao
+            CancelPendingOrders;
+
+          se (ladoNovo = 1) entao
+            BuyLimit(precoNovoPend);
+
+          se (ladoNovo = -1) entao
+            SellShortLimit(precoNovoPend);
+
+          ladoPendente := ladoNovo;
+          precoPendente := precoNovoPend;
+        fim;
+      fim;
+    fim;
+
+    // ========================================================
+    // BLOCO 9 - PLOTS VISUAIS
+    // --------------------------------------------------------
+    // Plot 1 = EMA
+    // Plot 2 = VWAP
+    // Plot 3 = nivel de compra encontrado
+    // Plot 4 = nivel de venda encontrado
+    // ========================================================
+    Plot(ema21);
+    Plot2(vwapAtual);
+
+    se temNivelCompra entao
+      Plot3(nivelCompra)
+    senao
+      Plot3(0);
+
+    se temNivelVenda entao
+      Plot4(nivelVenda)
+    senao
+      Plot4(0);
+
+  fim;
+
+fim;

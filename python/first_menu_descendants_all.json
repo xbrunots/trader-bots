@@ -1,0 +1,1731 @@
+[
+  {
+    "text": "Form1",
+    "name": "Form1",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L0, T68, R375, B1058)"
+  },
+  {
+    "text": "Editar perfil",
+    "name": "Editar perfil",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L375, T228, R750, B258)"
+  },
+  {
+    "text": "pnlLeft",
+    "name": "pnlLeft",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L1310, T1108, R1920, B1141)"
+  },
+  {
+    "text": "TBXInfoBar",
+    "name": "TBXInfoBar",
+    "class": "Toolbar",
+    "ctype": "ToolBar",
+    "rect": "(L1311, T1110, R1919, B1138)"
+  },
+  {
+    "text": "Alerta de Performance",
+    "name": "Alerta de Performance",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1311, T1110, R1482, B1138)"
+  },
+  {
+    "text": "14/03/2026 02:22:26",
+    "name": "14/03/2026 02:22:26",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1495, T1115, R1625, B1133)"
+  },
+  {
+    "text": "5.0.3.233",
+    "name": "5.0.3.233",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1638, T1110, R1734, B1138)"
+  },
+  {
+    "text": "100%",
+    "name": "100%",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1840, T1115, R1890, B1133)"
+  },
+  {
+    "text": "pnlWindows",
+    "name": "pnlWindows",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L0, T1108, R1310, B1141)"
+  },
+  {
+    "text": "TBXWindows",
+    "name": "TBXWindows",
+    "class": "Toolbar",
+    "ctype": "ToolBar",
+    "rect": "(L10, T1109, R1310, B1140)"
+  },
+  {
+    "text": "Workspace",
+    "name": "Workspace",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L20, T1110, R123, B1138)"
+  },
+  {
+    "text": "Editor de Estratégias",
+    "name": "Editor de Estratégias",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L130, T1110, R159, B1138)"
+  },
+  {
+    "text": "Gráfico",
+    "name": "Gráfico",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L171, T1110, R200, B1138)"
+  },
+  {
+    "text": "Livro de Ofertas",
+    "name": "Livro de Ofertas",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L213, T1110, R242, B1138)"
+  },
+  {
+    "text": "Automação de Estratégias",
+    "name": "Automação de Estratégias",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L254, T1110, R283, B1138)"
+  },
+  {
+    "text": "Menu",
+    "name": "Menu",
+    "class": "Menu",
+    "ctype": "MenuBar",
+    "rect": "(L0, T0, R1626, B33)"
+  },
+  {
+    "text": "ProfitUltra - Teste",
+    "name": "ProfitUltra - Teste",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L3, T4, R127, B29)"
+  },
+  {
+    "text": "ToggleToolbarMode",
+    "name": "ToggleToolbarMode",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L126, T3, R155, B31)"
+  },
+  {
+    "text": "TRIAL",
+    "name": "TRIAL",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L155, T3, R225, B31)"
+  },
+  {
+    "text": "ULTRA",
+    "name": "ULTRA",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L225, T3, R299, B31)"
+  },
+  {
+    "text": "Arquivo",
+    "name": "Arquivo",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L299, T3, R358, B31)"
+  },
+  {
+    "text": "Gráfico",
+    "name": "Gráfico",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L358, T3, R413, B31)"
+  },
+  {
+    "text": "Exibir",
+    "name": "Exibir",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L413, T3, R458, B31)"
+  },
+  {
+    "text": "Estudos",
+    "name": "Estudos",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L458, T3, R518, B31)"
+  },
+  {
+    "text": "Ferramentas",
+    "name": "Ferramentas",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L518, T3, R607, B31)"
+  },
+  {
+    "text": "Opções",
+    "name": "Opções",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L606, T3, R664, B31)"
+  },
+  {
+    "text": "Negociação",
+    "name": "Negociação",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L664, T3, R745, B31)"
+  },
+  {
+    "text": "Notícias",
+    "name": "Notícias",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L745, T3, R804, B31)"
+  },
+  {
+    "text": "Estratégias",
+    "name": "Estratégias",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L804, T3, R884, B31)"
+  },
+  {
+    "text": "Copy Invest",
+    "name": "Copy Invest",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L884, T3, R970, B31)"
+  },
+  {
+    "text": "Tape Reading",
+    "name": "Tape Reading",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L970, T3, R1065, B31)"
+  },
+  {
+    "text": "Cotações",
+    "name": "Cotações",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1065, T3, R1134, B31)"
+  },
+  {
+    "text": "Workspaces",
+    "name": "Workspaces",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1134, T3, R1219, B31)"
+  },
+  {
+    "text": "Janela",
+    "name": "Janela",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1219, T3, R1270, B31)"
+  },
+  {
+    "text": "Aprenda",
+    "name": "Aprenda",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1270, T3, R1334, B31)"
+  },
+  {
+    "text": "Ajuda",
+    "name": "Ajuda",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1334, T3, R1382, B31)"
+  },
+  {
+    "text": "Buscar",
+    "name": "Buscar",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1381, T4, R1407, B29)"
+  },
+  {
+    "text": "Compartilhar",
+    "name": "Compartilhar",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1408, T3, R1437, B31)"
+  },
+  {
+    "text": " ",
+    "name": " ",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1915, T41, R1920, B59)"
+  },
+  {
+    "text": "Ticker",
+    "name": "Ticker",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L805, T36, R855, B64)"
+  },
+  {
+    "text": "Editar lista",
+    "name": "Editar lista",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1003, T36, R1031, B64)"
+  },
+  {
+    "text": "Notícias",
+    "name": "Notícias",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1055, T36, R1116, B64)"
+  },
+  {
+    "text": "Market Report",
+    "name": "Market Report",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1116, T36, R1144, B64)"
+  },
+  {
+    "text": "BM&C News",
+    "name": "BM&C News",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1144, T36, R1172, B64)"
+  },
+  {
+    "text": "Notícias",
+    "name": "Notícias",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1171, T36, R1199, B64)"
+  },
+  {
+    "text": "Calendário Econômico",
+    "name": "Calendário Econômico",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1199, T36, R1227, B64)"
+  },
+  {
+    "text": "Negociação",
+    "name": "Negociação",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L504, T36, R588, B64)"
+  },
+  {
+    "text": "Comprar",
+    "name": "Comprar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L588, T36, R616, B64)"
+  },
+  {
+    "text": "Vender",
+    "name": "Vender",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L615, T36, R643, B64)"
+  },
+  {
+    "text": "SuperDOM",
+    "name": "SuperDOM",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L643, T36, R671, B64)"
+  },
+  {
+    "text": "Lista de Ordens",
+    "name": "Lista de Ordens",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L670, T36, R698, B64)"
+  },
+  {
+    "text": "Posição",
+    "name": "Posição",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L698, T36, R726, B64)"
+  },
+  {
+    "text": "Relatório de Performance",
+    "name": "Relatório de Performance",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L725, T36, R753, B64)"
+  },
+  {
+    "text": "Gestão de Risco",
+    "name": "Gestão de Risco",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L753, T36, R781, B64)"
+  },
+  {
+    "text": "Ferramentas",
+    "name": "Ferramentas",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1251, T36, R1342, B64)"
+  },
+  {
+    "text": "Replay Multi",
+    "name": "Replay Multi",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1343, T36, R1371, B64)"
+  },
+  {
+    "text": "Grade de Cotações",
+    "name": "Grade de Cotações",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1370, T36, R1398, B64)"
+  },
+  {
+    "text": "Livro de Ofertas",
+    "name": "Livro de Ofertas",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1398, T36, R1426, B64)"
+  },
+  {
+    "text": "Times & Trades",
+    "name": "Times & Trades",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1425, T36, R1453, B64)"
+  },
+  {
+    "text": "Volume at Price",
+    "name": "Volume at Price",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1453, T36, R1481, B64)"
+  },
+  {
+    "text": "Monitor de Mercado",
+    "name": "Monitor de Mercado",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1480, T36, R1508, B64)"
+  },
+  {
+    "text": "Connect - Barra Lateral",
+    "name": "Connect - Barra Lateral",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1508, T36, R1536, B64)"
+  },
+  {
+    "text": "Alarmes",
+    "name": "Alarmes",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1535, T36, R1563, B64)"
+  },
+  {
+    "text": "NeloStore",
+    "name": "NeloStore",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1563, T36, R1591, B64)"
+  },
+  {
+    "text": "Exibir",
+    "name": "Exibir",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L376, T36, R424, B64)"
+  },
+  {
+    "text": "Arrumar Janelas Contidas",
+    "name": "Arrumar Janelas Contidas",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L424, T36, R452, B64)"
+  },
+  {
+    "text": "Travar Janelas",
+    "name": "Travar Janelas",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L451, T36, R479, B64)"
+  },
+  {
+    "text": "Gráfico",
+    "name": "Gráfico",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L10, T36, R68, B64)"
+  },
+  {
+    "text": "Novo Gráfico",
+    "name": "Novo Gráfico",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L68, T36, R96, B64)"
+  },
+  {
+    "text": "Período",
+    "name": "Período",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L95, T36, R186, B64)"
+  },
+  {
+    "text": "Indicadores",
+    "name": "Indicadores",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L186, T36, R214, B64)"
+  },
+  {
+    "text": "Zoom In",
+    "name": "Zoom In",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L214, T36, R242, B64)"
+  },
+  {
+    "text": "Zoom Out",
+    "name": "Zoom Out",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L241, T36, R269, B64)"
+  },
+  {
+    "text": "Zoom por Área",
+    "name": "Zoom por Área",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L269, T36, R297, B64)"
+  },
+  {
+    "text": "Zoom por Período",
+    "name": "Zoom por Período",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L296, T36, R324, B64)"
+  },
+  {
+    "text": "Tipo de Gráfico",
+    "name": "Tipo de Gráfico",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L324, T36, R352, B64)"
+  },
+  {
+    "text": "DockablePanelReplay",
+    "name": "DockablePanelReplay",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L0, T1058, R1920, B1108)"
+  },
+  {
+    "text": "pnlButton",
+    "name": "pnlButton",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L336, T1060, R470, B1105)"
+  },
+  {
+    "text": "pnlTicker",
+    "name": "pnlTicker",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L78, T1059, R183, B1107)"
+  },
+  {
+    "text": "WINJ26",
+    "name": "WINJ26",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L79, T1071, R168, B1095)"
+  },
+  {
+    "text": "pnlDate",
+    "name": "pnlDate",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L226, T1059, R329, B1107)"
+  },
+  {
+    "text": "Estudos",
+    "name": "Estudos",
+    "class": "Toolbar",
+    "ctype": "ToolBar",
+    "rect": "(L1876, T68, R1920, B1058)"
+  },
+  {
+    "text": "Nenhum Estudo",
+    "name": "Nenhum Estudo",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T78, R1913, B106)"
+  },
+  {
+    "text": "Cruz",
+    "name": "Cruz",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T105, R1913, B133)"
+  },
+  {
+    "text": "Apagador",
+    "name": "Apagador",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T133, R1913, B161)"
+  },
+  {
+    "text": "Mão",
+    "name": "Mão",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T168, R1913, B196)"
+  },
+  {
+    "text": "Magnético",
+    "name": "Magnético",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T195, R1913, B223)"
+  },
+  {
+    "text": "Qualquer intervalo",
+    "name": "Qualquer intervalo",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1879, T258, R1918, B286)"
+  },
+  {
+    "text": "Aplicar em todos os layouts do ativo",
+    "name": "Aplicar em todos os layouts do ativo",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1879, T285, R1918, B313)"
+  },
+  {
+    "text": "Cor",
+    "name": "Cor",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1879, T313, R1918, B341)"
+  },
+  {
+    "text": "Caneta",
+    "name": "Caneta",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1879, T348, R1918, B376)"
+  },
+  {
+    "text": "Linha",
+    "name": "Linha",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T383, R1913, B411)"
+  },
+  {
+    "text": "Segmento de Reta",
+    "name": "Segmento de Reta",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T410, R1913, B438)"
+  },
+  {
+    "text": "Seta",
+    "name": "Seta",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T438, R1913, B466)"
+  },
+  {
+    "text": "Sequência",
+    "name": "Sequência",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T465, R1913, B493)"
+  },
+  {
+    "text": "Canal",
+    "name": "Canal",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T493, R1913, B521)"
+  },
+  {
+    "text": "Resistência",
+    "name": "Resistência",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T520, R1913, B548)"
+  },
+  {
+    "text": "Risco e Ganho",
+    "name": "Risco e Ganho",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T548, R1913, B576)"
+  },
+  {
+    "text": "Linhas Gêmeas",
+    "name": "Linhas Gêmeas",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T575, R1913, B603)"
+  },
+  {
+    "text": "VWAP Ancorado",
+    "name": "VWAP Ancorado",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T603, R1913, B631)"
+  },
+  {
+    "text": "Texto",
+    "name": "Texto",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T638, R1913, B666)"
+  },
+  {
+    "text": "Seta Positiva",
+    "name": "Seta Positiva",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T665, R1913, B693)"
+  },
+  {
+    "text": "Seta Negativa",
+    "name": "Seta Negativa",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T693, R1913, B721)"
+  },
+  {
+    "text": "Preço de Fibonacci",
+    "name": "Preço de Fibonacci",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T728, R1913, B756)"
+  },
+  {
+    "text": "Canal de Fibonacci",
+    "name": "Canal de Fibonacci",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T755, R1913, B783)"
+  },
+  {
+    "text": "Arcos de Fibonacci",
+    "name": "Arcos de Fibonacci",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T783, R1913, B811)"
+  },
+  {
+    "text": "Fibonacci Fan",
+    "name": "Fibonacci Fan",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T810, R1913, B838)"
+  },
+  {
+    "text": "Projeção de Fibonacci",
+    "name": "Projeção de Fibonacci",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T838, R1913, B866)"
+  },
+  {
+    "text": "Fibonacci Pitchfork",
+    "name": "Fibonacci Pitchfork",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T865, R1913, B893)"
+  },
+  {
+    "text": "Variação de Data",
+    "name": "Variação de Data",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T900, R1913, B928)"
+  },
+  {
+    "text": "Variação de Preço",
+    "name": "Variação de Preço",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T928, R1913, B956)"
+  },
+  {
+    "text": "Variação de Data e Preço",
+    "name": "Variação de Data e Preço",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T955, R1913, B983)"
+  },
+  {
+    "text": "Retângulo",
+    "name": "Retângulo",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1884, T990, R1913, B1018)"
+  },
+  {
+    "text": "Mais botões",
+    "name": "Mais botões",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1879, T1040, R1918, B1055)"
+  },
+  {
+    "text": "Espaço de trabalho",
+    "name": "Espaço de trabalho",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L0, T68, R1875, B1058)"
+  },
+  {
+    "text": "JOCK_VOLUME_5MIN_WIN",
+    "name": "JOCK_VOLUME_5MIN_WIN",
+    "class": "Dialog",
+    "ctype": "Window",
+    "rect": "(L986, T120, R1875, B1041)"
+  },
+  {
+    "text": "Automação de Estratégias",
+    "name": "Automação de Estratégias",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L988, T154, R1874, B1040)"
+  },
+  {
+    "text": "TTBToolBarMiddle",
+    "name": "TTBToolBarMiddle",
+    "class": "Toolbar",
+    "ctype": "ToolBar",
+    "rect": "(L1415, T159, R1454, B187)"
+  },
+  {
+    "text": "   ",
+    "name": "   ",
+    "class": "Toolbar",
+    "ctype": "ToolBar",
+    "rect": "(L1460, T159, R1489, B187)"
+  },
+  {
+    "text": "pnlStrategiesBottom",
+    "name": "pnlStrategiesBottom",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L988, T581, R1874, B1009)"
+  },
+  {
+    "text": "pnlStrategyDetails",
+    "name": "pnlStrategyDetails",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L988, T581, R1874, B1009)"
+  },
+  {
+    "text": "pnlStrategiesTop",
+    "name": "pnlStrategiesTop",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L988, T190, R1874, B575)"
+  },
+  {
+    "text": "Uma coluna à esquerda",
+    "name": "Uma coluna à esquerda",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1031, T96, R1044, B104)"
+  },
+  {
+    "text": "Posição",
+    "name": "Posição",
+    "class": "Thumb",
+    "ctype": "Thumb",
+    "rect": "(L1044, T96, R1065, B104)"
+  },
+  {
+    "text": "Uma página à direita",
+    "name": "Uma página à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L0, T0, R0, B0)"
+  },
+  {
+    "text": "Uma coluna à direita",
+    "name": "Uma coluna à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1045, T96, R1058, B104)"
+  },
+  {
+    "text": "Uma coluna à esquerda",
+    "name": "Uma coluna à esquerda",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1046, T96, R1059, B104)"
+  },
+  {
+    "text": "Posição",
+    "name": "Posição",
+    "class": "Thumb",
+    "ctype": "Thumb",
+    "rect": "(L1059, T96, R1080, B104)"
+  },
+  {
+    "text": "Uma página à direita",
+    "name": "Uma página à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L0, T0, R0, B0)"
+  },
+  {
+    "text": "Uma coluna à direita",
+    "name": "Uma coluna à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1059, T96, R1072, B104)"
+  },
+  {
+    "text": "JOCK_VOLUME_5MIN_WIN",
+    "name": "JOCK_VOLUME_5MIN_WIN",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L988, T121, R1874, B154)"
+  },
+  {
+    "text": "JOCK_VOLUME_5MIN_WIN",
+    "name": "JOCK_VOLUME_5MIN_WIN",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L990, T124, R1031, B154)"
+  },
+  {
+    "text": "SuperDOM",
+    "name": "SuperDOM",
+    "class": "Dialog",
+    "ctype": "Window",
+    "rect": "(L0, T68, R938, B1058)"
+  },
+  {
+    "text": "pnlPositionEd",
+    "name": "pnlPositionEd",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L236, T899, R335, B927)"
+  },
+  {
+    "text": " ",
+    "name": " ",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L264, T1033, R698, B1124)"
+  },
+  {
+    "text": "Loss",
+    "name": "Loss",
+    "class": "CheckBox",
+    "ctype": "CheckBox",
+    "rect": "(L449, T1056, R524, B1077)"
+  },
+  {
+    "text": "Gain",
+    "name": "Gain",
+    "class": "CheckBox",
+    "ctype": "CheckBox",
+    "rect": "(L364, T1056, R439, B1077)"
+  },
+  {
+    "text": "HeaderPanel",
+    "name": "HeaderPanel",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L1, T126, R936, B167)"
+  },
+  {
+    "text": "Uma coluna à esquerda",
+    "name": "Uma coluna à esquerda",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L45, T44, R58, B52)"
+  },
+  {
+    "text": "Posição",
+    "name": "Posição",
+    "class": "Thumb",
+    "ctype": "Thumb",
+    "rect": "(L58, T44, R79, B52)"
+  },
+  {
+    "text": "Uma página à direita",
+    "name": "Uma página à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L0, T0, R0, B0)"
+  },
+  {
+    "text": "Uma coluna à direita",
+    "name": "Uma coluna à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L59, T44, R72, B52)"
+  },
+  {
+    "text": "Uma coluna à esquerda",
+    "name": "Uma coluna à esquerda",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L60, T44, R73, B52)"
+  },
+  {
+    "text": "Posição",
+    "name": "Posição",
+    "class": "Thumb",
+    "ctype": "Thumb",
+    "rect": "(L73, T44, R94, B52)"
+  },
+  {
+    "text": "Uma página à direita",
+    "name": "Uma página à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L0, T0, R0, B0)"
+  },
+  {
+    "text": "Uma coluna à direita",
+    "name": "Uma coluna à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L73, T44, R86, B52)"
+  },
+  {
+    "text": "SuperDOM",
+    "name": "SuperDOM",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L1, T69, R936, B102)"
+  },
+  {
+    "text": "SuperDOM",
+    "name": "SuperDOM",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L4, T71, R45, B101)"
+  },
+  {
+    "text": "Editor de Estratégias",
+    "name": "Editor de Estratégias",
+    "class": "Dialog",
+    "ctype": "Window",
+    "rect": "(L0, T68, R1875, B1058)"
+  },
+  {
+    "text": "pnlCosts",
+    "name": "pnlCosts",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L1586, T523, R1870, B762)"
+  },
+  {
+    "text": "ON",
+    "name": "ON",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L1745, T425, R1783, B445)"
+  },
+  {
+    "text": " Tudo ",
+    "name": " Tudo ",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L1593, T259, R1726, B287)"
+  },
+  {
+    "text": "Abrir ao executar",
+    "name": "Abrir ao executar",
+    "class": "CheckBox",
+    "ctype": "CheckBox",
+    "rect": "(L1594, T1028, R1743, B1049)"
+  },
+  {
+    "text": "pnlConfigurationWrapper",
+    "name": "pnlConfigurationWrapper",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L1586, T139, R1874, B1020)"
+  },
+  {
+    "text": "Uma coluna à esquerda",
+    "name": "Uma coluna à esquerda",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L45, T44, R58, B52)"
+  },
+  {
+    "text": "Posição",
+    "name": "Posição",
+    "class": "Thumb",
+    "ctype": "Thumb",
+    "rect": "(L58, T44, R79, B52)"
+  },
+  {
+    "text": "Uma página à direita",
+    "name": "Uma página à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L0, T0, R0, B0)"
+  },
+  {
+    "text": "Uma coluna à direita",
+    "name": "Uma coluna à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L59, T44, R72, B52)"
+  },
+  {
+    "text": "Uma coluna à esquerda",
+    "name": "Uma coluna à esquerda",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L60, T44, R73, B52)"
+  },
+  {
+    "text": "Posição",
+    "name": "Posição",
+    "class": "Thumb",
+    "ctype": "Thumb",
+    "rect": "(L73, T44, R94, B52)"
+  },
+  {
+    "text": "Uma página à direita",
+    "name": "Uma página à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L0, T0, R0, B0)"
+  },
+  {
+    "text": "Uma coluna à direita",
+    "name": "Uma coluna à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L73, T44, R86, B52)"
+  },
+  {
+    "text": "Execução",
+    "name": "Execução",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1749, T106, R1872, B134)"
+  },
+  {
+    "text": "Exibir",
+    "name": "Exibir",
+    "class": "Toolbar",
+    "ctype": "ToolBar",
+    "rect": "(L5, T104, R1746, B137)"
+  },
+  {
+    "text": "Arquivo",
+    "name": "Arquivo",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L8, T111, R56, B129)"
+  },
+  {
+    "text": "Nova",
+    "name": "Nova",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L60, T106, R89, B134)"
+  },
+  {
+    "text": "Abrir",
+    "name": "Abrir",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L89, T106, R118, B134)"
+  },
+  {
+    "text": "Salvar",
+    "name": "Salvar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L118, T106, R147, B134)"
+  },
+  {
+    "text": "Salvar como",
+    "name": "Salvar como",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L146, T106, R175, B134)"
+  },
+  {
+    "text": "Deletar",
+    "name": "Deletar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L175, T106, R204, B134)"
+  },
+  {
+    "text": "Fechar",
+    "name": "Fechar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L204, T106, R233, B134)"
+  },
+  {
+    "text": "Importar/Exportar",
+    "name": "Importar/Exportar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L233, T106, R262, B134)"
+  },
+  {
+    "text": "Estratégia",
+    "name": "Estratégia",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L278, T111, R341, B129)"
+  },
+  {
+    "text": "Verificar",
+    "name": "Verificar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L345, T106, R374, B134)"
+  },
+  {
+    "text": "Próximo",
+    "name": "Próximo",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L374, T106, R403, B134)"
+  },
+  {
+    "text": "Entrar",
+    "name": "Entrar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L403, T106, R432, B134)"
+  },
+  {
+    "text": "Executar",
+    "name": "Executar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L431, T106, R460, B134)"
+  },
+  {
+    "text": "Parar",
+    "name": "Parar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L460, T106, R489, B134)"
+  },
+  {
+    "text": "Formatar",
+    "name": "Formatar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L489, T106, R518, B134)"
+  },
+  {
+    "text": "Aumentar Base",
+    "name": "Aumentar Base",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L518, T106, R547, B134)"
+  },
+  {
+    "text": "Automação",
+    "name": "Automação",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L563, T111, R632, B129)"
+  },
+  {
+    "text": "Automatizar",
+    "name": "Automatizar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L636, T106, R665, B134)"
+  },
+  {
+    "text": "Otimizar",
+    "name": "Otimizar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L665, T106, R694, B134)"
+  },
+  {
+    "text": "Desempenho",
+    "name": "Desempenho",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L710, T106, R824, B134)"
+  },
+  {
+    "text": "Loja",
+    "name": "Loja",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L840, T106, R869, B134)"
+  },
+  {
+    "text": "Configurações",
+    "name": "Configurações",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L869, T106, R898, B134)"
+  },
+  {
+    "text": "Manual de Estratégias (NTSL)",
+    "name": "Manual de Estratégias (NTSL)",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L898, T106, R927, B134)"
+  },
+  {
+    "text": "StatisticsPanel",
+    "name": "StatisticsPanel",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L619, T485, R1587, B1056)"
+  },
+  {
+    "text": "StatisticsTabPanel",
+    "name": "StatisticsTabPanel",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L619, T1029, R1587, B1057)"
+  },
+  {
+    "text": "pnlGrid",
+    "name": "pnlGrid",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L619, T485, R1587, B1029)"
+  },
+  {
+    "text": "GraphicPanel",
+    "name": "GraphicPanel",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L619, T139, R1587, B482)"
+  },
+  {
+    "text": "Exibir",
+    "name": "Exibir",
+    "class": "Toolbar",
+    "ctype": "ToolBar",
+    "rect": "(L1550, T139, R1584, B167)"
+  },
+  {
+    "text": "Alterna Gráficos",
+    "name": "Alterna Gráficos",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1553, T139, R1582, B167)"
+  },
+  {
+    "text": "GraphicPanel",
+    "name": "GraphicPanel",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L619, T171, R1587, B481)"
+  },
+  {
+    "text": "ScrollGraphicPanel",
+    "name": "ScrollGraphicPanel",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L619, T458, R1587, B482)"
+  },
+  {
+    "text": "TimeScale",
+    "name": "TimeScale",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L619, T409, R1515, B458)"
+  },
+  {
+    "text": "EditorPanel",
+    "name": "EditorPanel",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L1, T139, R615, B1057)"
+  },
+  {
+    "text": "EditorAuxPanel",
+    "name": "EditorAuxPanel",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L3, T874, R614, B1055)"
+  },
+  {
+    "text": "Vertical",
+    "name": "Vertical",
+    "class": "ScrollBar",
+    "ctype": "ScrollBar",
+    "rect": "(L593, T898, R619, B1056)"
+  },
+  {
+    "text": "Uma linha acima",
+    "name": "Uma linha acima",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L593, T898, R619, B919)"
+  },
+  {
+    "text": "Uma linha abaixo",
+    "name": "Uma linha abaixo",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L593, T1035, R619, B1056)"
+  },
+  {
+    "text": "EditorInnerPanel",
+    "name": "EditorInnerPanel",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L3, T140, R614, B870)"
+  },
+  {
+    "text": "Editor",
+    "name": "Editor",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L3, T171, R614, B870)"
+  },
+  {
+    "text": "Exibir",
+    "name": "Exibir",
+    "class": "Toolbar",
+    "ctype": "ToolBar",
+    "rect": "(L465, T141, R611, B170)"
+  },
+  {
+    "text": "Buscar",
+    "name": "Buscar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L468, T143, R497, B171)"
+  },
+  {
+    "text": "Compartilhar estratégia atual",
+    "name": "Compartilhar estratégia atual",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L496, T144, R522, B169)"
+  },
+  {
+    "text": "Arquivos e Documentação",
+    "name": "Arquivos e Documentação",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L523, T143, R552, B171)"
+  },
+  {
+    "text": "Depuração",
+    "name": "Depuração",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L551, T143, R580, B171)"
+  },
+  {
+    "text": "Execução",
+    "name": "Execução",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L580, T143, R609, B171)"
+  },
+  {
+    "text": "LayoutTabPanel",
+    "name": "LayoutTabPanel",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L5, T144, R463, B169)"
+  },
+  {
+    "text": "Editor de Estratégias",
+    "name": "Editor de Estratégias",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L1, T69, R1874, B102)"
+  },
+  {
+    "text": "Editor de Estratégias",
+    "name": "Editor de Estratégias",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L4, T71, R45, B101)"
+  },
+  {
+    "text": "Editor de Estratégias",
+    "name": "Editor de Estratégias",
+    "class": "Dialog",
+    "ctype": "Window",
+    "rect": "(L521, T355, R2466, B1580)"
+  },
+  {
+    "text": "pnlLeftBackTest",
+    "name": "pnlLeftBackTest",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L523, T426, R811, B1579)"
+  },
+  {
+    "text": " 1 Minuto  ",
+    "name": " 1 Minuto  ",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L671, T473, R804, B501)"
+  },
+  {
+    "text": "pnlLeftBackTest",
+    "name": "pnlLeftBackTest",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L523, T550, R811, B1579)"
+  },
+  {
+    "text": "pnlCosts",
+    "name": "pnlCosts",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L523, T1075, R807, B1106)"
+  },
+  {
+    "text": "Horários de operação",
+    "name": "Horários de operação",
+    "class": "CheckBox",
+    "ctype": "CheckBox",
+    "rect": "(L530, T908, R703, B929)"
+  },
+  {
+    "text": "ON",
+    "name": "ON",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L681, T836, R719, B856)"
+  },
+  {
+    "text": " Tudo ",
+    "name": " Tudo ",
+    "class": "MenuItem",
+    "ctype": "MenuItem",
+    "rect": "(L529, T670, R662, B698)"
+  },
+  {
+    "text": "Uma coluna à esquerda",
+    "name": "Uma coluna à esquerda",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L566, T331, R579, B339)"
+  },
+  {
+    "text": "Posição",
+    "name": "Posição",
+    "class": "Thumb",
+    "ctype": "Thumb",
+    "rect": "(L579, T331, R600, B339)"
+  },
+  {
+    "text": "Uma página à direita",
+    "name": "Uma página à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L0, T0, R0, B0)"
+  },
+  {
+    "text": "Uma coluna à direita",
+    "name": "Uma coluna à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L580, T331, R593, B339)"
+  },
+  {
+    "text": "Uma coluna à esquerda",
+    "name": "Uma coluna à esquerda",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L581, T331, R594, B339)"
+  },
+  {
+    "text": "Posição",
+    "name": "Posição",
+    "class": "Thumb",
+    "ctype": "Thumb",
+    "rect": "(L594, T331, R615, B339)"
+  },
+  {
+    "text": "Uma página à direita",
+    "name": "Uma página à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L0, T0, R0, B0)"
+  },
+  {
+    "text": "Uma coluna à direita",
+    "name": "Uma coluna à direita",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L594, T331, R607, B339)"
+  },
+  {
+    "text": "Exibir",
+    "name": "Exibir",
+    "class": "Toolbar",
+    "ctype": "ToolBar",
+    "rect": "(L526, T391, R2465, B424)"
+  },
+  {
+    "text": "Arquivo",
+    "name": "Arquivo",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L529, T399, R577, B417)"
+  },
+  {
+    "text": "Abrir",
+    "name": "Abrir",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L581, T394, R610, B422)"
+  },
+  {
+    "text": "Deletar",
+    "name": "Deletar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L610, T394, R639, B422)"
+  },
+  {
+    "text": "Fechar",
+    "name": "Fechar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L639, T394, R668, B422)"
+  },
+  {
+    "text": "Importar/Exportar",
+    "name": "Importar/Exportar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L668, T394, R697, B422)"
+  },
+  {
+    "text": "Estratégia",
+    "name": "Estratégia",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L713, T399, R776, B417)"
+  },
+  {
+    "text": "Executar",
+    "name": "Executar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L780, T394, R809, B422)"
+  },
+  {
+    "text": "Parar",
+    "name": "Parar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L809, T394, R838, B422)"
+  },
+  {
+    "text": "Aumentar Base",
+    "name": "Aumentar Base",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L838, T394, R867, B422)"
+  },
+  {
+    "text": "Automação",
+    "name": "Automação",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L883, T399, R952, B417)"
+  },
+  {
+    "text": "Automatizar",
+    "name": "Automatizar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L956, T394, R985, B422)"
+  },
+  {
+    "text": "Otimizar",
+    "name": "Otimizar",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L985, T394, R1014, B422)"
+  },
+  {
+    "text": "Desempenho",
+    "name": "Desempenho",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1030, T394, R1144, B422)"
+  },
+  {
+    "text": "Loja",
+    "name": "Loja",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1160, T394, R1189, B422)"
+  },
+  {
+    "text": "Configurações",
+    "name": "Configurações",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1189, T394, R1218, B422)"
+  },
+  {
+    "text": "Manual de Estratégias (NTSL)",
+    "name": "Manual de Estratégias (NTSL)",
+    "class": "Button",
+    "ctype": "Button",
+    "rect": "(L1218, T394, R1247, B422)"
+  },
+  {
+    "text": "Editor de Estratégias",
+    "name": "Editor de Estratégias",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L523, T356, R2466, B389)"
+  },
+  {
+    "text": "Editor de Estratégias",
+    "name": "Editor de Estratégias",
+    "class": "Pane",
+    "ctype": "Pane",
+    "rect": "(L525, T359, R566, B389)"
+  }
+]

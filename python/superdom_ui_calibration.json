@@ -1,0 +1,51 @@
+{
+  "asset": "WINJ26",
+  "qty_field": {
+    "x": 211,
+    "y": 866
+  },
+  "price_field": {
+    "x": 385,
+    "y": 866
+  },
+  "strategy_field": {
+    "x": 201,
+    "y": 892
+  },
+  "gain_value_field": {
+    "x": 205,
+    "y": 963
+  },
+  "loss_value_field": {
+    "x": 273,
+    "y": 963
+  },
+  "buy_limit_button": {
+    "x": 69,
+    "y": 720
+  },
+  "sell_limit_button": {
+    "x": 421,
+    "y": 720
+  },
+  "buy_market": {
+    "x": 154,
+    "y": 720
+  },
+  "sell_market": {
+    "x": 362,
+    "y": 720
+  },
+  "zero_position": {
+    "x": 243,
+    "y": 720
+  },
+  "cancel_all_and_zero": {
+    "x": 243,
+    "y": 720
+  },
+  "buy_limit_anchor": null,
+  "sell_limit_anchor": null,
+  "dom_row_height": 16,
+  "tick_size": 5.0
+}

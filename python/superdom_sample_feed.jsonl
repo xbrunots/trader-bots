@@ -1,0 +1,9 @@
+{"type":"book","ts":"2026-03-13T10:00:00.000","bid_price":128900.0,"bid_size":520.0,"ask_price":128905.0,"ask_size":310.0}
+{"type":"trade","ts":"2026-03-13T10:00:00.000","price":128900.0,"qty":80.0,"side":"sell"}
+{"type":"trade","ts":"2026-03-13T10:00:00.200","price":128900.0,"qty":90.0,"side":"sell"}
+{"type":"trade","ts":"2026-03-13T10:00:00.400","price":128905.0,"qty":120.0,"side":"buy"}
+{"type":"book","ts":"2026-03-13T10:00:00.600","bid_price":128905.0,"bid_size":540.0,"ask_price":128910.0,"ask_size":290.0}
+{"type":"trade","ts":"2026-03-13T10:00:00.650","price":128905.0,"qty":130.0,"side":"buy"}
+{"type":"trade","ts":"2026-03-13T10:00:00.900","price":128910.0,"qty":140.0,"side":"buy"}
+{"type":"trade","ts":"2026-03-13T10:00:01.300","price":128920.0,"qty":120.0,"side":"buy"}
+{"type":"trade","ts":"2026-03-13T10:00:01.700","price":128930.0,"qty":100.0,"side":"buy"}

@@ -1,0 +1,140 @@
+// ============================================================
+// START DAY
+// ------------------------------------------------------------
+// VERSAO DO DOCUMENTO: 1.1.2
+// ULTIMA ALTERACAO: 2026-03-18 16:05:00 -03:00
+// ------------------------------------------------------------
+// LOGICA SOBERANA:
+// 1. Compara o fechamento/preco atual do ativo do grafico com um
+//    ativo auxiliar declarado em multi-asset.
+// 2. A partir de 08:59 e ate a primeira entrada/zeragem:
+//    - compra se o fechamento do ativo auxiliar estiver maior
+//      que o fechamento do ativo do grafico
+//    - vende se o fechamento do ativo auxiliar estiver menor
+//      que o fechamento do ativo do grafico
+// 3. Enquanto nao houver posicao nem ordem pendente, envia uma
+//    ordem limite agressiva equivalente a mercado dentro da janela.
+// 4. Se o sinal virar antes da execucao, cancela a pendente e
+//    reenfila do lado correto.
+// 5. Escreve COMPRA ou VENDA no grafico conforme a indicacao.
+// 6. Apos a primeira posicao abrir, nao opera mais no dia.
+// 7. Zera e cancela pendencias no fim do dia.
+//
+// OBSERVACAO IMPORTANTE:
+// O multi-asset da NTSL foi implementado via const Asset("INDJ26", feedBMF),
+// conforme o manual oficial. Se quiser trocar o ativo de comparacao,
+// ajuste a linha const abaixo.
+// ============================================================
+
+const
+  ATIVO_REFERENCIA = Asset("INDJ26", feedBMF);
+
+input
+  TickerReferenciaInfo("INDJ26");   // informativo: ajuste tambem na linha const
+  HoraInicioLeilao(859);
+  HoraFimLeilao(902);               // legado: ignorado
+  OffsetEnvioAgressivo(2000);
+  HoraZeragem(1745);
+
+var
+  horarioLeilao         : Boolean;
+  entradaFeitaHoje      : Boolean;
+  diaControle           : Integer;
+  precoAtual            : Real;
+  precoReferencia       : Real;
+  precoEnvio            : Real;
+  sinalCompra           : Boolean;
+  sinalVenda            : Boolean;
+  ladoDesejado          : Integer;
+  ladoPendente          : Integer;
+
+inicio
+
+  se (diaControle <> Date) entao
+  inicio
+    diaControle := Date;
+    entradaFeitaHoje := False;
+    ladoPendente := 0;
+  fim;
+
+  precoAtual := Close;
+  precoReferencia := ATIVO_REFERENCIA.close;
+  horarioLeilao := (Time >= HoraInicioLeilao) e (Time < HoraZeragem);
+  precoEnvio := 0;
+
+  se precoReferencia > precoAtual entao
+    ladoDesejado := 1
+  senao se precoReferencia < precoAtual entao
+    ladoDesejado := -1
+  senao se ladoPendente <> 0 entao
+    ladoDesejado := ladoPendente
+  senao
+    ladoDesejado := 1;
+
+  sinalCompra := ladoDesejado = 1;
+  sinalVenda := ladoDesejado = -1;
+
+  se HasPosition entao
+    entradaFeitaHoje := True;
+
+  se (not HasPendingOrders) e (not HasPosition) entao
+    ladoPendente := 0;
+
+  se (Time >= HoraZeragem) entao
+  inicio
+    se HasPendingOrders entao
+      CancelPendingOrders;
+
+    se HasPosition entao
+      ClosePosition;
+  fim
+  senao
+  inicio
+    se horarioLeilao entao
+    inicio
+      se sinalCompra entao
+      inicio
+        precoEnvio := Close + OffsetEnvioAgressivo;
+        PlotText("COMPRA", clLime, 0, 10);
+        PaintBar(clLime);
+      fim
+      senao se sinalVenda entao
+      inicio
+        precoEnvio := Close - OffsetEnvioAgressivo;
+        PlotText("VENDA", clRed, 2, 10);
+        PaintBar(clRed);
+      fim;
+    fim;
+
+    se horarioLeilao e (not entradaFeitaHoje) e (not HasPosition) entao
+    inicio
+      se HasPendingOrders e (ladoPendente <> ladoDesejado) entao
+      inicio
+        CancelPendingOrders;
+        ladoPendente := 0;
+      fim;
+
+      se sinalCompra  entao
+      inicio
+        se (not HasPendingOrders) entao
+        inicio
+          BuyLimit(precoEnvio);
+          ladoPendente := 1;
+        fim;
+      fim
+      senao se sinalVenda  entao
+      inicio
+        se (not HasPendingOrders) entao
+        inicio
+          SellShortLimit(precoEnvio);
+          ladoPendente := -1;
+        fim;
+      fim;
+    fim;
+  fim;
+
+  Plot(precoReferencia);
+  Plot2(precoAtual);
+  Plot3(precoEnvio);
+
+fim;

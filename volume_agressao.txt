@@ -1,0 +1,354 @@
+Const
+  AlvoScalp             = 50;
+  StopScalp             = 40;
+  GatilhoBreakeven      = 30;
+  ProtecaoPositiva      = 15;
+  GatilhoTrailing       = 45;
+  DistanciaTrailing     = 15;
+  HoraInicio            = 915;
+  HoraFim               = 1700;
+  PeriodoMediaVolume    = 20;
+  PeriodoEMArapida      = 9;
+  PeriodoEMAlenta       = 21;
+  PeriodoEMAMacro       = 50;
+  CooldownBarras        = 3;
+  TimeStopBarras        = 3;
+  ProgressoMinimo       = 15;
+  StopResgate           = 10;
+
+Var
+  horarioOk             : Boolean;
+  cooldownOk            : Boolean;
+  posicaoAnterior       : Boolean;
+  iniciouCompra         : Boolean;
+  iniciouVenda          : Boolean;
+
+  macroCompra           : Boolean;
+  macroVenda            : Boolean;
+  volumeOk              : Boolean;
+  agressaoCompraOk      : Boolean;
+  agressaoVendaOk       : Boolean;
+  pressaoCompraOk       : Boolean;
+  pressaoVendaOk        : Boolean;
+  pullbackCompra        : Boolean;
+  pullbackVenda         : Boolean;
+  gatilhoCompra         : Boolean;
+  gatilhoVenda          : Boolean;
+  sinalCompra           : Boolean;
+  sinalVenda            : Boolean;
+  livroDisponivel       : Boolean;
+  agressaoDisponivel    : Boolean;
+  candleForteCompra     : Boolean;
+  candleForteVenda      : Boolean;
+
+  volumeFinanceiro      : Float;
+  mediaVolumeFinanceiro : Float;
+  ema9                  : Float;
+  ema21                 : Float;
+  ema50                 : Float;
+  vwapAtual             : Float;
+  agressaoSaldo         : Float;
+  agressaoCompra        : Float;
+  agressaoVenda         : Float;
+  bidTopo               : Float;
+  askTopo               : Float;
+  totalCompraLivro      : Float;
+  totalVendaLivro       : Float;
+  maximaPosicao         : Float;
+  minimaPosicao         : Float;
+  alvoAtual             : Float;
+  stopAtual             : Float;
+  stopEstrutural        : Float;
+  trailingAtual         : Float;
+
+  confirmacoesCompra    : Integer;
+  confirmacoesVenda     : Integer;
+  barraUltimaSaida      : Integer;
+  barraEntrada          : Integer;
+
+Inicio
+  // Marca a barra de saida para evitar reentrada imediata em congestao.
+  Se (posicaoAnterior e (Not HasPosition)) entao
+    barraUltimaSaida := CurrentBar;
+
+  Se (CurrentBar > 60) entao
+    inicio
+      horarioOk := (Time >= HoraInicio) e (Time < HoraFim);
+      cooldownOk := ((CurrentBar - barraUltimaSaida) > CooldownBarras);
+
+      // Tendencia macro: scalp apenas a favor da estrutura do momento.
+      ema9     := MediaExp(PeriodoEMArapida, Close);
+      ema21    := MediaExp(PeriodoEMAlenta, Close);
+      ema50    := MediaExp(PeriodoEMAMacro, Close);
+      vwapAtual := VWAP(1);
+
+      macroCompra :=
+        (Close > ema21) e
+        (ema21 > ema50) e
+        (ema9 > ema21) e
+        (Close > vwapAtual) e
+        (vwapAtual >= vwapAtual[1]) e
+        (ema21 >= ema21[1]);
+
+      macroVenda :=
+        (Close < ema21) e
+        (ema21 < ema50) e
+        (ema9 < ema21) e
+        (Close < vwapAtual) e
+        (vwapAtual <= vwapAtual[1]) e
+        (ema21 <= ema21[1]);
+
+      // Volume financeiro precisa estar acima da media para mostrar interesse real.
+      volumeFinanceiro      := FinancialVol(False, False);
+      mediaVolumeFinanceiro := Media(PeriodoMediaVolume, volumeFinanceiro);
+      volumeOk := (volumeFinanceiro > (mediaVolumeFinanceiro * 1.25));
+
+      // Leitura de agressao e pressao.
+      agressaoSaldo    := AgressionVolBalance;
+      agressaoCompra   := AgressionVolBuy;
+      agressaoVenda    := AgressionVolSell;
+      bidTopo          := BidSize;
+      askTopo          := AskSize;
+      totalCompraLivro := TotalBuyQtd();
+      totalVendaLivro  := TotalSellQtd();
+
+      agressaoDisponivel := ((agressaoCompra > 0) ou (agressaoVenda > 0));
+      livroDisponivel    := ((bidTopo > 0) ou (askTopo > 0) ou (totalCompraLivro > 0) ou (totalVendaLivro > 0));
+
+      agressaoCompraOk :=
+        (Not agressaoDisponivel) ou
+        ((agressaoSaldo > 0) e
+        (agressaoCompra > (agressaoVenda * 1.20)));
+
+      agressaoVendaOk :=
+        (Not agressaoDisponivel) ou
+        ((agressaoSaldo < 0) e
+        (agressaoVenda > (agressaoCompra * 1.20)));
+
+      pressaoCompraOk :=
+        (Not livroDisponivel) ou
+        ((bidTopo >= askTopo) e
+        (totalCompraLivro > (totalVendaLivro * 1.10)));
+
+      pressaoVendaOk :=
+        (Not livroDisponivel) ou
+        ((askTopo >= bidTopo) e
+        (totalVendaLivro > (totalCompraLivro * 1.10)));
+
+      // O melhor momento para o scalp e um pequeno pullback com retomada imediata.
+      pullbackCompra :=
+        (Low <= ema9) ou
+        (Low[1] <= ema9[1]) ou
+        (Low <= vwapAtual);
+
+      pullbackVenda :=
+        (High >= ema9) ou
+        (High[1] >= ema9[1]) ou
+        (High >= vwapAtual);
+
+      gatilhoCompra :=
+        (Close > Open) e
+        (Close > Close[1]) e
+        (Close >= ((High + Low) / 2));
+
+      gatilhoVenda :=
+        (Close < Open) e
+        (Close < Close[1]) e
+        (Close <= ((High + Low) / 2));
+
+      candleForteCompra :=
+        (Close >= (High - ((High - Low) * 0.25)));
+
+      candleForteVenda :=
+        (Close <= (Low + ((High - Low) * 0.25)));
+
+      // Volume e macro sao obrigatorios. Agressao e pressao agora precisam confirmar com mais forca.
+      confirmacoesCompra := 0;
+      confirmacoesVenda  := 0;
+
+      Se (agressaoCompraOk) entao
+        confirmacoesCompra := confirmacoesCompra + 1;
+      Se (pressaoCompraOk) entao
+        confirmacoesCompra := confirmacoesCompra + 1;
+
+      Se (agressaoVendaOk) entao
+        confirmacoesVenda := confirmacoesVenda + 1;
+      Se (pressaoVendaOk) entao
+        confirmacoesVenda := confirmacoesVenda + 1;
+
+      sinalCompra :=
+        horarioOk e
+        cooldownOk e
+        macroCompra e
+        volumeOk e
+        pullbackCompra e
+        gatilhoCompra e
+        candleForteCompra e
+        (confirmacoesCompra >= 2);
+
+      sinalVenda :=
+        horarioOk e
+        cooldownOk e
+        macroVenda e
+        volumeOk e
+        pullbackVenda e
+        gatilhoVenda e
+        candleForteVenda e
+        (confirmacoesVenda >= 2);
+
+      // Entradas.
+      Se (Not HasPosition) entao
+        inicio
+          Se (sinalCompra) entao
+            inicio
+              BuyAtMarket;
+              PaintBar(clLime);
+            fim;
+
+          Se ((Not HasPosition) e (sinalVenda) e (Not sinalCompra)) entao
+            inicio
+              SellShortAtMarket;
+              PaintBar(clRed);
+            fim;
+        fim;
+
+      // Reseta o estado interno quando estiver zerado.
+      Se (Not HasPosition) entao
+        inicio
+          iniciouCompra := False;
+          iniciouVenda  := False;
+          maximaPosicao := 0;
+          minimaPosicao := 0;
+        fim;
+
+      // Gestao da compra.
+      Se (IsBought) entao
+        inicio
+          Se (Not iniciouCompra) entao
+            inicio
+              maximaPosicao := High;
+              minimaPosicao := Low;
+              barraEntrada  := CurrentBar;
+              iniciouCompra := True;
+              iniciouVenda  := False;
+            fim;
+
+          Se (High > maximaPosicao) entao
+            maximaPosicao := High;
+
+          Se (Low < minimaPosicao) entao
+            minimaPosicao := Low;
+
+          alvoAtual := BuyPrice + AlvoScalp;
+          SellToCoverLimit(alvoAtual);
+
+          stopAtual := BuyPrice - StopScalp;
+          stopEstrutural := Low[1] - 10;
+
+          Se (Low[2] < Low[1]) entao
+            stopEstrutural := Low[2] - 10;
+
+          Se (stopEstrutural > stopAtual) entao
+            stopAtual := stopEstrutural;
+
+          Se ((maximaPosicao - BuyPrice) >= GatilhoBreakeven) entao
+            stopAtual := BuyPrice + ProtecaoPositiva;
+
+          Se ((maximaPosicao - BuyPrice) >= GatilhoTrailing) entao
+            inicio
+              trailingAtual := maximaPosicao - DistanciaTrailing;
+              Se (trailingAtual > stopAtual) entao
+                stopAtual := trailingAtual;
+            fim;
+
+          // Evita saida a mercado no meio do candle: em vez disso, aperta o stop.
+          Se (((CurrentBar - barraEntrada) >= TimeStopBarras) e ((maximaPosicao - BuyPrice) < ProgressoMinimo)) entao
+            inicio
+              Se ((BuyPrice - StopResgate) > stopAtual) entao
+                stopAtual := BuyPrice - StopResgate;
+            fim;
+
+          Se ((Close < ema21) e (agressaoSaldo < 0)) entao
+            inicio
+              Se ((BuyPrice - StopResgate) > stopAtual) entao
+                stopAtual := BuyPrice - StopResgate;
+            fim;
+
+          // Quando a operacao ja mostrou lucro, nao deixa devolver tudo.
+          Se (((maximaPosicao - BuyPrice) >= 20) e (Close < ema9)) entao
+            inicio
+              Se ((BuyPrice + ProtecaoPositiva) > stopAtual) entao
+                stopAtual := BuyPrice + ProtecaoPositiva;
+            fim;
+
+          SellToCoverStop(stopAtual, stopAtual - MinPriceIncrement);
+        fim;
+
+      // Gestao da venda.
+      Se (IsSold) entao
+        inicio
+          Se (Not iniciouVenda) entao
+            inicio
+              maximaPosicao := High;
+              minimaPosicao := Low;
+              barraEntrada  := CurrentBar;
+              iniciouVenda  := True;
+              iniciouCompra := False;
+            fim;
+
+          Se (High > maximaPosicao) entao
+            maximaPosicao := High;
+
+          Se (Low < minimaPosicao) entao
+            minimaPosicao := Low;
+
+          alvoAtual := SellPrice - AlvoScalp;
+          BuyToCoverLimit(alvoAtual);
+
+          stopAtual := SellPrice + StopScalp;
+          stopEstrutural := High[1] + 10;
+
+          Se (High[2] > High[1]) entao
+            stopEstrutural := High[2] + 10;
+
+          Se (stopEstrutural < stopAtual) entao
+            stopAtual := stopEstrutural;
+
+          Se ((SellPrice - minimaPosicao) >= GatilhoBreakeven) entao
+            stopAtual := SellPrice - ProtecaoPositiva;
+
+          Se ((SellPrice - minimaPosicao) >= GatilhoTrailing) entao
+            inicio
+              trailingAtual := minimaPosicao + DistanciaTrailing;
+              Se (trailingAtual < stopAtual) entao
+                stopAtual := trailingAtual;
+            fim;
+
+          Se (((CurrentBar - barraEntrada) >= TimeStopBarras) e ((SellPrice - minimaPosicao) < ProgressoMinimo)) entao
+            inicio
+              Se ((SellPrice + StopResgate) < stopAtual) entao
+                stopAtual := SellPrice + StopResgate;
+            fim;
+
+          Se ((Close > ema21) e (agressaoSaldo > 0)) entao
+            inicio
+              Se ((SellPrice + StopResgate) < stopAtual) entao
+                stopAtual := SellPrice + StopResgate;
+            fim;
+
+          Se (((SellPrice - minimaPosicao) >= 20) e (Close > ema9)) entao
+            inicio
+              Se ((SellPrice - ProtecaoPositiva) < stopAtual) entao
+                stopAtual := SellPrice - ProtecaoPositiva;
+            fim;
+
+          BuyToCoverStop(stopAtual, stopAtual + MinPriceIncrement);
+        fim;
+
+      // Nao carrega posicao para o fim do dia.
+      Se ((Time >= HoraFim) e (HasPosition)) entao
+        ClosePosition;
+    fim;
+
+  posicaoAnterior := HasPosition;
+Fim;

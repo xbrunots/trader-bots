@@ -1,0 +1,461 @@
+// ============================================================
+// START ARBITRAGEM
+// ------------------------------------------------------------
+// VERSAO DO DOCUMENTO: 1.0.0
+// ULTIMA ALTERACAO: 2026-03-19 09:15:00 -03:00
+// ------------------------------------------------------------
+// ROBO ESTAVEL DERIVADO DO START_DAY, COM FOCO EM:
+// 1. Menos trades no dia.
+// 2. Menor MEN.
+// 3. Menor drawdown.
+// 4. Entrar apenas quando o gap ja estiver comecando a fechar.
+//
+// LOGICA SOBERANA:
+// 1. Compara o preco atual do ativo do grafico com o preco do ativo
+//    de referencia em multi-asset.
+// 2. So aceita gap dentro de uma faixa util: grande o suficiente para
+//    existir oportunidade, mas nao esticado a ponto de virar fuga.
+// 3. Exige que o gap ja esteja comecando a fechar em relacao ao candle
+//    anterior, evitando entrar contra impulso aberto.
+// 4. Exige confirmacao de direcao por HullMovingAverage, VWAP, volume
+//    acima da media e agressao do lado da operacao.
+// 5. Bloqueia candles muito expandidos via ATR para reduzir MEN.
+// 6. Limita numero de operacoes por dia e aplica cooldown entre trades.
+// 7. Faz scalp com stop estrutural + breakeven + trailing + protecao
+//    pelo melhor gap favoravel ja conquistado.
+// ============================================================
+
+const
+  ATIVO_REFERENCIA = Asset("INDJ26", feedBMF);
+
+input
+  TickerReferenciaInfo("INDJ26");   // informativo: ajuste tambem na linha const
+  HoraInicioOperacao(905);
+  HoraZeragem(1745);
+  MaxOperacoesDia(8);
+  CooldownBarras(2);
+  GapMinimo(120);
+  GapMaximo(250);
+  RetomadaMinimaGap(10);
+  PeriodoHMACurta(9);
+  PeriodoHMALonga(21);
+  PeriodoATR(14);
+  TipoMediaATR(2);                  // 0=Aritmetica, 1=Exponencial, 2=Welles, 3=Ponderada
+  FatorRangeMaximo(1.40);
+  PeriodoMediaVolume(20);
+  FatorVolumeMinimo(1.05);
+  FatorAgressaoMinima(1.05);
+  AlvoScalp(50);
+  StopScalp(120);
+  BufferEstrutural(15);
+  GatilhoBreakeven(25);
+  ProtecaoBreakeven(5);
+  GatilhoTrailing(40);
+  DistanciaTrailing(20);
+  GatilhoProtecaoGap(30);
+  RetracaoGapPermitida(20);
+  GapReversaoForcada(50);
+  DistanciaTextoGapTicks(10);
+
+var
+  horarioOperacao       : Boolean;
+  cooldownOk            : Boolean;
+  volumeOk              : Boolean;
+  agressaoCompraOk      : Boolean;
+  agressaoVendaOk       : Boolean;
+  rangeOk               : Boolean;
+  compraConfirmada      : Boolean;
+  vendaConfirmada       : Boolean;
+  forcandoSaida         : Boolean;
+  posicaoAnterior       : Boolean;
+  iniciouCompra         : Boolean;
+  iniciouVenda          : Boolean;
+
+  diaControle           : Integer;
+  ladoDesejado          : Integer;
+  ladoPendente          : Integer;
+  barraUltimaSaida      : Integer;
+  operacoesHoje         : Integer;
+  barrasMinimas         : Integer;
+
+  precoAtual            : Real;
+  precoReferencia       : Real;
+  precoReferenciaAnt1   : Real;
+  precoEnvio            : Real;
+  precoPendente         : Real;
+  precoTextoGap         : Real;
+  gapAtual              : Real;
+  gapAnterior1          : Real;
+  alvoAtual             : Real;
+  stopAtual             : Real;
+  stopEstrutural        : Real;
+  stopGapAtual          : Real;
+  trailingAtual         : Real;
+  pontosAbertos         : Real;
+  maximaPosicao         : Real;
+  minimaPosicao         : Real;
+  gapEntradaOperacao    : Real;
+  melhorGapFavoravel    : Real;
+  hmaCurta              : Real;
+  hmaLonga              : Real;
+  vwapAtual             : Real;
+  atrAtual              : Real;
+  candleRange           : Real;
+  emaVolume             : Real;
+  agressaoCompra        : Real;
+  agressaoVenda         : Real;
+
+inicio
+
+  se (diaControle <> Date) entao
+  inicio
+    diaControle := Date;
+    ladoDesejado := 0;
+    ladoPendente := 0;
+    barraUltimaSaida := 0;
+    operacoesHoje := 0;
+    precoPendente := 0;
+    forcandoSaida := False;
+    posicaoAnterior := False;
+    iniciouCompra := False;
+    iniciouVenda := False;
+    maximaPosicao := 0;
+    minimaPosicao := 0;
+    gapEntradaOperacao := 0;
+    melhorGapFavoravel := 0;
+  fim;
+
+  precoAtual := Close;
+  precoReferencia := ATIVO_REFERENCIA.close;
+  precoReferenciaAnt1 := precoReferencia;
+  gapAtual := (precoReferencia - precoAtual);
+  gapAnterior1 := gapAtual;
+  precoEnvio := 0;
+  precoTextoGap := Low;
+  hmaCurta := Close;
+  hmaLonga := Close;
+  vwapAtual := Close;
+  atrAtual := 0;
+  candleRange := High - Low;
+  emaVolume := Volume;
+  agressaoCompra := AgressionVolBuy;
+  agressaoVenda := AgressionVolSell;
+  horarioOperacao := (Time >= HoraInicioOperacao) e (Time < HoraZeragem);
+  cooldownOk := ((CurrentBar - barraUltimaSaida) > CooldownBarras);
+  barrasMinimas := PeriodoHMALonga + PeriodoMediaVolume + PeriodoATR + 5;
+
+  se (CurrentBar > 1) entao
+  inicio
+    precoReferenciaAnt1 := ATIVO_REFERENCIA.close[1];
+    gapAnterior1 := (precoReferenciaAnt1 - Close[1]);
+  fim;
+
+  se (MinPriceIncrement > 0) entao
+    precoTextoGap := Low - (MinPriceIncrement * DistanciaTextoGapTicks);
+
+  se (not posicaoAnterior) e HasPosition entao
+    operacoesHoje := operacoesHoje + 1;
+
+  se (posicaoAnterior) e (not HasPosition) entao
+  inicio
+    barraUltimaSaida := CurrentBar;
+    ladoPendente := 0;
+    precoPendente := 0;
+    iniciouCompra := False;
+    iniciouVenda := False;
+    gapEntradaOperacao := 0;
+    melhorGapFavoravel := 0;
+  fim;
+
+  se (not HasPendingOrders) e (not HasPosition) entao
+  inicio
+    ladoPendente := 0;
+    precoPendente := 0;
+  fim;
+
+  se (CurrentBar > barrasMinimas) entao
+  inicio
+    hmaCurta := HullMovingAverage(PeriodoHMACurta);
+    hmaLonga := HullMovingAverage(PeriodoHMALonga);
+    vwapAtual := VWAP(1);
+    atrAtual := AVGTrueRange(PeriodoATR, TipoMediaATR);
+    emaVolume := MediaExp(PeriodoMediaVolume, Volume);
+    agressaoCompra := AgressionVolBuy;
+    agressaoVenda := AgressionVolSell;
+    candleRange := (High - Low);
+
+    volumeOk := (Volume >= (emaVolume * FatorVolumeMinimo));
+    agressaoCompraOk := (agressaoCompra > (agressaoVenda * FatorAgressaoMinima));
+    agressaoVendaOk := (agressaoVenda > (agressaoCompra * FatorAgressaoMinima));
+
+    se (atrAtual > 0) entao
+      rangeOk := (candleRange <= (atrAtual * FatorRangeMaximo))
+    senao
+      rangeOk := True;
+
+    compraConfirmada :=
+      horarioOperacao e
+      cooldownOk e
+      (operacoesHoje < MaxOperacoesDia) e
+      (gapAtual >= GapMinimo) e
+      (gapAtual <= GapMaximo) e
+      (gapAnterior1 >= GapMinimo) e
+      ((gapAnterior1 - gapAtual) >= RetomadaMinimaGap) e
+      (Close > Close[1]) e
+      (Close >= hmaCurta) e
+      (hmaCurta >= hmaLonga) e
+      (Close >= vwapAtual) e
+      volumeOk e
+      agressaoCompraOk e
+      rangeOk;
+
+    vendaConfirmada :=
+      horarioOperacao e
+      cooldownOk e
+      (operacoesHoje < MaxOperacoesDia) e
+      (gapAtual <= (-GapMinimo)) e
+      (gapAtual >= (-GapMaximo)) e
+      (gapAnterior1 <= (-GapMinimo)) e
+      ((gapAtual - gapAnterior1) >= RetomadaMinimaGap) e
+      (Close < Close[1]) e
+      (Close <= hmaCurta) e
+      (hmaCurta <= hmaLonga) e
+      (Close <= vwapAtual) e
+      volumeOk e
+      agressaoVendaOk e
+      rangeOk;
+
+    se compraConfirmada entao
+    inicio
+      ladoDesejado := 1;
+      precoEnvio := Close;
+      PaintBar(clLime);
+    fim
+    senao se vendaConfirmada entao
+    inicio
+      ladoDesejado := -1;
+      precoEnvio := Close;
+      PaintBar(clRed);
+    fim
+    senao
+      ladoDesejado := 0;
+
+    se (MinPriceIncrement > 0) e (precoEnvio <> 0) entao
+      precoEnvio := Round(precoEnvio / MinPriceIncrement) * MinPriceIncrement;
+  fim
+  senao
+  inicio
+    volumeOk := False;
+    agressaoCompraOk := False;
+    agressaoVendaOk := False;
+    rangeOk := False;
+    compraConfirmada := False;
+    vendaConfirmada := False;
+    ladoDesejado := 0;
+  fim;
+
+  se (Time >= HoraZeragem) entao
+  inicio
+    se HasPendingOrders entao
+      CancelPendingOrders;
+
+    se HasPosition entao
+      ClosePosition;
+  fim
+  senao
+  inicio
+    se (gapAtual > 0) entao
+      PlotText(FloatToString(Round(gapAtual), 0), clLime, 3, 7, precoTextoGap)
+    senao se (gapAtual < 0) entao
+      PlotText(FloatToString(Round(gapAtual), 0), clRed, 3, 7, precoTextoGap)
+    senao
+      PlotText("0", clSilver, 3, 7, precoTextoGap);
+
+    se horarioOperacao e (not HasPosition) e (operacoesHoje < MaxOperacoesDia) entao
+    inicio
+      se HasPendingOrders e ((ladoPendente <> ladoDesejado) ou
+         ((precoEnvio = 0) e (ladoDesejado = 0)) ou
+         ((precoEnvio <> 0) e (Abs(precoEnvio - precoPendente) >= MinPriceIncrement))) entao
+      inicio
+        CancelPendingOrders;
+        ladoPendente := 0;
+        precoPendente := 0;
+      fim;
+
+      se compraConfirmada e (not HasPendingOrders) entao
+      inicio
+        BuyLimit(precoEnvio);
+        ladoPendente := 1;
+        precoPendente := precoEnvio;
+      fim
+      senao se vendaConfirmada e (not HasPendingOrders) entao
+      inicio
+        SellShortLimit(precoEnvio);
+        ladoPendente := -1;
+        precoPendente := precoEnvio;
+      fim;
+    fim;
+
+    se IsBought entao
+    inicio
+      se (not iniciouCompra) entao
+      inicio
+        maximaPosicao := High;
+        minimaPosicao := Low;
+        iniciouCompra := True;
+        iniciouVenda := False;
+        gapEntradaOperacao := gapAtual;
+        melhorGapFavoravel := gapAtual;
+      fim;
+
+      se (High > maximaPosicao) entao
+        maximaPosicao := High;
+
+      se (Low < minimaPosicao) entao
+        minimaPosicao := Low;
+
+      se (gapAtual < melhorGapFavoravel) entao
+        melhorGapFavoravel := gapAtual;
+
+      alvoAtual := BuyPrice + AlvoScalp;
+      stopAtual := BuyPrice - StopScalp;
+      stopEstrutural := Low[1] - BufferEstrutural;
+      trailingAtual := stopAtual;
+      stopGapAtual := stopAtual;
+
+      se (CurrentBar > 2) e (Low[2] < Low[1]) entao
+        stopEstrutural := Low[2] - BufferEstrutural;
+
+      se (stopEstrutural < stopAtual) entao
+        stopAtual := stopEstrutural;
+
+      se ((gapEntradaOperacao - melhorGapFavoravel) >= GatilhoProtecaoGap) entao
+      inicio
+        stopGapAtual := precoReferencia - (melhorGapFavoravel + RetracaoGapPermitida);
+        se (stopGapAtual > stopAtual) entao
+          stopAtual := stopGapAtual;
+      fim;
+
+      se ((maximaPosicao - BuyPrice) >= GatilhoBreakeven) e
+         ((BuyPrice + ProtecaoBreakeven) > stopAtual) entao
+        stopAtual := BuyPrice + ProtecaoBreakeven;
+
+      se ((maximaPosicao - BuyPrice) >= GatilhoTrailing) entao
+      inicio
+        trailingAtual := maximaPosicao - DistanciaTrailing;
+        se (trailingAtual > stopAtual) entao
+          stopAtual := trailingAtual;
+      fim;
+
+      se (MinPriceIncrement > 0) entao
+      inicio
+        alvoAtual := Round(alvoAtual / MinPriceIncrement) * MinPriceIncrement;
+        stopAtual := Round(stopAtual / MinPriceIncrement) * MinPriceIncrement;
+      fim;
+
+      SellToCoverLimit(alvoAtual);
+      SellToCoverStop(stopAtual, stopAtual - MinPriceIncrement);
+
+      pontosAbertos := (precoAtual - BuyPrice);
+
+      se forcandoSaida ou
+         (gapAtual <= (-GapReversaoForcada)) ou
+         ((Close < hmaCurta) e (agressaoVenda > (agressaoCompra * FatorAgressaoMinima))) entao
+      inicio
+        se HasPendingOrders entao
+          CancelPendingOrders;
+
+        SellToCoverAtMarket;
+        forcandoSaida := True;
+      fim;
+    fim
+    senao se IsSold entao
+    inicio
+      se (not iniciouVenda) entao
+      inicio
+        maximaPosicao := High;
+        minimaPosicao := Low;
+        iniciouVenda := True;
+        iniciouCompra := False;
+        gapEntradaOperacao := gapAtual;
+        melhorGapFavoravel := gapAtual;
+      fim;
+
+      se (High > maximaPosicao) entao
+        maximaPosicao := High;
+
+      se (Low < minimaPosicao) entao
+        minimaPosicao := Low;
+
+      se (gapAtual > melhorGapFavoravel) entao
+        melhorGapFavoravel := gapAtual;
+
+      alvoAtual := SellPrice - AlvoScalp;
+      stopAtual := SellPrice + StopScalp;
+      stopEstrutural := High[1] + BufferEstrutural;
+      trailingAtual := stopAtual;
+      stopGapAtual := stopAtual;
+
+      se (CurrentBar > 2) e (High[2] > High[1]) entao
+        stopEstrutural := High[2] + BufferEstrutural;
+
+      se (stopEstrutural > stopAtual) entao
+        stopAtual := stopEstrutural;
+
+      se ((melhorGapFavoravel - gapEntradaOperacao) >= GatilhoProtecaoGap) entao
+      inicio
+        stopGapAtual := precoReferencia - (melhorGapFavoravel - RetracaoGapPermitida);
+        se (stopGapAtual < stopAtual) entao
+          stopAtual := stopGapAtual;
+      fim;
+
+      se ((SellPrice - minimaPosicao) >= GatilhoBreakeven) e
+         ((SellPrice - ProtecaoBreakeven) < stopAtual) entao
+        stopAtual := SellPrice - ProtecaoBreakeven;
+
+      se ((SellPrice - minimaPosicao) >= GatilhoTrailing) entao
+      inicio
+        trailingAtual := minimaPosicao + DistanciaTrailing;
+        se (trailingAtual < stopAtual) entao
+          stopAtual := trailingAtual;
+      fim;
+
+      se (MinPriceIncrement > 0) entao
+      inicio
+        alvoAtual := Round(alvoAtual / MinPriceIncrement) * MinPriceIncrement;
+        stopAtual := Round(stopAtual / MinPriceIncrement) * MinPriceIncrement;
+      fim;
+
+      BuyToCoverLimit(alvoAtual);
+      BuyToCoverStop(stopAtual, stopAtual + MinPriceIncrement);
+
+      pontosAbertos := (SellPrice - precoAtual);
+
+      se forcandoSaida ou
+         (gapAtual >= GapReversaoForcada) ou
+         ((Close > hmaCurta) e (agressaoCompra > (agressaoVenda * FatorAgressaoMinima))) entao
+      inicio
+        se HasPendingOrders entao
+          CancelPendingOrders;
+
+        BuyToCoverAtMarket;
+        forcandoSaida := True;
+      fim;
+    fim
+    senao
+    inicio
+      forcandoSaida := False;
+      iniciouCompra := False;
+      iniciouVenda := False;
+      gapEntradaOperacao := 0;
+      melhorGapFavoravel := 0;
+    fim;
+  fim;
+
+  posicaoAnterior := HasPosition;
+
+  Plot(precoReferencia);
+  Plot2(precoAtual);
+  Plot3(precoEnvio);
+
+fim;

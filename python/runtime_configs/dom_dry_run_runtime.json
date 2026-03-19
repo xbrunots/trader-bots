@@ -1,0 +1,29 @@
+{
+  "asset": "WINJ26",
+  "contracts": 1,
+  "poll_interval_ms": 250,
+  "dry_run": true,
+  "target_points": 25.0,
+  "stop_points": 20.0,
+  "breakeven_trigger": 12.0,
+  "breakeven_offset": 2.0,
+  "trailing_trigger": 18.0,
+  "trailing_distance": 8.0,
+  "time_stop_ms": 4000,
+  "min_progress_points": 6.0,
+  "max_daily_loss": -150.0,
+  "max_consecutive_losses": 3,
+  "engine_profile": "balanced",
+  "min_signal_score": 5,
+  "telemetry_interval_ms": 1500,
+  "source_priority": [
+    "rtd_excel",
+    "dde"
+  ],
+  "indicator_ids": {
+    "aggr_balance": 103,
+    "aggr_buy": 98,
+    "aggr_sell": 89
+  },
+  "calibration_file": "S:\\jocksoft\\profit\\superdom_ui_calibration.json"
+}

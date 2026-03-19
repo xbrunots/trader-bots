@@ -1,0 +1,37 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Indicador FrassonATR</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+</head>
+
+<body>
+ <p style="text-align:left"><a href="Intro.htm">Home</a> &gt; Indicador FrassonATR</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Indicador FrassonATR</h1>
+<p>O indicador FrassonATR ou indicador Frasson ATR, retorna o valor do 
+ tipo <b>Float</b>, de acordo com o fator, o período de Máxima e Miníma 
+ e o período do ATR de acordo com a linha desejada.</p>
+<h3>Sintaxe</h3>
+<p><b>FrassonATR(Fator, Período MaxMin, Período ATR)|Linha Desejada|.</b></p>
+<h3>Parâmetros</h3>
+<ul>
+	<li><p><b>Fator:</b> Fator de multiplicação do ATR utilizado no momento 
+	 do cálculo do indicador;</p></li>
+	<li><p><b>Período MaxMin:</b> Determina o período de Máxima de Miníma;</p></li>
+	<li><p><b>Período ATR:</b> Determina o período do cálculo do ATR;</p></li>
+	<li><p><b>Linha Desejada:</b> Determina a linha desejada, onde &quot;<b>0</b>&quot; 
+	 é a <b>Linha Superior</b> e &quot;<b>1</b>&quot; é a <b>Linha Inferior</b>;</p></li>
+</ul>
+<h3>Exemplo</h3>
+<p>A variável nFrasson do tipo <b>Float</b> irá receber o valor do indicador 
+ <b>FrassonATR</b> de fator &quot;<b>0.03</b>&quot; Período de Máxima e 
+ mínima de &quot;<b>15</b>&quot;, período do ATR de <b>50</b> e a linha 
+ Superior.</p>
+<p><b>nFrasson := FrassonATR(0.03,15,50)|0|.</b></p>
+</body>
+</html>

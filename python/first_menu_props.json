@@ -1,0 +1,22 @@
+{
+  "window_text": "ProfitUltra - Teste",
+  "friendly_class_name": "MenuItem",
+  "is_visible": true,
+  "is_enabled": true,
+  "iface": "<POINTER(IUIAutomationInvokePattern) ptr=0x2194985d4b0 at 2194b8e39d0>",
+  "props": {
+    "class_name": "",
+    "friendly_class_name": "MenuItem",
+    "texts": [
+      "ProfitUltra - Teste"
+    ],
+    "control_id": null,
+    "rectangle": "(L3, T4, R127, B29)",
+    "is_visible": true,
+    "is_enabled": true,
+    "control_count": 0,
+    "is_keyboard_focusable": false,
+    "has_keyboard_focus": false,
+    "automation_id": ""
+  }
+}

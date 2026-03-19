@@ -1,0 +1,24 @@
+[
+  {
+    "hwnd": 17434830,
+    "title": "ProfitUltra - 5.0.3.233 - Teste",
+    "cls": "TProfitChartForm",
+    "rect": [
+      0,
+      0,
+      1920,
+      1140
+    ]
+  },
+  {
+    "hwnd": 1118270,
+    "title": "",
+    "cls": "TApplication",
+    "rect": [
+      960,
+      600,
+      960,
+      600
+    ]
+  }
+]

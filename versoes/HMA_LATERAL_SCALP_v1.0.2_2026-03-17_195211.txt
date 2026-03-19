@@ -1,0 +1,393 @@
+// ============================================================
+// HMA LATERAL SCALP
+// ------------------------------------------------------------
+// VERSAO DO DOCUMENTO: 1.0.2
+// ULTIMA ALTERACAO: 2026-03-17 20:50:00 -03:00
+// ------------------------------------------------------------
+// ROBO DE SCALP PARA MERCADO LATERAL.
+//
+// LOGICA SOBERANA:
+// 1. Calcula uma HMA manual a partir do fechamento.
+// 2. So opera quando o mercado estiver lateral com filtro combinado:
+//    ADX baixo, ATR comprimido, HMA com pouca inclinacao e preco perto da HMA.
+// 3. Busca o maior VolumeAtPrice abaixo do preco para compra e acima
+//    do preco para venda dentro de um range configuravel.
+// 4. Compra quando o preco cruza para cima da HMA, o volume atual esta
+//    acima da media, a agressao e compradora e existe acumulacao compradora perto.
+// 5. Venda quando o preco cruza para baixo da HMA, o volume atual esta
+//    acima da media, a agressao e vendedora e existe acumulacao vendedora perto.
+// 6. Faz scalp de 50 pontos com stop de 200 pontos e zeragem adicional
+//    caso apareca cruzamento oposto com perda do contexto lateral.
+// ============================================================
+
+input
+  PeriodoHMA(21);
+  PeriodoADX(14);
+  PeriodoADXMedia(14);
+  ADXMaxLateral(18);
+  PeriodoATR(14);
+  TipoMediaATR(2);              // 0=Aritmetica, 1=Exponencial, 2=Welles, 3=Ponderada
+  PeriodoMediaATR(20);
+  FatorAtrLateral(0.95);
+  InclinacaoMaxHMAPontos(25);
+  DistanciaMaxPrecoHMA(80);
+  IntervaloVAPMin(1);
+  TipoVolumeVAP(0);             // 0=Quantidade, 1=Financeiro, 2=Negocios
+  DistanciaAnaliseVAP(150);
+  DistanciaMaxVAP(120);
+  LoteMinimoVAP(1);
+  PeriodoMediaVolume(20);
+  FatorVolumeMinimo(1.10);
+  FatorAgressao(1.10);
+  AlvoScalp(50);
+  StopScalp(200);
+  HoraInicio(900);
+  HoraFim(1745);
+
+var
+  horarioOk             : Boolean;
+  mercadoLateral        : Boolean;
+  forcandoSaida         : Boolean;
+  sinalCompra           : Boolean;
+  sinalVenda            : Boolean;
+  cruzamentoCompra      : Boolean;
+  cruzamentoVenda       : Boolean;
+  volumeOk              : Boolean;
+  agressaoCompraOk      : Boolean;
+  agressaoVendaOk       : Boolean;
+  vapCompraOk           : Boolean;
+  vapVendaOk            : Boolean;
+  lateralPrecoOk        : Boolean;
+  lateralPrecoHistorico : Boolean;
+
+  i                     : Integer;
+  ticksAnalise          : Integer;
+  barrasMinimas         : Integer;
+  periodoHMAMetade      : Integer;
+  periodoHMARaiz        : Integer;
+  confirmacoesLateral   : Integer;
+
+  precoAtual            : Real;
+  precoBusca            : Real;
+  pontosAbertos         : Real;
+  alvoAtual             : Real;
+  stopAtual             : Real;
+  qtdBusca              : Real;
+  melhorQtdCompra       : Real;
+  melhorQtdVenda        : Real;
+  melhorNivelCompra     : Real;
+  melhorNivelVenda      : Real;
+  emaVolume             : Real;
+  atrAtual              : Real;
+  mediaAtr              : Real;
+  adxAtual              : Real;
+  agressaoCompra        : Real;
+  agressaoVenda         : Real;
+  inclinacaoHMA         : Real;
+  distanciaPrecoHMA     : Real;
+  somaPesos             : Real;
+  somaWmaCurta          : Real;
+  somaWmaLonga          : Real;
+  somaHmaFinal          : Real;
+  pesoAtual             : Real;
+  wmaCurta              : Real;
+  wmaLonga              : Real;
+  hmaBase               : Real;
+  hmaAtual              : Real;
+
+inicio
+
+  precoAtual := Close;
+  hmaAtual := Close;
+  hmaBase := Close;
+
+  periodoHMAMetade := Round(PeriodoHMA / 2);
+  se (periodoHMAMetade < 1) entao
+    periodoHMAMetade := 1;
+
+  periodoHMARaiz := Round(Sqrt(PeriodoHMA));
+  se (periodoHMARaiz < 1) entao
+    periodoHMARaiz := 1;
+
+  barrasMinimas := PeriodoHMA + PeriodoHMARaiz + PeriodoATR + PeriodoMediaATR + PeriodoMediaVolume + 5;
+  horarioOk := (Time >= HoraInicio) e (Time < HoraFim);
+
+  se (CurrentBar <= barrasMinimas) entao
+  inicio
+    Plot(hmaAtual);
+    Plot2(0);
+    Plot3(0);
+  fim
+  senao
+  inicio
+    somaPesos := 0;
+    somaWmaCurta := 0;
+    Para i := 0 ate (periodoHMAMetade - 1) faca
+    inicio
+      pesoAtual := (periodoHMAMetade - i);
+      somaPesos := somaPesos + pesoAtual;
+      somaWmaCurta := somaWmaCurta + (Close[i] * pesoAtual);
+    fim;
+
+    se (somaPesos > 0) entao
+    inicio
+      wmaCurta := (somaWmaCurta / somaPesos);
+    fim
+    senao
+      wmaCurta := Close;
+
+    somaPesos := 0;
+    somaWmaLonga := 0;
+    Para i := 0 ate (PeriodoHMA - 1) faca
+    inicio
+      pesoAtual := (PeriodoHMA - i);
+      somaPesos := somaPesos + pesoAtual;
+      somaWmaLonga := somaWmaLonga + (Close[i] * pesoAtual);
+    fim;
+
+    se (somaPesos > 0) entao
+    inicio
+      wmaLonga := (somaWmaLonga / somaPesos);
+    fim
+    senao
+      wmaLonga := Close;
+
+    hmaBase := ((2 * wmaCurta) - wmaLonga);
+
+    somaPesos := 0;
+    somaHmaFinal := 0;
+    Para i := 0 ate (periodoHMARaiz - 1) faca
+    inicio
+      pesoAtual := (periodoHMARaiz - i);
+      somaPesos := somaPesos + pesoAtual;
+      somaHmaFinal := somaHmaFinal + (hmaBase[i] * pesoAtual);
+    fim;
+
+    se (somaPesos > 0) entao
+    inicio
+      hmaAtual := (somaHmaFinal / somaPesos);
+    fim
+    senao
+      hmaAtual := hmaBase;
+
+    emaVolume := MediaExp(PeriodoMediaVolume, Volume);
+    atrAtual := AVGTrueRange(PeriodoATR, TipoMediaATR);
+    mediaAtr := MediaExp(PeriodoMediaATR, atrAtual);
+    adxAtual := ADX(PeriodoADX, PeriodoADXMedia);
+    agressaoCompra := AgressionVolBuy;
+    agressaoVenda := AgressionVolSell;
+    inclinacaoHMA := Abs(hmaAtual - hmaAtual[1]);
+    distanciaPrecoHMA := Abs(precoAtual - hmaAtual);
+
+    lateralPrecoOk := (distanciaPrecoHMA <= DistanciaMaxPrecoHMA);
+    lateralPrecoHistorico :=
+      (Abs(Close[1] - hmaAtual[1]) <= DistanciaMaxPrecoHMA) e
+      (Abs(Close[2] - hmaAtual[2]) <= DistanciaMaxPrecoHMA);
+
+    confirmacoesLateral := 0;
+    se (atrAtual <= (mediaAtr * FatorAtrLateral)) entao
+      confirmacoesLateral := confirmacoesLateral + 1;
+    se (inclinacaoHMA <= InclinacaoMaxHMAPontos) entao
+      confirmacoesLateral := confirmacoesLateral + 1;
+    se lateralPrecoOk entao
+      confirmacoesLateral := confirmacoesLateral + 1;
+    se lateralPrecoHistorico entao
+      confirmacoesLateral := confirmacoesLateral + 1;
+
+    mercadoLateral :=
+      horarioOk e
+      (adxAtual <= ADXMaxLateral) e
+      (confirmacoesLateral >= 3);
+
+    ticksAnalise := 0;
+    se (MinPriceIncrement > 0) entao
+      ticksAnalise := Round(DistanciaAnaliseVAP / MinPriceIncrement);
+
+    melhorQtdCompra := 0;
+    melhorQtdVenda := 0;
+    melhorNivelCompra := 0;
+    melhorNivelVenda := 0;
+
+    se (ticksAnalise > 0) entao
+    inicio
+      Para i := 0 ate ticksAnalise faca
+      inicio
+        precoBusca := precoAtual - (i * MinPriceIncrement);
+        qtdBusca := VolumeAtPrice(IntervaloVAPMin, 0, TipoVolumeVAP, True, True, True)|precoBusca|;
+
+        se (qtdBusca >= LoteMinimoVAP) entao
+        inicio
+          se (qtdBusca > melhorQtdCompra) ou
+             ((qtdBusca = melhorQtdCompra) e (precoBusca > melhorNivelCompra)) entao
+          inicio
+            melhorQtdCompra := qtdBusca;
+            melhorNivelCompra := precoBusca;
+          fim;
+        fim;
+      fim;
+
+      Para i := 1 ate ticksAnalise faca
+      inicio
+        precoBusca := precoAtual + (i * MinPriceIncrement);
+        qtdBusca := VolumeAtPrice(IntervaloVAPMin, 0, TipoVolumeVAP, True, True, True)|precoBusca|;
+
+        se (qtdBusca >= LoteMinimoVAP) entao
+        inicio
+          se (qtdBusca > melhorQtdVenda) ou
+             ((qtdBusca = melhorQtdVenda) e
+              ((melhorNivelVenda <= 0) ou (precoBusca < melhorNivelVenda))) entao
+          inicio
+            melhorQtdVenda := qtdBusca;
+            melhorNivelVenda := precoBusca;
+          fim;
+        fim;
+      fim;
+    fim;
+
+    vapCompraOk :=
+      (melhorNivelCompra > 0) e
+      ((precoAtual - melhorNivelCompra) <= DistanciaMaxVAP);
+
+    vapVendaOk :=
+      (melhorNivelVenda > 0) e
+      ((melhorNivelVenda - precoAtual) <= DistanciaMaxVAP);
+
+    cruzamentoCompra :=
+      (Close > hmaAtual) e
+      (Close[1] <= hmaAtual[1]);
+
+    cruzamentoVenda :=
+      (Close < hmaAtual) e
+      (Close[1] >= hmaAtual[1]);
+
+    volumeOk := (Volume >= (emaVolume * FatorVolumeMinimo));
+
+    agressaoCompraOk :=
+      (agressaoCompra > 0) e
+      (agressaoCompra >= (agressaoVenda * FatorAgressao));
+
+    agressaoVendaOk :=
+      (agressaoVenda > 0) e
+      (agressaoVenda >= (agressaoCompra * FatorAgressao));
+
+    sinalCompra :=
+      mercadoLateral e
+      cruzamentoCompra e
+      volumeOk e
+      agressaoCompraOk e
+      vapCompraOk;
+
+    sinalVenda :=
+      mercadoLateral e
+      cruzamentoVenda e
+      volumeOk e
+      agressaoVendaOk e
+      vapVendaOk;
+
+    se (not horarioOk) entao
+    inicio
+      se HasPendingOrders entao
+        CancelPendingOrders;
+
+      se HasPosition entao
+        ClosePosition;
+
+      forcandoSaida := False;
+    fim
+    senao
+    inicio
+      se (not HasPosition) entao
+      inicio
+        forcandoSaida := False;
+
+        se HasPendingOrders entao
+          CancelPendingOrders;
+
+        se sinalCompra e (not sinalVenda) entao
+        inicio
+          BuyAtMarket;
+          PlotText("HLC", clLime, 0, 8);
+          PaintBar(clLime);
+        fim
+        senao se sinalVenda e (not sinalCompra) entao
+        inicio
+          SellShortAtMarket;
+          PlotText("HLV", clRed, 2, 8);
+          PaintBar(clRed);
+        fim;
+      fim;
+
+      se IsBought entao
+      inicio
+        alvoAtual := BuyPrice + AlvoScalp;
+        stopAtual := BuyPrice - StopScalp;
+
+        se (MinPriceIncrement > 0) entao
+        inicio
+          alvoAtual := Round(alvoAtual / MinPriceIncrement) * MinPriceIncrement;
+          stopAtual := Round(stopAtual / MinPriceIncrement) * MinPriceIncrement;
+        fim;
+
+        SellToCoverLimit(alvoAtual);
+        SellToCoverStop(stopAtual, stopAtual - MinPriceIncrement);
+
+        pontosAbertos := (precoAtual - BuyPrice);
+
+        se forcandoSaida or
+           (pontosAbertos >= AlvoScalp) or
+           (pontosAbertos <= (-StopScalp)) or
+           ((not mercadoLateral) and (Close < hmaAtual)) or
+           (cruzamentoVenda and agressaoVendaOk) entao
+        inicio
+          se HasPendingOrders entao
+            CancelPendingOrders;
+
+          SellToCoverAtMarket;
+          forcandoSaida := True;
+        fim;
+      fim
+      senao se IsSold entao
+      inicio
+        alvoAtual := SellPrice - AlvoScalp;
+        stopAtual := SellPrice + StopScalp;
+
+        se (MinPriceIncrement > 0) entao
+        inicio
+          alvoAtual := Round(alvoAtual / MinPriceIncrement) * MinPriceIncrement;
+          stopAtual := Round(stopAtual / MinPriceIncrement) * MinPriceIncrement;
+        fim;
+
+        BuyToCoverLimit(alvoAtual);
+        BuyToCoverStop(stopAtual, stopAtual + MinPriceIncrement);
+
+        pontosAbertos := (SellPrice - precoAtual);
+
+        se forcandoSaida or
+           (pontosAbertos >= AlvoScalp) or
+           (pontosAbertos <= (-StopScalp)) or
+           ((not mercadoLateral) and (Close > hmaAtual)) or
+           (cruzamentoCompra and agressaoCompraOk) entao
+        inicio
+          se HasPendingOrders entao
+            CancelPendingOrders;
+
+          BuyToCoverAtMarket;
+          forcandoSaida := True;
+        fim;
+      fim
+      senao
+      inicio
+        forcandoSaida := False;
+      fim;
+    fim;
+
+    Plot(hmaAtual);
+    Plot2(melhorNivelCompra);
+    Plot3(melhorNivelVenda);
+
+    SetPlotColor(1, clAqua);
+    SetPlotColor(2, clLime);
+    SetPlotColor(3, clRed);
+  fim;
+
+fim;

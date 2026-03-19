@@ -1,0 +1,33 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Indicador HiLoActivator</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+</head>
+
+<body>
+ <p style="text-align:left"><a href="Intro.htm">Home</a> &gt; Indicador HiLoActivator</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Indicador HiLoActivator</h1>
+<p>O indicador HiLoActivator ou Hilo Activator, retorna o valor do tipo 
+ <b>Float</b>, de acordo com o período e a linha desejada.</p>
+<h3>Sintaxe</h3>
+<p><b>HiLoActivator(Período)|Linha Desejada|.</b></p>
+<h3>Parâmetros</h3>
+<ul>
+	<li><p><b>Período:</b> Período utilizado no momento do cálculo do indicador;</p></li>
+	<li><p><b>Linha Desejada:</b> Determina a linha desejada, onde &quot;<b>0</b>&quot; 
+	 é <b>Valor</b>, e &quot;<b>1</b>&quot; é <b>IsAbove*</b>; </p></li>
+</ul>
+<p>*O valor é zero se o mesmo não está operando acima do fechamento.</p>
+<h3>Exemplo</h3>
+<p>A variável nHiLo do tipo <b>Float</b> irá receber o valor do indicador 
+ <b>HiLoActivator</b> de período &quot;<b>9</b>&quot; e receberá o valor 
+ de &quot;<b>isAbove</b>&quot;.</p>
+<p><b>nHiLo := HiLoActivator(9)|1|.</b></p>
+</body>
+</html>

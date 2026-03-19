@@ -1,0 +1,42 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Indicador Envelope</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+</head>
+
+<body>
+ <p style="text-align:left"><a href="Intro.htm">Home</a> &gt; Indicador Envelope</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Indicador Envelope</h1>
+<p>O indicador Envelope retorna o valor do tipo <b>Float</b>, de acordo 
+ com o percentualo desejado, o período da média, o tipo de média e qual 
+ linha desejada.</p>
+<h3>Sintaxe</h3>
+<p><b>Envelope(Percentual, Período Média, Tipo de Média)|Linha|.</b></p>
+<h3>Parâmetros</h3>
+<ul>
+	<li><p><b>Percentual:</b> Percentual utilizado no momento do cálculo 
+	 do indicador;</p></li>
+	<li><p><b>Período da Média:</b> Determina o período utilizado no cálculo 
+	 da média;</p></li>
+	<li><p><b>Tipo de Média:</b> Determina o tipo da média utilizada, onde 
+	 &quot;<b>0</b>&quot; é <b>Aritmética</b>, &quot;<b>1</b>&quot; é <b>Exponencial</b>, 
+	 &quot;<b>2</b>&quot; é <b>Welles Wilder</b> e &quot;<b>3</b>&quot; 
+	 é <b>Ponderada</b>; </p></li>
+	<li><p><b>Linha Desejada:</b> Determina a linha desejada, onde &quot;<b>0</b>&quot; 
+	 é a <b>média</b>, &quot;<b>1</b>&quot; é a <b>linha Superior</b> e 
+	 &quot;<b>2</b>&quot; é a <b>linha Inferior</b>;</p></li>
+</ul>
+<h3>Exemplo</h3>
+<p>A variável nEnv do tipo <b>Float</b> irá receber o valor do indicador 
+ <b>Envelope</b> de percentual de &quot;<b>5</b>&quot;, média de &quot;<b>20</b> 
+ do tipo <b>Aritmética</b> e receberá o valor da <b>Linha Inferior</b>. 
+ </p>
+<p><b>nEnv := Envelope(5,20,0)|1|.</b></p>
+</body>
+</html>

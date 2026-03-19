@@ -1,0 +1,196 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Servidor DDE</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+<style title="hcp" type="text/css">
+<!--
+span.hcp1 { font-weight:bold; }
+tr.hcp2 { vertical-align:top; }
+p.hcp3 { text-align:center;
+color:#ffffff;
+font-weight:bold; }
+td.hcp4 { border-left:Solid 2px #ffffff;
+border-right:Solid 2px #ffffff;
+border-bottom:Solid 2px #ffffff;
+padding-right:10px;
+padding-left:10px; }
+p.hcp5 { font-weight:bold; }
+td.hcp6 { border-right:Solid 2px #ffffff;
+border-bottom:Solid 2px #ffffff;
+padding-right:10px;
+padding-left:10px; }
+-->
+</style>
+</head>
+<body>
+ <p style="text-align:left"> <a href="Intro.htm">Home</a> &gt; <a href="Alarmes_Precos.htm">Tutoriais</a> &gt; <a href="acesso_periodicidade.htm">Base de Dados e Atualização</a> &gt; Servidor DDE</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Servidor DDE</h1>
+<h2>&#160;</h2>
+<h2>Servidor DDE</h2>
+<p>O <span class="hcp1">DDE</span> (Dynamic Data Exchange) é um protocolo Windows que permite que informações sejam trocadas entre diferentes softwares. O ProfitChart possui um servidor DDE integrado que permite a atualização de planilhas Excel e outros programas que implementam esse protocolo.</p>
+<h2>Criando Links DDE com o ProfitChart</h2>
+<p>É possível criar um link DDE para cada ativo de sua base de dados (veja <a href="escolhendo_acompanhar.htm">escolhendo quais ativos acompanhar</a>). O protocolo DDE possui três elementos básicos o <span class="hcp1">serviço</span>, o <span class="hcp1">tópico</span> e o <span class="hcp1">item</span>.</p>
+<p>O serviço, em geral, é o nome do executável sem a extensão. Portanto, o nome de serviço para nosso servidor DDE é <span class="hcp1">profitchart</span>. O tópico é <span class="hcp1">COT</span>, de cotações, enquanto que a denominação de um item é formada pelo código do ativo mais um qualificador (ou campo) que representa a informação desejada. A tabela abaixo mostra os qualificadores existentes:</p>
+<table style="top: 322px; height: 212px;" cellspacing="0" width="446" align="center">
+<col style="width: 32.003%;">
+<col style="width: 67.997%;">
+<tr class="hcp2">
+<td style="border: Solid 2px #ffffff; width: 32.003%; padding-right: 10px; padding-left: 10px;" bgcolor="#000080">
+<p class="hcp3">Qualificador</p>
+</td>
+<td style="border-top: Solid 2px #ffffff; border-right: Solid 2px #ffffff; border-bottom: Solid 2px #ffffff; width: 67.997%; padding-right: 10px; padding-left: 10px;" bgcolor="#000080">
+<p class="hcp3">Descrição</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">HOR</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Data e hora do último negócio</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">VAR</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Variação percentual até o momento</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">ULT</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Último valor registrado para o ativo</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">ABE</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Valor de abertura</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">MAX</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Valor máximo</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">MIN</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Valor mínimo</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">NEG</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Número de negócios</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">VOL</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Volume financeiro</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5"><span class="hcp1">QTT</span></p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Quantidade de títulos</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">OCP</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Melhor oferta de compra</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">OVD</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Melhor oferta de venda</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">MED</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Valor médio</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">FEC</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Último fechamento</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">ACP</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Agente de compra</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">AVD</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Agente de venda</p>
+</td>
+</tr>
+<tr class="hcp2">
+<td style="width:32.003%;" bgcolor="#C0C0C0" class="hcp4">
+<p class="hcp5">VARPTS</p>
+</td>
+<td style="width:67.997%;" bgcolor="#C0C0C0" class="hcp6">
+<p>Variação em pontos</p>
+</td>
+</tr>
+</table>
+<h2>&#160;</h2>
+<h2>Exemplo de Uso</h2>
+<p>Em uma célula do Excel você pode utilizar a seguinte sintaxe: <span class="hcp1">=serviço|tópico!ativo.qualificador</span></p>
+<ul style="list-style: disc;">
+<li class="p">
+<p>Último valor da Telemar: =profitchart|cot!tnlp4.ult</p>
+</li>
+<li class="p">
+<p>Volume financeiro do índice Bovespa: =profitchart|cot!ibov.vol</p>
+</li>
+</ul>
+<h2>Outras Informações Técnicas</h2>
+<p>O servidor DDE do ProfitChart fornece o dado em dois formatos CF_TEXT e XLTable, este último formato criado pela Microsoft para o Excel.</p>
+<p>&#160;</p>
+</body>
+</html>

@@ -1,0 +1,39 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Indicador KeltnerCH</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+</head>
+
+<body>
+ <p style="text-align:left"><a href="Intro.htm">Home</a> &gt; Indicador KeltnerCH</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Indicador KeltnerCH</h1>
+<p>O indicador KeltnerCH ou indicador Keltner Chanels, retorna o valor 
+ do tipo <b>Float</b>, de acordo com o desvio, a média e o tipo de média 
+ desejados.</p>
+<h3>Sintaxe</h3>
+<p><b>KeltnerCH(Desvio, Média, Tipo de Média)|Linha Desejada|.</b></p>
+<h3>Parâmetros</h3>
+<ul>
+	<li><p><b>Desvio:</b> Desvio utilizado no momento do cálculo do indicador;</p></li>
+	<li><p><b>Média:</b> Valor do período da média utilizada no cálculo 
+	 do indicador;</p></li>
+	<li><p><b>Tipo de Média:</b> Determina o tipo da média utilizada, onde 
+	 &quot;<b>0</b>&quot; é <b>Aritmética</b>, &quot;<b>1</b>&quot; é <b>Exponencial</b>, 
+	 &quot;<b>2</b>&quot; é <b>Welles Wilder</b> e &quot;<b>3</b>&quot; 
+	 é <b>Ponderada</b>; </p></li>
+	<li><p><b>Linha Desejada:</b> Determina a linha desejada, onde &quot;<b>0</b>&quot; 
+	 é a <b>Linha Superior</b> e &quot;<b>1</b>&quot; é a <b>Linha Inferior</b>;</p></li>
+</ul>
+<h3>Exemplo</h3>
+<p>A variável nkCH do tipo <b>Float</b> irá receber o valor do indicador 
+ <b>KeltnerCH</b> de desvio &quot;<b>2</b>&quot;, período da média &quot;<b>9</b>&quot; 
+ tipo da média de &quot;<b>Exponencial</b>&quot; e sua Linha Superior.</p>
+<p><b>nkCH := KeltnerCH(2.00,9,1)|0|.</b></p>
+</body>
+</html>

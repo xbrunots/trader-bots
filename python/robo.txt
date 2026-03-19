@@ -1,0 +1,364 @@
+Const
+  HoraInicio             = 905;
+  HoraFim                = 1720;
+  PeriodoMediaVolume     = 20;
+  PeriodoMediaCurta      = 50;
+  PeriodoMediaMacro      = 100;
+  PeriodoEMArapida       = 9;
+  PeriodoEMAlenta        = 21;
+  PeriodoIFR             = 14;
+  PeriodoADX             = 14;
+  PeriodoADXMedia        = 14;
+  PeriodoBollinger       = 20;
+  DesvioBollinger        = 2;
+  StopLossMaximo         = 100;
+  GatilhoBreakeven       = 100;
+  GatilhoTrailing        = 200;
+  DistanciaTrailing      = 80;
+  DistanciaMaxVWAP       = 140;
+  OffsetStopEstrutural   = 15;
+  CooldownBarras         = 1;
+  TimeStopBarras         = 6;
+  ProgressoMinimo        = 40;
+  LucroMinimoBanda       = 60;
+
+Var
+  horarioOk              : Boolean;
+  cooldownOk             : Boolean;
+  posicaoAnterior        : Boolean;
+  iniciouCompra          : Boolean;
+  iniciouVenda           : Boolean;
+
+  regimeCompra           : Boolean;
+  regimeVenda            : Boolean;
+  desvioCompra           : Boolean;
+  desvioVenda            : Boolean;
+  retomadaCompra         : Boolean;
+  retomadaVenda          : Boolean;
+  naoEsticadoCompra      : Boolean;
+  naoEsticadoVenda       : Boolean;
+  fluxoDisponivel        : Boolean;
+  livroDisponivel        : Boolean;
+  volumeOk               : Boolean;
+  fluxoCompra            : Boolean;
+  fluxoVenda             : Boolean;
+  livroCompra            : Boolean;
+  livroVenda             : Boolean;
+  sinalCompra            : Boolean;
+  sinalVenda             : Boolean;
+
+  volumeFinanceiro       : Float;
+  mediaVolumeFinanceiro  : Float;
+  media50                : Float;
+  media100               : Float;
+  ema9                   : Float;
+  ema21                  : Float;
+  vwapAtual              : Float;
+  ifrAtual               : Float;
+  adxAtual               : Float;
+  bandaSuperiorAtual     : Float;
+  bandaInferiorAtual     : Float;
+  bandaSuperiorAnterior  : Float;
+  bandaInferiorAnterior  : Float;
+  agressaoSaldo          : Float;
+  agressaoCompra         : Float;
+  agressaoVenda          : Float;
+  bidTopo                : Float;
+  askTopo                : Float;
+  totalCompraLivro       : Float;
+  totalVendaLivro        : Float;
+  maximaPosicao          : Float;
+  minimaPosicao          : Float;
+  stopAtual              : Float;
+  stopEstrutural         : Float;
+  stopTrailing           : Float;
+
+  confirmacoesCompra     : Integer;
+  confirmacoesVenda      : Integer;
+  barraUltimaSaida       : Integer;
+  barraEntrada           : Integer;
+
+Inicio
+  // Guarda a barra de saida para aplicar cooldown simples e evitar reentrada imediata.
+  Se (posicaoAnterior e (Not HasPosition)) entao
+    barraUltimaSaida := CurrentBar;
+
+  // Espera historico suficiente para as medias, bandas e filtros.
+  Se (CurrentBar > 120) entao
+    inicio
+      horarioOk := (Time >= HoraInicio) e (Time < HoraFim);
+      cooldownOk := ((CurrentBar - barraUltimaSaida) > CooldownBarras);
+
+      // Bloco central de dados e medias.
+      volumeFinanceiro      := FinancialVol(False, False);
+      mediaVolumeFinanceiro := Media(PeriodoMediaVolume, volumeFinanceiro);
+      media50               := Media(PeriodoMediaCurta, Close);
+      media100              := Media(PeriodoMediaMacro, Close);
+      ema9                  := MediaExp(PeriodoEMArapida, Close);
+      ema21                 := MediaExp(PeriodoEMAlenta, Close);
+      vwapAtual             := VWAP(1);
+      ifrAtual              := IFR(PeriodoIFR);
+      adxAtual              := ADX(PeriodoADX, PeriodoADXMedia);
+
+      // As Bollinger Bands representam o desvio estatistico do preco em torno da media.
+      bandaSuperiorAtual    := BollingerBands(DesvioBollinger, PeriodoBollinger, 0)|0|;
+      bandaInferiorAtual    := BollingerBands(DesvioBollinger, PeriodoBollinger, 0)|1|;
+      bandaSuperiorAnterior := BollingerBands(DesvioBollinger, PeriodoBollinger, 0)[1]|0|;
+      bandaInferiorAnterior := BollingerBands(DesvioBollinger, PeriodoBollinger, 0)[1]|1|;
+
+      // Leitura de fluxo e livro. Se estiver zerado no historico, vira filtro auxiliar.
+      agressaoSaldo    := AgressionVolBalance;
+      agressaoCompra   := AgressionVolBuy;
+      agressaoVenda    := AgressionVolSell;
+      bidTopo          := BidSize;
+      askTopo          := AskSize;
+      totalCompraLivro := TotalBuyQtd();
+      totalVendaLivro  := TotalSellQtd();
+
+      fluxoDisponivel := ((agressaoCompra > 0) ou (agressaoVenda > 0));
+      livroDisponivel := ((bidTopo > 0) ou (askTopo > 0) ou (totalCompraLivro > 0) ou (totalVendaLivro > 0));
+
+      // Regime: o robo so opera a favor de uma estrutura clara.
+      regimeCompra :=
+        (Close > media50) e
+        (media50 > media100) e
+        (ema9 > ema21) e
+        (media50 >= media50[1]) e
+        (Close > vwapAtual) e
+        (ifrAtual > 50) e
+        (ifrAtual < 70) e
+        (adxAtual > 15);
+
+      regimeVenda :=
+        (Close < media50) e
+        (media50 < media100) e
+        (ema9 < ema21) e
+        (media50 <= media50[1]) e
+        (Close < vwapAtual) e
+        (ifrAtual < 50) e
+        (ifrAtual > 30) e
+        (adxAtual > 15);
+
+      // Desvio estatistico: busca um afastamento ate a borda da distribuicao local.
+      desvioCompra :=
+        (Low <= bandaInferiorAtual) ou
+        (Low[1] <= bandaInferiorAnterior) ou
+        (Low <= ema21);
+
+      desvioVenda :=
+        (High >= bandaSuperiorAtual) ou
+        (High[1] >= bandaSuperiorAnterior) ou
+        (High >= ema21);
+
+      // Retomada: confirma que o preco reagiu de volta a favor do regime.
+      retomadaCompra :=
+        (Close > Open) e
+        (Close > Close[1]) e
+        (Close >= ema9) e
+        (Close > bandaInferiorAtual);
+
+      retomadaVenda :=
+        (Close < Open) e
+        (Close < Close[1]) e
+        (Close <= ema9) e
+        (Close < bandaSuperiorAtual);
+
+      // Evita entrar quando o preco ja esta muito longe da VWAP.
+      naoEsticadoCompra :=
+        ((Close - vwapAtual) <= DistanciaMaxVWAP) e
+        (Close < bandaSuperiorAtual);
+
+      naoEsticadoVenda :=
+        ((vwapAtual - Close) <= DistanciaMaxVWAP) e
+        (Close > bandaInferiorAtual);
+
+      // Confirmacoes auxiliares. Inspiracao quant: varios sinais pequenos somados.
+      volumeOk := (volumeFinanceiro >= mediaVolumeFinanceiro);
+
+      fluxoCompra :=
+        (Not fluxoDisponivel) ou
+        ((agressaoSaldo >= 0) e (agressaoCompra >= agressaoVenda));
+
+      fluxoVenda :=
+        (Not fluxoDisponivel) ou
+        ((agressaoSaldo <= 0) e (agressaoVenda >= agressaoCompra));
+
+      livroCompra :=
+        (Not livroDisponivel) ou
+        ((bidTopo >= askTopo) e (totalCompraLivro >= totalVendaLivro));
+
+      livroVenda :=
+        (Not livroDisponivel) ou
+        ((askTopo >= bidTopo) e (totalVendaLivro >= totalCompraLivro));
+
+      confirmacoesCompra := 0;
+      confirmacoesVenda  := 0;
+
+      Se (volumeOk) entao
+        confirmacoesCompra := confirmacoesCompra + 1;
+      Se (volumeOk) entao
+        confirmacoesVenda := confirmacoesVenda + 1;
+
+      Se (fluxoCompra) entao
+        confirmacoesCompra := confirmacoesCompra + 1;
+      Se (fluxoVenda) entao
+        confirmacoesVenda := confirmacoesVenda + 1;
+
+      Se (livroCompra) entao
+        confirmacoesCompra := confirmacoesCompra + 1;
+      Se (livroVenda) entao
+        confirmacoesVenda := confirmacoesVenda + 1;
+
+      // Entrada final: regime + desvio + retomada + pelo menos 1 confirmacao.
+      sinalCompra :=
+        horarioOk e
+        cooldownOk e
+        regimeCompra e
+        desvioCompra e
+        retomadaCompra e
+        naoEsticadoCompra e
+        (confirmacoesCompra >= 1);
+
+      sinalVenda :=
+        horarioOk e
+        cooldownOk e
+        regimeVenda e
+        desvioVenda e
+        retomadaVenda e
+        naoEsticadoVenda e
+        (confirmacoesVenda >= 1);
+
+      // Entradas.
+      Se (Not HasPosition) entao
+        inicio
+          Se (sinalCompra) entao
+            inicio
+              BuyAtMarket;
+              PaintBar(clLime);
+            fim;
+
+          Se ((Not HasPosition) e (sinalVenda) e (Not sinalCompra)) entao
+            inicio
+              SellShortAtMarket;
+              PaintBar(clRed);
+            fim;
+        fim;
+
+      // Reseta o estado interno sem posicao.
+      Se (Not HasPosition) entao
+        inicio
+          iniciouCompra := False;
+          iniciouVenda  := False;
+          maximaPosicao := 0;
+          minimaPosicao := 0;
+        fim;
+
+      // Gestao da compra.
+      Se (IsBought) entao
+        inicio
+          Se (Not iniciouCompra) entao
+            inicio
+              maximaPosicao := High;
+              minimaPosicao := Low;
+              barraEntrada  := CurrentBar;
+              iniciouCompra := True;
+              iniciouVenda  := False;
+            fim;
+
+          Se (High > maximaPosicao) entao
+            maximaPosicao := High;
+
+          Se (Low < minimaPosicao) entao
+            minimaPosicao := Low;
+
+          // Stop maximo de 100 pontos, mas usa o fundo recente se ele der risco menor.
+          stopAtual := BuyPrice - StopLossMaximo;
+          stopEstrutural := Low[1] - OffsetStopEstrutural;
+
+          Se (Low[2] < Low[1]) entao
+            stopEstrutural := Low[2] - OffsetStopEstrutural;
+
+          Se (stopEstrutural > stopAtual) entao
+            stopAtual := stopEstrutural;
+
+          Se ((maximaPosicao - BuyPrice) >= GatilhoBreakeven) entao
+            stopAtual := BuyPrice;
+
+          Se ((maximaPosicao - BuyPrice) >= GatilhoTrailing) entao
+            inicio
+              stopTrailing := maximaPosicao - DistanciaTrailing;
+              Se (stopTrailing > stopAtual) entao
+                stopAtual := stopTrailing;
+            fim;
+
+          SellToCoverStop(stopAtual, stopAtual - MinPriceIncrement);
+
+          // Se o trade nao progride em 6 barras, sai antes de virar stop cheio.
+          Se (((CurrentBar - barraEntrada) >= TimeStopBarras) e ((maximaPosicao - BuyPrice) < ProgressoMinimo)) entao
+            ClosePosition;
+
+          // Alvo estatistico: banda superior depois de pegar o desvio.
+          Se ((Close >= bandaSuperiorAtual) e ((Close - BuyPrice) >= LucroMinimoBanda)) entao
+            ClosePosition;
+
+          // Sai cedo se perder estrutura.
+          Se ((Close < ema21) e (Close < vwapAtual)) entao
+            ClosePosition;
+        fim;
+
+      // Gestao da venda.
+      Se (IsSold) entao
+        inicio
+          Se (Not iniciouVenda) entao
+            inicio
+              maximaPosicao := High;
+              minimaPosicao := Low;
+              barraEntrada  := CurrentBar;
+              iniciouVenda  := True;
+              iniciouCompra := False;
+            fim;
+
+          Se (High > maximaPosicao) entao
+            maximaPosicao := High;
+
+          Se (Low < minimaPosicao) entao
+            minimaPosicao := Low;
+
+          stopAtual := SellPrice + StopLossMaximo;
+          stopEstrutural := High[1] + OffsetStopEstrutural;
+
+          Se (High[2] > High[1]) entao
+            stopEstrutural := High[2] + OffsetStopEstrutural;
+
+          Se (stopEstrutural < stopAtual) entao
+            stopAtual := stopEstrutural;
+
+          Se ((SellPrice - minimaPosicao) >= GatilhoBreakeven) entao
+            stopAtual := SellPrice;
+
+          Se ((SellPrice - minimaPosicao) >= GatilhoTrailing) entao
+            inicio
+              stopTrailing := minimaPosicao + DistanciaTrailing;
+              Se (stopTrailing < stopAtual) entao
+                stopAtual := stopTrailing;
+            fim;
+
+          BuyToCoverStop(stopAtual, stopAtual + MinPriceIncrement);
+
+          Se (((CurrentBar - barraEntrada) >= TimeStopBarras) e ((SellPrice - minimaPosicao) < ProgressoMinimo)) entao
+            ClosePosition;
+
+          Se ((Close <= bandaInferiorAtual) e ((SellPrice - Close) >= LucroMinimoBanda)) entao
+            ClosePosition;
+
+          Se ((Close > ema21) e (Close > vwapAtual)) entao
+            ClosePosition;
+        fim;
+
+      // Nao carrega posicao para o fim do dia.
+      Se ((Time >= HoraFim) e (HasPosition)) entao
+        ClosePosition;
+    fim;
+
+  posicaoAnterior := HasPosition;
+Fim;

@@ -1,0 +1,3566 @@
+[
+  {
+    "depth": 1,
+    "hwnd": 11209460,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      351,
+      167,
+      1186,
+      745
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 463280,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      352,
+      208,
+      1185,
+      744
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 463278,
+    "title": "NewAutoPnl57",
+    "cls": "TGradientPanel",
+    "rect": [
+      352,
+      690,
+      1185,
+      744
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 15731980,
+    "title": "RTD",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      528,
+      709,
+      571,
+      726
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2756248,
+    "title": "DDE",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      476,
+      709,
+      519,
+      726
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 15731980,
+    "title": "RTD",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      528,
+      709,
+      571,
+      726
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2756248,
+    "title": "DDE",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      476,
+      709,
+      519,
+      726
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2167142,
+    "title": "",
+    "cls": "TNelogicaPageControl",
+    "rect": [
+      356,
+      214,
+      1181,
+      690
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 463446,
+    "title": "                      Ativos                      ",
+    "cls": "TTabSheet",
+    "rect": [
+      360,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 7,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 7,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 463446,
+    "title": "                      Ativos                      ",
+    "cls": "TTabSheet",
+    "rect": [
+      360,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 463278,
+    "title": "NewAutoPnl57",
+    "cls": "TGradientPanel",
+    "rect": [
+      352,
+      690,
+      1185,
+      744
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 15731980,
+    "title": "RTD",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      528,
+      709,
+      571,
+      726
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2756248,
+    "title": "DDE",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      476,
+      709,
+      519,
+      726
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 15731980,
+    "title": "RTD",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      528,
+      709,
+      571,
+      726
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 2756248,
+    "title": "DDE",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      476,
+      709,
+      519,
+      726
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 2167142,
+    "title": "",
+    "cls": "TNelogicaPageControl",
+    "rect": [
+      356,
+      214,
+      1181,
+      690
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 463446,
+    "title": "                      Ativos                      ",
+    "cls": "TTabSheet",
+    "rect": [
+      360,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 463446,
+    "title": "                      Ativos                      ",
+    "cls": "TTabSheet",
+    "rect": [
+      360,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 594444,
+    "title": "pnlTitleBar",
+    "cls": "TGradientPanel",
+    "rect": [
+      352,
+      168,
+      1185,
+      208
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 3805014,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1143,
+      170,
+      1183,
+      204
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 3805014,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1143,
+      170,
+      1183,
+      204
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 463280,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      352,
+      208,
+      1185,
+      744
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 463278,
+    "title": "NewAutoPnl57",
+    "cls": "TGradientPanel",
+    "rect": [
+      352,
+      690,
+      1185,
+      744
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 15731980,
+    "title": "RTD",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      528,
+      709,
+      571,
+      726
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2756248,
+    "title": "DDE",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      476,
+      709,
+      519,
+      726
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 15731980,
+    "title": "RTD",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      528,
+      709,
+      571,
+      726
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 2756248,
+    "title": "DDE",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      476,
+      709,
+      519,
+      726
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 2167142,
+    "title": "",
+    "cls": "TNelogicaPageControl",
+    "rect": [
+      356,
+      214,
+      1181,
+      690
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 463446,
+    "title": "                      Ativos                      ",
+    "cls": "TTabSheet",
+    "rect": [
+      360,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 6,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 463446,
+    "title": "                      Ativos                      ",
+    "cls": "TTabSheet",
+    "rect": [
+      360,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 463278,
+    "title": "NewAutoPnl57",
+    "cls": "TGradientPanel",
+    "rect": [
+      352,
+      690,
+      1185,
+      744
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 15731980,
+    "title": "RTD",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      528,
+      709,
+      571,
+      726
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 2756248,
+    "title": "DDE",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      476,
+      709,
+      519,
+      726
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 15731980,
+    "title": "RTD",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      528,
+      709,
+      571,
+      726
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 2756248,
+    "title": "DDE",
+    "cls": "TProfitRadioButton",
+    "rect": [
+      476,
+      709,
+      519,
+      726
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 2167142,
+    "title": "",
+    "cls": "TNelogicaPageControl",
+    "rect": [
+      356,
+      214,
+      1181,
+      690
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 463446,
+    "title": "                      Ativos                      ",
+    "cls": "TTabSheet",
+    "rect": [
+      360,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 5,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 463446,
+    "title": "                      Ativos                      ",
+    "cls": "TTabSheet",
+    "rect": [
+      360,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 4,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 3150528,
+    "title": "pnlAssetGridAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      600,
+      240,
+      1177,
+      686
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 6881946,
+    "title": "",
+    "cls": "TGradientPanel",
+    "rect": [
+      603,
+      260,
+      1167,
+      641
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 725506,
+    "title": "",
+    "cls": "TGradeDeCotacao",
+    "rect": [
+      605,
+      262,
+      1165,
+      639
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 528992,
+    "title": "pnlAssets",
+    "cls": "TGradientPanel",
+    "rect": [
+      360,
+      240,
+      600,
+      686
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 3,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 1772956,
+    "title": "NewAutoPnl16",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 2429346,
+    "title": "",
+    "cls": "TSearchProfitEdit",
+    "rect": [
+      370,
+      260,
+      590,
+      283
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 725812,
+    "title": "NewAutoPnl13",
+    "cls": "TGradientPanel",
+    "rect": [
+      370,
+      291,
+      590,
+      641
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 594444,
+    "title": "pnlTitleBar",
+    "cls": "TGradientPanel",
+    "rect": [
+      352,
+      168,
+      1185,
+      208
+    ]
+  },
+  {
+    "depth": 2,
+    "hwnd": 3805014,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1143,
+      170,
+      1183,
+      204
+    ]
+  },
+  {
+    "depth": 1,
+    "hwnd": 3805014,
+    "title": "",
+    "cls": "TProfitImageButton",
+    "rect": [
+      1143,
+      170,
+      1183,
+      204
+    ]
+  }
+]

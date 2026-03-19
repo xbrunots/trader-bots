@@ -1,0 +1,70 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Controle de Fluxo</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+<style title="hcp" type="text/css">
+<!--
+p.hcp1 { text-align:center; }
+img.hcp2 { border:none; }
+-->
+</style>
+</head>
+
+<body>
+ <p style="text-align:left"> <a href="Intro.htm">Home</a> &gt; <a href="Introdu&ccedil;&atilde;o_Estrategia.htm">Módulo de Estratégias</a> &gt; Controle de Fluxo</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Controle de Fluxo</h1>
+<p>As instruções de fluxo são utilizadas para administrar a sequência de 
+ execução das instruções dentro de um programa. A NTSL apresenta três tipos 
+ desse tipo:</p>
+<h3>IF THEN ELSE (SE ENTAO SENAO)</h3>
+<p>Se (condição) for verdadeiro executa-se a listagem (comandos 1), caso 
+ (condição) seja falso executa-se (comandos 2). Tanto (comandos 1) quanto 
+ (comandos 2) podem ser sequências de instruções.</p>
+<p>A expressão (condição) pode ser qualquer tipo de teste que resulte em 
+ verdadeiro ou falso, alguns exemplos:</p>
+<ul>
+	<li><p>IF (Close &gt; Close[1])</p></li>
+	<li><p>IF (nIndex = 10)</p></li>
+	<li><p>IF ((bCond = false) and (Volume &gt; 1000 )</p></li>
+</ul>
+<p>A seguir um exemplo de coloração de candles de acordo com a condição 
+ presente no <b>If then else</b>.</p>
+<p class="hcp1"><img src="images/editor_3.jpg" alt="" border="0" class="hcp2"></p>
+<p class="hcp1"><img src="images/editor_3_ptbr.jpg" alt="" border="0" class="hcp2"></p>
+<p>Se o valor de fechamento da barra atual (Close equivale a Close[0]) 
+ for igual ao fechamento da barra anterior (Representado por Close[1]) 
+ executa-se o código que segue a palavra reservada <b>THEN (ENTÃO)</b>. 
+ Caso contrário, o sistema executa o código subsequente até chegar na palavra 
+ reservada <b>ELSE (SENÃO)</b>.</p>
+<h3>FOR TO (PARA ATE)</h3>
+<p>O comando FOR é utilizado para definir um loop controlado, ou seja, 
+ (comandos) é executado repetidamente até que a (variável de contagem) 
+ saia do (valor inicial) e atinja (valor final). A cada iteração a (variável 
+ de contagem) é incrementada em 1.</p>
+<p><b>Exemplo:</b></p>
+<p>Observe o código da média móvel na figura 1. A variável de contagem 
+ nIndex começa valendo 0 e deve chegar ao valor de Periodo – 1. Periodo 
+ é um parâmetro de entrada, ele é usado para definir o tamanho da média. 
+ Assim, se Periodo valer 9, o comando FOR criará um loop de 9 iterações 
+ (de 0 até 8) para cada barra, calculando assim o valor médio para a posição 
+ atual.</p>
+<p class="hcp1"><img src="images/editor_1.jpg" alt="" border="0" class="hcp2"></p>
+<p class="hcp1"><img src="images/editor_1_ptbr.jpg" alt="" border="0" class="hcp2"></p>
+<h3>WHILE DO (ENQUANTO FACA)</h3>
+<p>A execução da estratégia ao chegar no comando WHILE testa o resultado 
+ de (condição). Caso (condição) seja verdadeiro (true) a listagem (comandos) 
+ é executada. Após a execução a (condição) volta a ser testada, assim, 
+ o loop apenas irá se encerrar quando (condição) deixar de ser verdadeira.</p>
+<p><b>Exemplo</b></p>
+<p>No código a seguir, reescrevemos o indicador média móvel utilizando 
+ a instrução <b>WHILE (ENQUANTO)</b> ao invés de <b>FOR (PARA)</b>.</p>
+<p class="hcp1"><img src="images/editor_10.jpg" alt="" border="0" class="hcp2"></p>
+<p class="hcp1"><img src="images/editor_10_ptbr.jpg" alt="" border="0" class="hcp2"></p>
+</body>
+</html>

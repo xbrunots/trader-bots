@@ -1,0 +1,6 @@
+{
+  "exists": false,
+  "invoke": "NoPatternInterfaceError: ",
+  "select": "AttributeError: ",
+  "click_input": "ok"
+}

@@ -1,0 +1,447 @@
+// ============================================================
+// VAP ZONA FORTE - PROFIT PRO
+// ------------------------------------------------------------
+// VERSAO DO DOCUMENTO: 2.1.0
+// ULTIMA ALTERACAO: 2026-03-16 18:07:04 -03:00
+// ------------------------------------------------------------
+// LOGICA:
+// 1. Usa o Volume At Price em QUANTIDADE DE NEGOCIOS.
+// 2. Procura a zona forte mais proxima acima do preco atual.
+// 3. Dentro dessa zona, usa o preco com maior quantidade.
+// 4. Faz o mesmo abaixo do preco atual.
+// 5. Mantem apenas 1 ordem pendente por vez.
+// 6. Se houver compra e venda validas ao mesmo tempo,
+//    escolhe a zona mais proxima do preco atual.
+// 7. A ordem fica no preco da acumulacao, ou 1 tick antes
+//    se o OffsetEntrada for 5 no WIN.
+// 8. A venda so pode nascer pelo menos 50 pontos acima.
+// 9. A compra so pode nascer pelo menos 50 pontos abaixo.
+// 10. A pendente nao e mais cancelada por perda momentanea do sinal.
+// 11. A WK_MEDIA(32) serve apenas para FILTRAR ordens novas.
+// 12. Uma ordem antiga nao e cancelada por causa da media.
+// 13. Quando uma posicao abre, o robo so gerencia a saida.
+// 14. Se a ordem desejada for igual a anterior, ela continua no lugar.
+//
+// OBSERVACAO:
+// Esta versao foi feita para Profit Pro usando VAP por preco.
+// ============================================================
+
+input
+  IntervaloVAPMin(5);
+  TipoVolumeVAP(2);             // 0=Quantidade, 1=Financeiro, 2=Negocios
+  LoteMinimoSinal(800);
+  MaxDistTicksBusca(80);
+  DistMinEntradaPontos(50);
+  PeriodoWKMedia(32);
+  OffsetEntrada(0);             // 0 = na linha da acumulacao
+  AlvoScalp(50);
+  StopScalp(100);
+  HoraInicio(900);
+  HoraFim(1745);
+
+  // ----------------------------------------------------------
+  // FILTROS BOOLEANOS
+  // ----------------------------------------------------------
+  UsarFiltroHorario(True);
+  UsarFiltroVWAP(False);
+  UsarFiltroEMA(False);
+  UsarFiltroZonaExtremos(False);
+
+  // ----------------------------------------------------------
+  // PARAMETROS DOS FILTROS
+  // ----------------------------------------------------------
+  DistMaxVWAP(120);
+  PeriodoEMA(21);
+  PeriodoZona(20);
+  FaixaZonaTicks(12);
+
+var
+  horarioOk              : Boolean;
+  compraValida           : Boolean;
+  vendaValida            : Boolean;
+  compraDesejada         : Boolean;
+  vendaDesejada          : Boolean;
+  precisaReposicionar    : Boolean;
+  saidaArmada            : Boolean;
+  contadorPerdaPendente  : Integer;
+  contadorAusenciaPendente : Integer;
+  filtroVWAPCompra       : Boolean;
+  filtroVWAPVenda        : Boolean;
+  filtroEMACompra        : Boolean;
+  filtroEMAVenda         : Boolean;
+  filtroZonaCompra       : Boolean;
+  filtroZonaVenda        : Boolean;
+  emZona                 : Boolean;
+
+  i                      : Integer;
+  j                      : Integer;
+  ladoDesejado           : Integer;   // 1 = compra, -1 = venda, 0 = nada
+  ladoPendente           : Integer;
+  ladoSaidaArmada        : Integer;
+
+  precoAtual             : Real;
+  precoBusca             : Real;
+  precoNivelZona         : Real;
+  qtdBusca               : Real;
+  qtdNivel               : Real;
+  qtdMelhorCompra        : Real;
+  qtdMelhorVenda         : Real;
+  distCompra             : Real;
+  distVenda              : Real;
+  precoNovoCompra        : Real;
+  precoNovoVenda         : Real;
+  precoNovoPend          : Real;
+  precoPendente          : Real;
+  nivelOrigemPendente    : Real;
+  precoEntradaArmado     : Real;
+  wkMedia32              : Real;
+
+  ema21                  : Real;
+  vwapAtual              : Real;
+  topoRecente            : Real;
+  fundoRecente           : Real;
+
+  alvoC                  : Real;
+  stopC                  : Real;
+  alvoV                  : Real;
+  stopV                  : Real;
+
+inicio
+
+  // ==========================================================
+  // BLOCO 1 - CONTEXTO
+  // ==========================================================
+  precoAtual   := Close;
+  ema21        := MediaExp(PeriodoEMA, Close);
+  vwapAtual    := VWAP(1);
+  wkMedia32    := MediaExp(PeriodoWKMedia, Close);
+  topoRecente  := Highest(High, PeriodoZona);
+  fundoRecente := Lowest(Low, PeriodoZona);
+
+  horarioOk := (Time >= HoraInicio) e (Time < HoraFim);
+
+  se UsarFiltroHorario e (not horarioOk) entao
+  inicio
+    se HasPendingOrders entao
+      CancelPendingOrders;
+
+    se HasPosition entao
+      ClosePosition;
+
+    saidaArmada := False;
+    contadorPerdaPendente := 0;
+    contadorAusenciaPendente := 0;
+    ladoPendente := 0;
+    precoPendente := 0;
+    nivelOrigemPendente := 0;
+  fim
+  senao
+  inicio
+
+    // ========================================================
+    // BLOCO 2 - PROCURA ZONA DE VENDA ACIMA DO PRECO
+    // --------------------------------------------------------
+    // Pega a primeira zona forte acima do preco atual e usa o
+    // nivel com maior quantidade dentro dessa zona.
+    // ========================================================
+    vendaValida := False;
+    precoNovoVenda := 0;
+    qtdMelhorVenda := 0;
+    distVenda := 999999;
+
+    Para i := 1 ate MaxDistTicksBusca faca
+    inicio
+      se not vendaValida entao
+      inicio
+        precoBusca := precoAtual + (i * MinPriceIncrement);
+        qtdBusca := VolumeAtPrice(IntervaloVAPMin, 0, TipoVolumeVAP, True, True, True)|precoBusca|;
+
+        se (qtdBusca >= LoteMinimoSinal) e ((precoBusca - precoAtual) >= DistMinEntradaPontos) entao
+        inicio
+          qtdMelhorVenda := qtdBusca;
+          precoNovoVenda := precoBusca - OffsetEntrada;
+          emZona := True;
+
+          Para j := i + 1 ate MaxDistTicksBusca faca
+          inicio
+            se emZona entao
+            inicio
+              precoNivelZona := precoAtual + (j * MinPriceIncrement);
+              qtdNivel := VolumeAtPrice(IntervaloVAPMin, 0, TipoVolumeVAP, True, True, True)|precoNivelZona|;
+
+              se (qtdNivel >= LoteMinimoSinal) entao
+              inicio
+                se (qtdNivel > qtdMelhorVenda) entao
+                inicio
+                  qtdMelhorVenda := qtdNivel;
+                  precoNovoVenda := precoNivelZona - OffsetEntrada;
+                fim;
+              fim
+              senao
+                emZona := False;
+            fim;
+          fim;
+
+          se UsarFiltroVWAP entao
+            filtroVWAPVenda := (precoNovoVenda >= (vwapAtual - DistMaxVWAP))
+          senao
+            filtroVWAPVenda := True;
+
+          se UsarFiltroEMA entao
+            filtroEMAVenda := (precoAtual >= (ema21 - (2 * MinPriceIncrement)))
+          senao
+            filtroEMAVenda := True;
+
+          se UsarFiltroZonaExtremos entao
+            filtroZonaVenda := (precoAtual >= (topoRecente - (FaixaZonaTicks * MinPriceIncrement)))
+          senao
+            filtroZonaVenda := True;
+
+          se filtroVWAPVenda e filtroEMAVenda e filtroZonaVenda entao
+          inicio
+            vendaValida := True;
+            distVenda := precoNovoVenda - precoAtual;
+          fim;
+        fim;
+      fim;
+    fim;
+
+    // ========================================================
+    // BLOCO 3 - PROCURA ZONA DE COMPRA ABAIXO DO PRECO
+    // --------------------------------------------------------
+    // Pega a primeira zona forte abaixo do preco atual e usa o
+    // nivel com maior quantidade dentro dessa zona.
+    // ========================================================
+    compraValida := False;
+    precoNovoCompra := 0;
+    qtdMelhorCompra := 0;
+    distCompra := 999999;
+
+    Para i := 1 ate MaxDistTicksBusca faca
+    inicio
+      se not compraValida entao
+      inicio
+        precoBusca := precoAtual - (i * MinPriceIncrement);
+        qtdBusca := VolumeAtPrice(IntervaloVAPMin, 0, TipoVolumeVAP, True, True, True)|precoBusca|;
+
+        se (qtdBusca >= LoteMinimoSinal) e ((precoAtual - precoBusca) >= DistMinEntradaPontos) entao
+        inicio
+          qtdMelhorCompra := qtdBusca;
+          precoNovoCompra := precoBusca + OffsetEntrada;
+          emZona := True;
+
+          Para j := i + 1 ate MaxDistTicksBusca faca
+          inicio
+            se emZona entao
+            inicio
+              precoNivelZona := precoAtual - (j * MinPriceIncrement);
+              qtdNivel := VolumeAtPrice(IntervaloVAPMin, 0, TipoVolumeVAP, True, True, True)|precoNivelZona|;
+
+              se (qtdNivel >= LoteMinimoSinal) entao
+              inicio
+                se (qtdNivel > qtdMelhorCompra) entao
+                inicio
+                  qtdMelhorCompra := qtdNivel;
+                  precoNovoCompra := precoNivelZona + OffsetEntrada;
+                fim;
+              fim
+              senao
+                emZona := False;
+            fim;
+          fim;
+
+          se UsarFiltroVWAP entao
+            filtroVWAPCompra := (precoNovoCompra <= (vwapAtual + DistMaxVWAP))
+          senao
+            filtroVWAPCompra := True;
+
+          se UsarFiltroEMA entao
+            filtroEMACompra := (precoAtual <= (ema21 + (2 * MinPriceIncrement)))
+          senao
+            filtroEMACompra := True;
+
+          se UsarFiltroZonaExtremos entao
+            filtroZonaCompra := (precoAtual <= (fundoRecente + (FaixaZonaTicks * MinPriceIncrement)))
+          senao
+            filtroZonaCompra := True;
+
+          se filtroVWAPCompra e filtroEMACompra e filtroZonaCompra entao
+          inicio
+            compraValida := True;
+            distCompra := precoAtual - precoNovoCompra;
+          fim;
+        fim;
+      fim;
+    fim;
+
+    // ========================================================
+    // BLOCO 4 - GARANTE ORDEM NO LADO CORRETO
+    // ========================================================
+    compraDesejada := compraValida;
+    vendaDesejada := vendaValida;
+
+    se compraDesejada e (precoNovoCompra >= precoAtual) entao
+      compraDesejada := False;
+
+    se vendaDesejada e (precoNovoVenda <= precoAtual) entao
+      vendaDesejada := False;
+
+    se (wkMedia32 > precoAtual) entao
+      compraDesejada := False;
+
+    se (wkMedia32 < precoAtual) entao
+      vendaDesejada := False;
+
+    // ========================================================
+    // BLOCO 5 - ESCOLHE APENAS 1 ORDEM PENDENTE
+    // --------------------------------------------------------
+    // Se os dois lados estiverem validos, fica o lado mais
+    // proximo do preco atual.
+    // ========================================================
+    ladoDesejado := 0;
+    precoNovoPend := 0;
+
+    se compraDesejada e (not vendaDesejada) entao
+    inicio
+      ladoDesejado := 1;
+      precoNovoPend := precoNovoCompra;
+    fim;
+
+    se vendaDesejada e (not compraDesejada) entao
+    inicio
+      ladoDesejado := -1;
+      precoNovoPend := precoNovoVenda;
+    fim;
+
+    se compraDesejada e vendaDesejada entao
+    inicio
+      se (distCompra <= distVenda) entao
+      inicio
+        ladoDesejado := 1;
+        precoNovoPend := precoNovoCompra;
+      fim
+      senao
+      inicio
+        ladoDesejado := -1;
+        precoNovoPend := precoNovoVenda;
+      fim;
+    fim;
+
+    // ========================================================
+    // BLOCO 6 - GESTAO DA POSICAO ABERTA
+    // ========================================================
+    se IsBought entao
+    inicio
+      se HasPendingOrders entao
+        CancelPendingOrders;
+
+      ladoPendente := 0;
+      precoPendente := 0;
+      nivelOrigemPendente := 0;
+      contadorPerdaPendente := 0;
+      contadorAusenciaPendente := 0;
+
+      alvoC := BuyPrice + AlvoScalp;
+      stopC := BuyPrice - StopScalp;
+
+      se (not saidaArmada) ou (ladoSaidaArmada <> 1) ou (Abs(precoEntradaArmado - BuyPrice) >= MinPriceIncrement) entao
+      inicio
+        SellToCoverLimit(alvoC);
+        SellToCoverStop(stopC, stopC);
+        saidaArmada := True;
+        ladoSaidaArmada := 1;
+        precoEntradaArmado := BuyPrice;
+      fim;
+    fim
+    senao se IsSold entao
+    inicio
+      se HasPendingOrders entao
+        CancelPendingOrders;
+
+      ladoPendente := 0;
+      precoPendente := 0;
+      nivelOrigemPendente := 0;
+      contadorPerdaPendente := 0;
+      contadorAusenciaPendente := 0;
+
+      alvoV := SellPrice - AlvoScalp;
+      stopV := SellPrice + StopScalp;
+
+      se (not saidaArmada) ou (ladoSaidaArmada <> -1) ou (Abs(precoEntradaArmado - SellPrice) >= MinPriceIncrement) entao
+      inicio
+        BuyToCoverLimit(alvoV);
+        BuyToCoverStop(stopV, stopV);
+        saidaArmada := True;
+        ladoSaidaArmada := -1;
+        precoEntradaArmado := SellPrice;
+      fim;
+    fim
+    senao
+    inicio
+      saidaArmada := False;
+      ladoSaidaArmada := 0;
+      precoEntradaArmado := 0;
+
+      // ======================================================
+      // BLOCO 7 - SINCRONIZA ESTADO DA PENDENTE
+      // ------------------------------------------------------
+      // A WK_MEDIA serve apenas para filtrar ordem nova.
+      // Uma ordem ja apregoada fica viva ate executar, ser
+      // removida manualmente ou acabar o horario.
+      // ======================================================
+      se (ladoPendente <> 0) e (not HasPendingOrders) entao
+      inicio
+        ladoPendente := 0;
+        precoPendente := 0;
+        nivelOrigemPendente := 0;
+        contadorPerdaPendente := 0;
+        contadorAusenciaPendente := 0;
+      fim;
+
+      // ======================================================
+      // BLOCO 8 - CRIA NOVA PENDENTE SO QUANDO NAO HA OUTRA
+      // ======================================================
+      se (ladoPendente = 0) e (not HasPendingOrders) e (ladoDesejado <> 0) entao
+      inicio
+        se (ladoDesejado = 1) entao
+        inicio
+          BuyLimit(precoNovoPend);
+          ladoPendente := 1;
+          precoPendente := precoNovoPend;
+          nivelOrigemPendente := precoNovoCompra - OffsetEntrada;
+          contadorPerdaPendente := 0;
+          contadorAusenciaPendente := 0;
+        fim;
+
+        se (ladoDesejado = -1) entao
+        inicio
+          SellShortLimit(precoNovoPend);
+          ladoPendente := -1;
+          precoPendente := precoNovoPend;
+          nivelOrigemPendente := precoNovoVenda + OffsetEntrada;
+          contadorPerdaPendente := 0;
+          contadorAusenciaPendente := 0;
+        fim;
+      fim;
+    fim;
+
+    // ========================================================
+    // BLOCO 9 - PLOTS
+    // ========================================================
+      Plot(ema21);
+      Plot2(vwapAtual);
+      Plot5(wkMedia32);
+
+    se compraValida entao
+      Plot3(precoNovoCompra)
+    senao
+      Plot3(0);
+
+    se vendaValida entao
+      Plot4(precoNovoVenda)
+    senao
+      Plot4(0);
+
+  fim;
+
+fim;

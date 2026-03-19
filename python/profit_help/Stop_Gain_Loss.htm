@@ -1,0 +1,60 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Ordens OCO</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+<style title="hcp" type="text/css">
+<!--
+img.hcp1 { border:none; }
+-->
+</style>
+</head>
+
+<body>
+ <p style="text-align:left"> <a href="Intro.htm">Home</a> &gt; <a href="Introdu&ccedil;&atilde;o.htm">Guia Roteamento</a> &gt; Ordens OCO</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Ordens OCO</h1>
+<p>As ordens de tipo OCO (One Cancels the Order) , permitem que o usuário 
+ padronize os lucros e prejuízos desejados no momento de criação das operações.</p>
+<p>As ordens serão criadas de acordo com o preço de execução com base no 
+ número de <b>Ticks</b> padronizados na estratégia criada pelo usuário.</p>
+<h3>Editor Estratégias</h3>
+<p>No editor de Estratégias é possível criar, editar e excluir estratégias 
+ padronizadas de Stop Gain e Loss, com base nos parâmetros abaixo:</p>
+<ul>
+	<li><p><b>Qtd(%):</b> Determina o percentual de papéis que irão ser 
+	 utilizados na criação de ordens de Gain e Loss;</p></li>
+	<li><p><b>Gain(Ticks):</b> Determina quantos níveis de preço acima 
+	 do executado se deseja criar uma ordem de lucro;</p></li>
+	<li><p><b>Loss(Ticks):</b> Determina quantos níveis de preço abaixo 
+	 do executado se deseja criar uma ordem de prejuízo;</p></li>
+</ul>
+<p class="Estilo4" style="text-align: center;"><img src="images/editor_gain_loss.png" alt="" border="0" class="hcp1"></p>
+<h3>Informações</h3>
+<p>As funcionalidades de ordens OCO somente estarão disponíveis após o 
+ termo de contrato estiver preenchido através do menu Ajuda&gt;Contratos 
+ e devidamente solicitado para o setor Comercial da Nelogica via e-mail 
+ (comercial@nelogica.com.br).</p>
+<p>Ao <b>Zerar</b> uma operação através botão <b>Zerar</b> a posição será 
+ zerada e o usuário deverá cancelar as ordens manualmente.</p>
+<p class="Estilo4" style="text-align: center;"><img src="images/zerar_gain_loss.png" alt="" border="0" class="hcp1"></p>
+<p>Ao <b>Inverter</b> uma operação através do botão <b>Inverter</b> a posição 
+ será invertida e o usuário deverá cancelar as ordens manualmente.</p>
+<p class="Estilo4" style="text-align: center;"><img src="images/inverter_gain_loss.png" alt="" border="0" class="hcp1"></p>
+<p>As ordens que projetam o prejuízo sempre serão enviadas como ordens 
+ do tipo &quot;Stop&quot;, onde o Preço Stop será calculado com base no 
+ número de ticks determinados na estratégia e campo &quot;Preço&quot; será 
+ preenchido com uma diferença de 10 ticks.</p>
+<p class="Estilo4" style="text-align: center;"><img src="images/gain_loss_executado.png" alt="" border="0" class="hcp1"></p>
+<p>Todas as ordens criadas serão enviadas diretamente para a corretora 
+ selecionada, sendo o ProfitChart o responsável pelo gerenciamento do cancelamento 
+ das mesmas.</p>
+<p>Em caso de desconexões, será emitido um alerta informando o usuário 
+ da dificuldade e solicitando autorização para continuar o processo de 
+ gerenciamento das ordens criadas.</p>
+</body>
+</html>

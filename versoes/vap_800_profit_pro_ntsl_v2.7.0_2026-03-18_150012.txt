@@ -1,0 +1,406 @@
+// ============================================================
+// VAP ZONA FORTE - PROFIT PRO
+// ------------------------------------------------------------
+// VERSAO DO DOCUMENTO: 2.7.0
+// ULTIMA ALTERACAO: 2026-03-17 09:30:00 -03:00
+// ------------------------------------------------------------
+// LOGICA SOBERANA:
+// 1. Usa o Volume At Price em QUANTIDADE DE NEGOCIOS.
+// 2. Procura o nivel forte mais proximo ACIMA do preco atual.
+// 3. Se o candle atual estiver de alta, prepara VENDA LIMITE
+//    1 tick antes dessa zona forte acima.
+// 4. Procura o nivel forte mais proximo ABAIXO do preco atual.
+// 5. Se o candle atual estiver de baixa, prepara COMPRA LIMITE
+//    1 tick antes dessa zona forte abaixo.
+// 6. Filtra entradas apenas pela media de 700.
+// 7. Mantem apenas 1 ordem pendente por vez.
+// 8. So reposiciona a pendente se o novo preco desejado ficar
+//    pelo menos 40 pontos distante do preco atual da ordem.
+// 9. Quando abre posicao, cancela pendencias de entrada e passa
+//    a gerenciar a saida tick a tick.
+// 10. Modo SCALP: fecha no gain de 50 ou loss de 200 pontos.
+// 11. Modo TRAILING: busca 500 pontos e protege no minimo 100.
+// ============================================================
+
+input
+  IntervaloVAPMin(5);
+  TipoVolumeVAP(2);              // 0=Quantidade, 1=Financeiro, 2=Negocios
+  LoteMinimoSinal(800);
+  MaxDistTicksBusca(80);
+  DistMinEntradaPontos(50);
+  DistMaxEntradaPontos(150);
+  DistMinReposicaoPontos(40);
+  OffsetEntrada(5);              // WIN: 1 tick = 5 pontos
+  AlvoScalp(50);
+  StopScalp(200);
+  PeriodoEMAFiltro(32);
+  PeriodoADX(14);                // legado: ignorado
+  PeriodoADXMedia(14);           // legado: ignorado
+  ADXMinEntrada(25);             // legado: ignorado
+  ADXMinTendencia(20);           // legado: ignorado
+  QuedaForteADX(3);              // legado: ignorado
+  HoraInicio(900);
+  HoraFim(1745);
+  ModoSaida(0);                  // 0=SCALP, 1=TRAILING
+  AlvoTrailing(500);
+  ProtecaoTrailing(100);
+  DistanciaTrailing(100);
+  StopLossTrailing(200);
+
+var
+  horarioOk              : Boolean;
+  candleAlta             : Boolean;
+  candleBaixa            : Boolean;
+  vendaValida            : Boolean;
+  compraValida           : Boolean;
+  saidaArmada            : Boolean;
+  filtroCompraTendencia  : Boolean;
+  filtroVendaTendencia   : Boolean;
+  forcandoSaida          : Boolean;
+
+  i                      : Integer;
+  ladoDesejado           : Integer;   // 1 = compra, -1 = venda, 0 = nada
+  ladoPendente           : Integer;
+  ladoSaidaArmada        : Integer;
+
+  precoAtual             : Real;
+  precoBusca             : Real;
+  qtdBusca               : Real;
+  precoZonaVenda         : Real;
+  precoZonaCompra        : Real;
+  precoNovoPend          : Real;
+  precoPendente          : Real;
+  precoEntradaArmado     : Real;
+  distVenda              : Real;
+  distCompra             : Real;
+  alvoC                  : Real;
+  stopC                  : Real;
+  alvoV                  : Real;
+  stopV                  : Real;
+  emaFiltro              : Real;
+  pontosAbertos          : Real;
+  maximaFavoravel        : Real;
+  minimaFavoravel        : Real;
+  trailingCandidato      : Real;
+
+inicio
+
+  precoAtual := Close;
+  horarioOk := (Time >= HoraInicio) e (Time < HoraFim);
+  candleAlta := Close > Open;
+  candleBaixa := Close < Open;
+  emaFiltro := MediaExp(PeriodoEMAFiltro, Close);
+  filtroCompraTendencia := (precoAtual > emaFiltro);
+  filtroVendaTendencia := (precoAtual < emaFiltro);
+
+  se (not horarioOk) entao
+  inicio
+    se HasPendingOrders entao
+      CancelPendingOrders;
+
+    se HasPosition entao
+      ClosePosition;
+
+    saidaArmada := False;
+    forcandoSaida := False;
+    ladoSaidaArmada := 0;
+    ladoPendente := 0;
+    precoPendente := 0;
+    precoEntradaArmado := 0;
+    maximaFavoravel := 0;
+    minimaFavoravel := 0;
+  fim
+  senao
+  inicio
+
+    // ========================================================
+    // BLOCO 1 - PROCURA ZONA FORTE DE VENDA ACIMA DO PRECO
+    // ========================================================
+    vendaValida := False;
+    precoZonaVenda := 0;
+    distVenda := 999999;
+
+    Para i := 1 ate MaxDistTicksBusca faca
+    inicio
+      se not vendaValida entao
+      inicio
+        precoBusca := precoAtual + (i * MinPriceIncrement);
+
+        se ((precoBusca - precoAtual) >= DistMinEntradaPontos) e
+           ((precoBusca - precoAtual) <= DistMaxEntradaPontos) entao
+        inicio
+          qtdBusca := VolumeAtPrice(IntervaloVAPMin, 0, TipoVolumeVAP, True, True, True)|precoBusca|;
+
+          se (qtdBusca >= LoteMinimoSinal) entao
+          inicio
+            precoZonaVenda := precoBusca - OffsetEntrada;
+
+            se (precoZonaVenda > precoAtual) entao
+            inicio
+              vendaValida := True;
+              distVenda := precoZonaVenda - precoAtual;
+            fim;
+          fim;
+        fim;
+      fim;
+    fim;
+
+    // ========================================================
+    // BLOCO 2 - PROCURA ZONA FORTE DE COMPRA ABAIXO DO PRECO
+    // ========================================================
+    compraValida := False;
+    precoZonaCompra := 0;
+    distCompra := 999999;
+
+    Para i := 1 ate MaxDistTicksBusca faca
+    inicio
+      se not compraValida entao
+      inicio
+        precoBusca := precoAtual - (i * MinPriceIncrement);
+
+        se ((precoAtual - precoBusca) >= DistMinEntradaPontos) e
+           ((precoAtual - precoBusca) <= DistMaxEntradaPontos) entao
+        inicio
+          qtdBusca := VolumeAtPrice(IntervaloVAPMin, 0, TipoVolumeVAP, True, True, True)|precoBusca|;
+
+          se (qtdBusca >= LoteMinimoSinal) entao
+          inicio
+            precoZonaCompra := precoBusca + OffsetEntrada;
+
+            se (precoZonaCompra < precoAtual) entao
+            inicio
+              compraValida := True;
+              distCompra := precoAtual - precoZonaCompra;
+            fim;
+          fim;
+        fim;
+      fim;
+    fim;
+
+    // ========================================================
+    // BLOCO 3 - DEFINE O LADO DESEJADO
+    // ========================================================
+    ladoDesejado := 0;
+    precoNovoPend := 0;
+
+    se candleAlta e vendaValida e filtroVendaTendencia entao
+    inicio
+      ladoDesejado := -1;
+      precoNovoPend := precoZonaVenda;
+    fim;
+
+    se candleBaixa e compraValida e filtroCompraTendencia entao
+    inicio
+      ladoDesejado := 1;
+      precoNovoPend := precoZonaCompra;
+    fim;
+
+    // ========================================================
+    // BLOCO 4 - GESTAO DA POSICAO ABERTA
+    // ========================================================
+    se IsBought entao
+    inicio
+      se (not forcandoSaida) e HasPendingOrders entao
+        CancelPendingOrders;
+
+      ladoPendente := 0;
+      precoPendente := 0;
+
+      se (not saidaArmada) ou (ladoSaidaArmada <> 1) ou
+         (Abs(precoEntradaArmado - BuyPrice) >= MinPriceIncrement) entao
+      inicio
+        saidaArmada := True;
+        ladoSaidaArmada := 1;
+        precoEntradaArmado := BuyPrice;
+        maximaFavoravel := precoAtual;
+        minimaFavoravel := precoAtual;
+        forcandoSaida := False;
+      fim;
+
+      se (precoAtual > maximaFavoravel) entao
+        maximaFavoravel := precoAtual;
+
+      se (precoAtual < minimaFavoravel) entao
+        minimaFavoravel := precoAtual;
+
+      pontosAbertos := precoAtual - BuyPrice;
+
+      se forcandoSaida entao
+      inicio
+        se not HasPendingOrders entao
+          ClosePosition;
+      fim
+      senao se (ModoSaida = 0) entao
+      inicio
+        se (pontosAbertos >= AlvoScalp) ou (pontosAbertos <= (-StopScalp)) entao
+        inicio
+          se HasPendingOrders entao
+            CancelPendingOrders;
+
+          ClosePosition;
+          forcandoSaida := True;
+        fim;
+      fim
+      senao
+      inicio
+        se (pontosAbertos >= AlvoTrailing) ou (pontosAbertos <= (-StopLossTrailing)) entao
+        inicio
+          se HasPendingOrders entao
+            CancelPendingOrders;
+
+          ClosePosition;
+          forcandoSaida := True;
+        fim
+        senao se (maximaFavoravel > (BuyPrice + ProtecaoTrailing)) entao
+        inicio
+          stopC := BuyPrice + ProtecaoTrailing;
+          trailingCandidato := maximaFavoravel - DistanciaTrailing;
+
+          se (trailingCandidato > stopC) entao
+            stopC := trailingCandidato;
+
+          se (precoAtual <= stopC) entao
+          inicio
+            se HasPendingOrders entao
+              CancelPendingOrders;
+
+            ClosePosition;
+            forcandoSaida := True;
+          fim;
+        fim;
+      fim;
+    fim
+    senao se IsSold entao
+    inicio
+      se (not forcandoSaida) e HasPendingOrders entao
+        CancelPendingOrders;
+
+      ladoPendente := 0;
+      precoPendente := 0;
+
+      se (not saidaArmada) ou (ladoSaidaArmada <> -1) ou
+         (Abs(precoEntradaArmado - SellPrice) >= MinPriceIncrement) entao
+      inicio
+        saidaArmada := True;
+        ladoSaidaArmada := -1;
+        precoEntradaArmado := SellPrice;
+        maximaFavoravel := precoAtual;
+        minimaFavoravel := precoAtual;
+        forcandoSaida := False;
+      fim;
+
+      se (precoAtual > maximaFavoravel) entao
+        maximaFavoravel := precoAtual;
+
+      se (precoAtual < minimaFavoravel) entao
+        minimaFavoravel := precoAtual;
+
+      pontosAbertos := SellPrice - precoAtual;
+
+      se forcandoSaida entao
+      inicio
+        se not HasPendingOrders entao
+          ClosePosition;
+      fim
+      senao se (ModoSaida = 0) entao
+      inicio
+        se (pontosAbertos >= AlvoScalp) ou (pontosAbertos <= (-StopScalp)) entao
+        inicio
+          se HasPendingOrders entao
+            CancelPendingOrders;
+
+          ClosePosition;
+          forcandoSaida := True;
+        fim;
+      fim
+      senao
+      inicio
+        se (pontosAbertos >= AlvoTrailing) ou (pontosAbertos <= (-StopLossTrailing)) entao
+        inicio
+          se HasPendingOrders entao
+            CancelPendingOrders;
+
+          ClosePosition;
+          forcandoSaida := True;
+        fim
+        senao se (minimaFavoravel < (SellPrice - ProtecaoTrailing)) entao
+        inicio
+          stopV := SellPrice - ProtecaoTrailing;
+          trailingCandidato := minimaFavoravel + DistanciaTrailing;
+
+          se (trailingCandidato < stopV) entao
+            stopV := trailingCandidato;
+
+          se (precoAtual >= stopV) entao
+          inicio
+            se HasPendingOrders entao
+              CancelPendingOrders;
+
+            ClosePosition;
+            forcandoSaida := True;
+          fim;
+        fim;
+      fim;
+    fim
+    senao
+    inicio
+      saidaArmada := False;
+      forcandoSaida := False;
+      ladoSaidaArmada := 0;
+      precoEntradaArmado := 0;
+      maximaFavoravel := 0;
+      minimaFavoravel := 0;
+
+      // Se a pendente sumiu do Profit, limpa o estado interno.
+      se (ladoPendente <> 0) e (not HasPendingOrders) entao
+      inicio
+        ladoPendente := 0;
+        precoPendente := 0;
+      fim;
+
+      // So reposiciona se o novo nivel estiver pelo menos 40 pts distante.
+      se (ladoPendente <> 0) e HasPendingOrders e (ladoDesejado <> 0) e
+         (Abs(precoNovoPend - precoPendente) >= DistMinReposicaoPontos) entao
+      inicio
+        CancelPendingOrders;
+        ladoPendente := 0;
+        precoPendente := 0;
+      fim;
+
+      // Cria nova pendente apenas quando nao existe outra viva.
+      se (ladoPendente = 0) e (not HasPendingOrders) e (ladoDesejado <> 0) entao
+      inicio
+        se (ladoDesejado = 1) entao
+        inicio
+          BuyLimit(precoNovoPend);
+          ladoPendente := 1;
+          precoPendente := precoNovoPend;
+        fim;
+
+        se (ladoDesejado = -1) entao
+        inicio
+          SellShortLimit(precoNovoPend);
+          ladoPendente := -1;
+          precoPendente := precoNovoPend;
+        fim;
+      fim;
+    fim;
+
+    // ========================================================
+    // BLOCO 5 - PLOTS
+    // ========================================================
+    Plot(emaFiltro);
+
+    se compraValida entao
+      Plot3(precoZonaCompra)
+    senao
+      Plot3(0);
+
+    se vendaValida entao
+      Plot4(precoZonaVenda)
+    senao
+      Plot4(0);
+
+  fim;
+
+fim;

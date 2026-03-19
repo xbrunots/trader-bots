@@ -1,0 +1,60 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Estrutura de uma Estratégia</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+<style title="hcp" type="text/css">
+<!--
+p.hcp1 { text-align:center; }
+img.hcp2 { border:none; }
+-->
+</style>
+</head>
+
+<body>
+ <p style="text-align:left"> <a href="Intro.htm">Home</a> &gt; <a href="Introdu&ccedil;&atilde;o_Estrategia.htm">Módulo de Estratégias</a> &gt; Estrutura de uma Estratégia</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Estrutura de uma Estratégia</h1>
+<p>Observe o trecho de código abaixo que representa o indicador média móvel. 
+ Esse código apresenta as três áreas que definem a estrutura de uma estratégia. 
+ São elas: área de declaração de parâmetros de entrada, área de declaração 
+ de variáveis e funções e área de código.</p>
+<p class="hcp1"><img src="images/editor_1.jpg" alt="" border="0" class="hcp2"></p>
+<p class="hcp1"><img src="images/editor_1_ptbr.jpg" alt="" border="0" class="hcp2"></p>
+<p>A área de parâmetros de entrada compreende toda a região entre a palavra 
+ reservada <b>input (parametro)</b> e a palavra reservada <b>var</b>. A 
+ área de variáveis e funções começa com a palavra <b>var</b> e estende-se 
+ até a palavra <b>begin (inicio)</b>. Finalmente, a região de código inicia-se 
+ com a palavra reservada <b>begin (inicio)</b> e finaliza na palavra <b>end 
+ (fim)</b>, conforme imagem abaixo:</p>
+<p class="hcp1"><img src="images/editor_estrutura.jpg" alt="" border="0" class="hcp2"></p>
+<h3>Área de declaração de parâmetros de entrada</h3>
+<p>Na área de declaração de parâmetros de entrada informamos todos os parâmetros 
+ externos que a estratégia usará. Esses parâmetros são fundamentais, pois:</p>
+<ul>
+	<li><p>Definem a interface com o mundo externo, ou seja, é onde usuário 
+	 poderá alterar e o que servirá como parâmetro de chamada caso a estratégia 
+	 seja utilizada em outra interface/estratégia.</p></li>
+	<li><p>Define os itens que serão analisados no processo de otimização.</p></li>
+</ul>
+<p>Para definir um parâmetro: NOME_DO_PARÂMETRO (VALOR_DE_INICIALIZAÇÃO)</p>
+<p><b>Exemplo</b></p>
+<p class="hcp1"><img src="images/editor_estrutura_1.jpg" alt="" border="0" class="hcp2"></p>
+<h3>Área de declaração de variáveis e funções</h3>
+<p>Na área de declaração de variáveis informamos todas as variáveis que 
+ serão utilizadas na estratégia. Nesta região também descrevemos funções 
+ que desejamos usar no código. As funções devem ser sempre codificadas 
+ após a declaração das variáveis.</p>
+<p>Para declarar uma variável: NOME_DA_VARIAVEL: TIPO</p>
+<p><b>Exemplo:</b></p>
+<p class="hcp1"><b style="font-weight: bold;"><img src="images/editor_estrutura_2.jpg" alt="" border="0" class="hcp2"></b></p>
+<h3>Área de código</h3>
+<p>Nesta parte descreve-se o código propriamente dito, ou seja, as regras 
+ que utilizam parâmetros, variáveis e outros dados para calcular sinais 
+ e indicadores.</p>
+</body>
+</html>

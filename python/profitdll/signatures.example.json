@@ -1,0 +1,98 @@
+{
+  "exports": {
+    "DLLInitializeMarketLogin": {
+      "argtypes": [],
+      "restype": "int"
+    },
+    "SubscribeTicker": {
+      "argtypes": ["string", "string"],
+      "restype": "int"
+    },
+    "SubscribeOfferBook": {
+      "argtypes": ["string", "string"],
+      "restype": "int"
+    },
+    "SubscribePriceBook": {
+      "argtypes": ["string", "string"],
+      "restype": "int"
+    },
+    "SetTradeCallback": {
+      "argtypes": ["pointer"],
+      "restype": "void"
+    },
+    "SetTinyBookCallback": {
+      "argtypes": ["pointer"],
+      "restype": "void"
+    },
+    "SetOrderCallback": {
+      "argtypes": ["pointer"],
+      "restype": "void"
+    },
+    "SendBuyOrder": {
+      "argtypes": ["string", "double", "int"],
+      "restype": "int"
+    },
+    "SendSellOrder": {
+      "argtypes": ["string", "double", "int"],
+      "restype": "int"
+    },
+    "SendBuyMarketOrder": {
+      "argtypes": ["string", "int"],
+      "restype": "int"
+    },
+    "SendSellMarketOrder": {
+      "argtypes": ["string", "int"],
+      "restype": "int"
+    },
+    "SendChangeOrder": {
+      "argtypes": ["int", "double", "int"],
+      "restype": "int"
+    },
+    "SendCancelOrder": {
+      "argtypes": ["int"],
+      "restype": "int"
+    },
+    "SendCancelAllOrders": {
+      "argtypes": ["string"],
+      "restype": "int"
+    },
+    "SendZeroPosition": {
+      "argtypes": ["string"],
+      "restype": "int"
+    }
+  },
+  "callbacks": {
+    "trade_callback": {
+      "calling_convention": "stdcall",
+      "argtypes": [],
+      "restype": "void",
+      "field_map": {
+        "price": null,
+        "qty": null,
+        "side": null,
+        "ts_epoch_ms": null
+      }
+    },
+    "tiny_book_callback": {
+      "calling_convention": "stdcall",
+      "argtypes": [],
+      "restype": "void",
+      "field_map": {
+        "bid_price": null,
+        "bid_size": null,
+        "ask_price": null,
+        "ask_size": null,
+        "ts_epoch_ms": null
+      }
+    },
+    "order_callback": {
+      "calling_convention": "stdcall",
+      "argtypes": [],
+      "restype": "void",
+      "field_map": {}
+    }
+  },
+  "bootstrap": {
+    "args": []
+  }
+}

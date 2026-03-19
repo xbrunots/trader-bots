@@ -1,0 +1,22 @@
+{
+  "text": "",
+  "class": "Edit",
+  "methods": [
+    [
+      "set_focus",
+      true
+    ],
+    [
+      "type_keys",
+      true
+    ],
+    [
+      "set_edit_text",
+      true
+    ],
+    [
+      "click_input",
+      true
+    ]
+  ]
+}

@@ -1,0 +1,346 @@
+// ============================================================
+// ABERTURA BOOK VAP
+// ------------------------------------------------------------
+// VERSAO DO DOCUMENTO: 1.4.0
+// ULTIMA ALTERACAO: 2026-03-17 17:28:00 -03:00
+// ------------------------------------------------------------
+// ROBO PARA A ABERTURA DO MERCADO.
+//
+// LOGICA SOBERANA:
+// 1. Observa o fechamento do dia anterior.
+// 2. Entre 08:58 e 08:59, varre 600 pontos acima e 600 pontos abaixo
+//    desse fechamento usando Volume At Price em quantidade.
+// 3. Soma o volume de lotes acima e abaixo do fechamento anterior e
+//    tambem identifica o maior nivel individual em cada lado.
+// 4. Se o lado de cima tiver mais lotes, entende como lado vendedor e
+//    apregoa venda limite no proprio fechamento anterior.
+// 5. Se o lado de baixo tiver mais lotes, entende como lado comprador e
+//    apregoa compra limite no proprio fechamento anterior.
+// 6. A ordem e enviada apenas uma vez no primeiro tick das 08:59 e
+//    depois nao e mais alterada.
+// 7. Os niveis encontrados ficam desenhados no grafico.
+//
+// OBSERVACAO:
+// Em NTSL nao existe leitura linha a linha do livro visual do SuperDOM.
+// Aqui usamos a melhor aproximacao nativa possivel: Volume At Price
+// em torno do fechamento anterior.
+// ============================================================
+
+input
+  IntervaloVAPMin(1);
+  TipoVolumeVAP(2);              // legado: ignorado
+  LoteMinimoAcumulacao(1);
+  MaxDistTicksBusca(160);        // legado: ignorado
+  DistMinEntradaPontos(5);       // legado: ignorado
+  DistMaxEntradaPontos(250);     // legado: ignorado
+  OffsetEntrada(50);             // legado: ignorado
+  FatorDominancia(1.60);         // legado: ignorado
+  AlvoScalp(60);
+  StopScalp(500);
+  HoraInicio(858);
+  HoraDecisao(859);
+  HoraCancelarOrdem(905);        // legado: ignorado
+  HoraZerar(930);
+  HoraCongelarOrdem(900);        // legado: ignorado
+  PeriodoEMAVolume(20);          // legado: ignorado
+  DistanciaAnalisePontos(600);
+  TipoVolumeFechamento(0);       // 0=Quantidade, 1=Financeiro, 2=Negocios
+  DiasFechamentoReferencia(1);
+
+var
+  horarioAnaliseOk        : Boolean;
+  horarioDecisaoOk        : Boolean;
+  horarioOperacaoOk       : Boolean;
+  saidaArmada             : Boolean;
+  forcandoSaida           : Boolean;
+  decisaoTomadaHoje       : Boolean;
+
+  i                       : Integer;
+  ticksAnalise            : Integer;
+  ladoDesejado            : Integer;   // 1 = compra, -1 = venda, 0 = nada
+  ladoPendente            : Integer;
+  ladoSaidaArmada         : Integer;
+  diaControle             : Integer;
+
+  precoAtual              : Real;
+  precoBusca              : Real;
+  precoEntradaArmado      : Real;
+  precoPendente           : Real;
+  precoOrdem              : Real;
+  fechamentoAnterior      : Real;
+  pontosAbertos           : Real;
+
+  qtdBusca                : Real;
+  totalCompraAtual        : Real;
+  totalVendaAtual         : Real;
+  maiorLoteCompraAtual    : Real;
+  maiorLoteVendaAtual     : Real;
+  nivelCompraAtual        : Real;
+  nivelVendaAtual         : Real;
+
+  melhorTotalCompra       : Real;
+  melhorTotalVenda        : Real;
+  melhorLoteCompra        : Real;
+  melhorLoteVenda         : Real;
+  melhorNivelCompra       : Real;
+  melhorNivelVenda        : Real;
+
+  linhaEntradaCompra      : Real;
+  linhaEntradaVenda       : Real;
+  linhaFechamentoAnterior : Real;
+
+  gainAtingido            : Boolean;
+  lossAtingido            : Boolean;
+  zerarPosicaoAgora       : Boolean;
+
+inicio
+
+  precoAtual := Close;
+
+  se (diaControle <> Date) entao
+  inicio
+    diaControle := Date;
+    decisaoTomadaHoje := False;
+    ladoPendente := 0;
+    precoPendente := 0;
+    saidaArmada := False;
+    forcandoSaida := False;
+    ladoSaidaArmada := 0;
+    precoEntradaArmado := 0;
+
+    melhorTotalCompra := 0;
+    melhorTotalVenda := 0;
+    melhorLoteCompra := 0;
+    melhorLoteVenda := 0;
+    melhorNivelCompra := 0;
+    melhorNivelVenda := 0;
+
+    linhaEntradaCompra := 0;
+    linhaEntradaVenda := 0;
+    linhaFechamentoAnterior := 0;
+  fim;
+
+  horarioAnaliseOk := (Time >= HoraInicio) e (Time < HoraDecisao);
+  horarioDecisaoOk := (Time >= HoraDecisao) e (Time < HoraCongelarOrdem);
+  horarioOperacaoOk := (Time < HoraZerar);
+
+  fechamentoAnterior := CloseD(DiasFechamentoReferencia);
+  precoOrdem := fechamentoAnterior;
+  se (MinPriceIncrement > 0) entao
+    precoOrdem := Round(fechamentoAnterior / MinPriceIncrement) * MinPriceIncrement;
+
+  linhaFechamentoAnterior := precoOrdem;
+
+  ticksAnalise := 0;
+  se (MinPriceIncrement > 0) entao
+    ticksAnalise := Round(DistanciaAnalisePontos / MinPriceIncrement);
+
+  gainAtingido := False;
+  lossAtingido := False;
+  zerarPosicaoAgora := False;
+
+  se (not horarioOperacaoOk) entao
+  inicio
+    se HasPendingOrders entao
+      CancelPendingOrders;
+
+    se HasPosition entao
+      ClosePosition;
+
+    saidaArmada := False;
+    forcandoSaida := False;
+    ladoSaidaArmada := 0;
+    ladoPendente := 0;
+    precoPendente := 0;
+    precoEntradaArmado := 0;
+  fim
+  senao
+  inicio
+    totalCompraAtual := 0;
+    totalVendaAtual := 0;
+    maiorLoteCompraAtual := 0;
+    maiorLoteVendaAtual := 0;
+    nivelCompraAtual := 0;
+    nivelVendaAtual := 0;
+
+    se (ticksAnalise > 0) e (fechamentoAnterior > 0) entao
+    inicio
+      Para i := 1 ate ticksAnalise faca
+      inicio
+        precoBusca := fechamentoAnterior - (i * MinPriceIncrement);
+        qtdBusca := VolumeAtPrice(IntervaloVAPMin, 0, TipoVolumeFechamento, True, True, True)|precoBusca|;
+
+        se (qtdBusca >= LoteMinimoAcumulacao) entao
+        inicio
+          totalCompraAtual := totalCompraAtual + qtdBusca;
+
+          se (qtdBusca > maiorLoteCompraAtual) entao
+          inicio
+            maiorLoteCompraAtual := qtdBusca;
+            nivelCompraAtual := precoBusca;
+          fim;
+        fim;
+      fim;
+
+      Para i := 1 ate ticksAnalise faca
+      inicio
+        precoBusca := fechamentoAnterior + (i * MinPriceIncrement);
+        qtdBusca := VolumeAtPrice(IntervaloVAPMin, 0, TipoVolumeFechamento, True, True, True)|precoBusca|;
+
+        se (qtdBusca >= LoteMinimoAcumulacao) entao
+        inicio
+          totalVendaAtual := totalVendaAtual + qtdBusca;
+
+          se (qtdBusca > maiorLoteVendaAtual) entao
+          inicio
+            maiorLoteVendaAtual := qtdBusca;
+            nivelVendaAtual := precoBusca;
+          fim;
+        fim;
+      fim;
+    fim;
+
+    se horarioAnaliseOk entao
+    inicio
+      se (totalCompraAtual > melhorTotalCompra) ou
+         ((totalCompraAtual = melhorTotalCompra) e (maiorLoteCompraAtual > melhorLoteCompra)) entao
+      inicio
+        melhorTotalCompra := totalCompraAtual;
+        melhorLoteCompra := maiorLoteCompraAtual;
+        melhorNivelCompra := nivelCompraAtual;
+      fim;
+
+      se (totalVendaAtual > melhorTotalVenda) ou
+         ((totalVendaAtual = melhorTotalVenda) e (maiorLoteVendaAtual > melhorLoteVenda)) entao
+      inicio
+        melhorTotalVenda := totalVendaAtual;
+        melhorLoteVenda := maiorLoteVendaAtual;
+        melhorNivelVenda := nivelVendaAtual;
+      fim;
+    fim;
+
+    se (melhorNivelCompra > 0) entao
+      linhaEntradaCompra := melhorNivelCompra;
+
+    se (melhorNivelVenda > 0) entao
+      linhaEntradaVenda := melhorNivelVenda;
+
+    ladoDesejado := 0;
+    se (melhorTotalCompra > melhorTotalVenda) entao
+      ladoDesejado := 1;
+
+    se (melhorTotalVenda > melhorTotalCompra) entao
+      ladoDesejado := -1;
+
+    se (melhorTotalVenda = melhorTotalCompra) e (melhorTotalCompra > 0) entao
+    inicio
+      se (melhorLoteCompra > melhorLoteVenda) entao
+        ladoDesejado := 1
+      senao se (melhorLoteVenda > melhorLoteCompra) entao
+        ladoDesejado := -1;
+    fim;
+
+    se IsBought entao
+    inicio
+      ladoPendente := 0;
+      precoPendente := 0;
+
+      se (not saidaArmada) ou (ladoSaidaArmada <> 1) ou
+         (Abs(precoEntradaArmado - BuyPrice) >= MinPriceIncrement) entao
+      inicio
+        saidaArmada := True;
+        ladoSaidaArmada := 1;
+        precoEntradaArmado := BuyPrice;
+        forcandoSaida := False;
+      fim;
+
+      pontosAbertos := precoAtual - BuyPrice;
+      gainAtingido := (pontosAbertos >= AlvoScalp);
+      lossAtingido := (pontosAbertos <= (-StopScalp));
+      zerarPosicaoAgora := forcandoSaida ou gainAtingido ou lossAtingido;
+
+      se zerarPosicaoAgora entao
+      inicio
+        se HasPendingOrders entao
+          CancelPendingOrders;
+
+        SellToCoverAtMarket;
+        forcandoSaida := True;
+      fim;
+    fim
+    senao se IsSold entao
+    inicio
+      ladoPendente := 0;
+      precoPendente := 0;
+
+      se (not saidaArmada) ou (ladoSaidaArmada <> -1) ou
+         (Abs(precoEntradaArmado - SellPrice) >= MinPriceIncrement) entao
+      inicio
+        saidaArmada := True;
+        ladoSaidaArmada := -1;
+        precoEntradaArmado := SellPrice;
+        forcandoSaida := False;
+      fim;
+
+      pontosAbertos := SellPrice - precoAtual;
+      gainAtingido := (pontosAbertos >= AlvoScalp);
+      lossAtingido := (pontosAbertos <= (-StopScalp));
+      zerarPosicaoAgora := forcandoSaida ou gainAtingido ou lossAtingido;
+
+      se zerarPosicaoAgora entao
+      inicio
+        se HasPendingOrders entao
+          CancelPendingOrders;
+
+        BuyToCoverAtMarket;
+        forcandoSaida := True;
+      fim;
+    fim
+    senao
+    inicio
+      saidaArmada := False;
+      forcandoSaida := False;
+      ladoSaidaArmada := 0;
+      precoEntradaArmado := 0;
+
+      se (ladoPendente <> 0) e (not HasPendingOrders) entao
+      inicio
+        ladoPendente := 0;
+        precoPendente := 0;
+      fim;
+
+      se (not decisaoTomadaHoje) e horarioDecisaoOk entao
+      inicio
+        decisaoTomadaHoje := True;
+
+        se HasPendingOrders entao
+        inicio
+          CancelPendingOrders;
+          ladoPendente := 0;
+          precoPendente := 0;
+        fim;
+
+        se (ladoDesejado = 1) e (precoOrdem > 0) entao
+        inicio
+          BuyLimit(precoOrdem);
+          PlotText("ABF", clGreen, 0, 8);
+          ladoPendente := 1;
+          precoPendente := precoOrdem;
+        fim;
+
+        se (ladoDesejado = -1) e (precoOrdem > 0) entao
+        inicio
+          SellShortLimit(precoOrdem);
+          PlotText("AVF", clRed, 2, 8);
+          ladoPendente := -1;
+          precoPendente := precoOrdem;
+        fim;
+      fim;
+    fim;
+  fim;
+
+  Plot(linhaEntradaCompra);
+  Plot2(linhaEntradaVenda);
+  Plot3(linhaFechamentoAnterior);
+
+fim;

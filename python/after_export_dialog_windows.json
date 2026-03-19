@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Barra de Tarefas",
+    "class": "Pane",
+    "ctype": "Pane",
+    "name": "Barra de Tarefas"
+  },
+  {
+    "title": "ProfitUltra - 5.0.3.233 - Teste",
+    "class": "Dialog",
+    "ctype": "Window",
+    "name": "ProfitUltra - 5.0.3.233 - Teste"
+  },
+  {
+    "title": "Codex",
+    "class": "Dialog",
+    "ctype": "Window",
+    "name": "Codex"
+  },
+  {
+    "title": "Profit Robot Hub",
+    "class": "Dialog",
+    "ctype": "Window",
+    "name": "Profit Robot Hub"
+  },
+  {
+    "title": "Windows PowerShell",
+    "class": "Dialog",
+    "ctype": "Window",
+    "name": "Windows PowerShell"
+  },
+  {
+    "title": "Aceite o contrato de licença",
+    "class": "Dialog",
+    "ctype": "Window",
+    "name": "Aceite o contrato de licença"
+  },
+  {
+    "title": "Caixa de entrada (140.999) - xbrunots@gmail.com - Gmail - Comet",
+    "class": "Dialog",
+    "ctype": "Window",
+    "name": "Caixa de entrada (140.999) - xbrunots@gmail.com - Gmail - Comet"
+  },
+  {
+    "title": "Operar Day Trade API",
+    "class": "Dialog",
+    "ctype": "Window",
+    "name": "Operar Day Trade API"
+  },
+  {
+    "title": "S:\\jocksoft\\profit – Explorador de Arquivos",
+    "class": "Dialog",
+    "ctype": "Window",
+    "name": "S:\\jocksoft\\profit – Explorador de Arquivos"
+  },
+  {
+    "title": "* [000213] Hub iniciado. Use Diagnost - Bloco de notas",
+    "class": "Dialog",
+    "ctype": "Window",
+    "name": "* [000213] Hub iniciado. Use Diagnost - Bloco de notas"
+  },
+  {
+    "title": "familia trader - YouTube",
+    "class": "Dialog",
+    "ctype": "Window",
+    "name": "familia trader - YouTube"
+  },
+  {
+    "title": "Notas Autoadesivas",
+    "class": "Dialog",
+    "ctype": "Window",
+    "name": "Notas Autoadesivas"
+  },
+  {
+    "title": "profit — superdom_scalp_ntsl.txt",
+    "class": "Dialog",
+    "ctype": "Window",
+    "name": "profit — superdom_scalp_ntsl.txt"
+  },
+  {
+    "title": "WhatsApp",
+    "class": "Dialog",
+    "ctype": "Window",
+    "name": "WhatsApp"
+  },
+  {
+    "title": "Program Manager",
+    "class": "Pane",
+    "ctype": "Pane",
+    "name": "Program Manager"
+  }
+]

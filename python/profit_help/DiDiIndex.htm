@@ -1,0 +1,55 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Indicador DiDiIndex</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+</head>
+
+<body>
+ <p style="text-align:left"><a href="Intro.htm">Home</a> &gt; Indicador DiDiIndex</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Indicador DiDiIndex</h1>
+<p>O indicador DiDiIndex ou indicador Didi Index, retorna um valor de tipo 
+ <b>Float</b></p>
+, de acordo com as médias e seus tipos de médias. 
+<h3>Sintaxe</h3>
+<p><b>DiDiIndex(Média de Referência, Tipo de média de referência,Média1, 
+ Tipo de Média1, Media2, Tipo Média2)|Linha Desejada|.</b></p>
+<h3>Parâmetros</h3>
+<ul>
+	<li><p><b>Média de Referência:</b> Parâmetro para o período utilizado 
+	 no cálculo da média de referência do indicador;</p></li>
+	<li><p><b>Tipo de Média de Referência:</b> Determina o tipo da média 
+	 utilizada, onde &quot;<b>0</b>&quot; é <b>Aritmética</b>, &quot;<b>1</b>&quot; 
+	 é <b>Exponencial</b>, &quot;<b>2</b>&quot; é <b>Welles Wilder</b> 
+	 e &quot;<b>3</b>&quot; é <b>Ponderada</b>; </p></li>
+	<li><p><b>Média 1:</b> Parâmetro para o período utilizado no cálculo 
+	 da Média 1;</p></li>
+	<li><p><b>Tipo de Média 1:</b> Determina o tipo da média utilizada, 
+	 onde &quot;<b>0</b>&quot; é <b>Aritmética</b>, &quot;<b>1</b>&quot; 
+	 é <b>Exponencial</b>, &quot;<b>2</b>&quot; é <b>Welles Wilder</b> 
+	 e &quot;<b>3</b>&quot; é <b>Ponderada</b>; </p></li>
+	<li><p><b>Média 2:</b> Parâmetro para o período utilizado no cálculo 
+	 da Média 2;</p></li>
+	<li><p><b>Tipo de Média 2:</b> Determina o tipo da média utilizada, 
+	 onde &quot;<b>0</b>&quot; é <b>Aritmética</b>, &quot;<b>1</b>&quot; 
+	 é <b>Exponencial</b>, &quot;<b>2</b>&quot; é <b>Welles Wilder</b> 
+	 e &quot;<b>3</b>&quot; é <b>Ponderada</b>; </p></li>
+	<li><p><b>Linha:</b> Determina qual linha se deseja o valor, onde se 
+	 o valor for &quot;<b>0</b>&quot; irá utilizar o valor de <b>Linha 
+	 2</b>, e se o valor for &quot;<b>1</b>&quot; irá retornar o valor 
+	 de <b>Linha</b>.</p></li>
+</ul>
+<h3>Exemplo</h3>
+<p>A variável fdIndex do tipo <b>Float</b> irá receber o valor do indicador 
+ <b>DiDiIndex</b> de média de referência de &quot;<b>8</b>&quot; do tipo 
+ <b>Aritmética</b>, média1 de período <b>3</b> do tipo <b>Exponencial</b>, 
+ a média2 de <b>&quot;20</b>&quot; do tipo <b>Welles Wilder</b> e receberá 
+ o valor da <b>Linha2</b>. </p>
+<p><b>fdIndex := DiDiIndex(8,0,3, 1, 20, 2)|0|.</b></p>
+</body>
+</html>

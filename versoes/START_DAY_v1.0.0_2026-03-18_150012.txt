@@ -1,0 +1,88 @@
+// ============================================================
+// START DAY
+// ------------------------------------------------------------
+// VERSAO DO DOCUMENTO: 1.0.0
+// ULTIMA ALTERACAO: 2026-03-18 14:58:35 -03:00
+// ------------------------------------------------------------
+// LOGICA SOBERANA:
+// 1. Compara o fechamento/preco atual do ativo do grafico com um
+//    ativo auxiliar declarado em multi-asset.
+// 2. Entre 08:56 e 09:00:
+//    - compra se o fechamento do ativo auxiliar estiver maior
+//      que o fechamento do ativo do grafico
+//    - vende se o fechamento do ativo auxiliar estiver menor
+//      que o fechamento do ativo do grafico
+// 3. Faz apenas uma entrada por dia.
+// 4. Zera e cancela pendencias no fim do dia.
+//
+// OBSERVACAO IMPORTANTE:
+// O multi-asset da NTSL foi implementado via const Asset("INDJ26", feedBMF),
+// conforme o manual oficial. Se quiser trocar o ativo de comparacao,
+// ajuste a linha const abaixo.
+// ============================================================
+
+const
+  ATIVO_REFERENCIA = Asset("INDJ26", feedBMF);
+
+input
+  TickerReferenciaInfo("INDJ26");   // informativo: ajuste tambem na linha const
+  HoraInicioLeilao(856);
+  HoraFimLeilao(900);
+  HoraZeragem(1745);
+
+var
+  horarioLeilao         : Boolean;
+  entradaFeitaHoje      : Boolean;
+  diaControle           : Integer;
+  precoAtual            : Real;
+  precoReferencia       : Real;
+  sinalCompra           : Boolean;
+  sinalVenda            : Boolean;
+
+inicio
+
+  se (diaControle <> Date) entao
+  inicio
+    diaControle := Date;
+    entradaFeitaHoje := False;
+  fim;
+
+  precoAtual := Close;
+  precoReferencia := ATIVO_REFERENCIA.close;
+  horarioLeilao := (Time >= HoraInicioLeilao) e (Time < HoraFimLeilao);
+  sinalCompra := precoReferencia > precoAtual;
+  sinalVenda := precoReferencia < precoAtual;
+
+  se (Time >= HoraZeragem) entao
+  inicio
+    se HasPendingOrders entao
+      CancelPendingOrders;
+
+    se HasPosition entao
+      ClosePosition;
+  fim
+  senao
+  inicio
+    se horarioLeilao e (not entradaFeitaHoje) e (not HasPosition) e (not HasPendingOrders) entao
+    inicio
+      se sinalCompra e (not sinalVenda) entao
+      inicio
+        BuyAtMarket;
+        entradaFeitaHoje := True;
+        PlotText("SD-C", clLime, 0, 8);
+        PaintBar(clLime);
+      fim
+      senao se sinalVenda e (not sinalCompra) entao
+      inicio
+        SellShortAtMarket;
+        entradaFeitaHoje := True;
+        PlotText("SD-V", clRed, 2, 8);
+        PaintBar(clRed);
+      fim;
+    fim;
+  fim;
+
+  Plot(precoReferencia);
+  Plot2(precoAtual);
+
+fim;

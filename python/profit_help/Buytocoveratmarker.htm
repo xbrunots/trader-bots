@@ -1,0 +1,27 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Função Buytocoveratmarker</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+</head>
+
+<body>
+ <p style="text-align:left"><a href="Intro.htm">Home</a> &gt; Função Buytocoveratmarker</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Função BuyToCoverAtMarket</h1>
+<p>A função BuyToCoverAtMarket tem como funcionalidade realizar o envio 
+ de ordem de compra à mercado caso exista uma posição de Venda no determinado 
+ ativo.</p>
+<h3>Sintaxe</h3>
+<p><b>BuyToCoverAtMarket</b></p>
+<h3>Exemplo</h3>
+<p>No exemplo abaixo, caso a mínima atual seja menor que a mínima anterior 
+ e exista uma posição de Venda, irá enviar uma ordem a mercado utilizando 
+ a função BuyToCoverAtMarket para fechar a operação.</p>
+<p><b>if(Low &gt; Low[1] and Issold) then BuyToCoverAtMarket;</b></p>
+</body>
+</html>

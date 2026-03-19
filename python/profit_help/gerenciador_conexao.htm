@@ -1,0 +1,46 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Gerenciador de Conexão e Consistência</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+<style title="hcp" type="text/css">
+<!--
+span.hcp1 { color:#000000; }
+-->
+</style>
+</head>
+
+<body>
+ <p style="text-align:left"> <a href="Intro.htm">Home</a> &gt; <a href="Alarmes_Precos.htm">Tutoriais</a> &gt; <a href="acesso_periodicidade.htm">Base de Dados e Atualização</a> &gt; Gerenciador de Conexão e Consistência</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Gerenciador de Conexão e Consistência</h1>
+<p>A tecnologia de gerenciamento de conexão e consistência de dados do 
+ ProfitChart opera de maneira “silenciosa”, uma vez que não exige interação 
+ do usuário.</p>
+<p>O sistema monitora o recebimento do sinal e caso, por uma razão qualquer, 
+ a conexão se perca, o ProfitChart automaticamente inicia o processo de 
+ reestabelecimento. Na maioria da vezes, você nem mesmo irá perceber que 
+ a conexão foi temporariamente perdida, pois tudo estará rapidamente restaurado 
+ à condição de funcionamento normal.</p>
+<p>Como pode ser observado na figura abaixo, o ProfitChart possui um indicativo 
+ luminoso na parte inferior direita na barra de status. Esse sinal possui 
+ três estados possíveis:</p>
+<ul style="list-style: disc;">
+	<li class="p"><p><span class="hcp1">Verde</span>: Sinal 
+	 de cotações estável e funcionando normalmente.</p></li>
+	<li class="p"><p><span class="hcp1">Amarelo</span>: ProfitChart 
+	 está conectando-se aos servidores de dados.</p></li>
+	<li class="p"><p>Vermelho: O sinal não está sendo recebido.</p></li>
+</ul>
+<p>A tecnologia de consistência dos dados garante que você não perderá 
+ a ocorrência de nenhum negócio. Ao perceber a falta de uma cotação o ProfitChart 
+ buscará nos servidores os dados necessários e irá recompor todos os gráficos.</p>
+<p style="text-align: center;"><img src="images/conexao.PNG" alt="" style="border: none;" border="0"></p>
+<p>Sobre a base de dados, o ProfitChart permite que você acesse todos os 
+ gráficos dos ativos também offline (totalmente desconectado da web).</p>
+</body>
+</html>

@@ -1,0 +1,1307 @@
+<html>
+<!-- Sitemap 1.0 -->
+<object type="text/site properties">
+  <param name="SiteType" value="toc">
+  <param name="Image Width" value="16">
+  <param name="Window Styles" value="0x800000">
+  <param name="ExWindow Styles" value="0x100">
+</object>
+<ul>
+  <li><object type="text/sitemap">
+    <param name="Name" value="Introdução">
+    <param name="Local" value="Intro.htm">
+    <param name="ImageNumber" value="11">
+  </object>
+  <li><object type="text/sitemap">
+    <param name="Name" value="Breve Descrição Técnica">
+    <param name="Local" value="breve.htm">
+    <param name="ImageNumber" value="11">
+  </object>
+  <li><object type="text/sitemap">
+    <param name="Name" value="Rápido Tour Pelas Funcionalidades">
+    <param name="Local" value="breve_func.htm">
+    <param name="ImageNumber" value="12">
+  </object>
+  <li><object type="text/sitemap">
+    <param name="Name" value="Instalação e Ativação">
+    <param name="Local" value="instalacao_ativacao.htm">
+    <param name="ImageNumber" value="11">
+  </object>
+  <li><object type="text/sitemap">
+    <param name="Name" value="Tutoriais">
+  </object>
+  <ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Alarmes">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Gerenciador de Alarmes">
+        <param name="Local" value="Alarmes_Precos.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Alarme de Preço">
+        <param name="Local" value="Alarme_de_Preco.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Alarme Estratégias">
+        <param name="Local" value="Alarme_Estrategias.htm">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Atalhos">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Gerenciador de Atalhos">
+        <param name="Local" value="Gerenciador_de_Atalhos.htm">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Atualização Automática do Software">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Atualização Automática">
+        <param name="Local" value="atualizacao_automatica.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Base de Dados e Atualização">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Acesso a Qualquer Periodicidade">
+        <param name="Local" value="acesso_periodicidade.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Ajustes para Proventos">
+        <param name="Local" value="ajustes_proventos.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Atualização Automática das Cotações">
+        <param name="Local" value="atualizacao_cotacoes.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Base de dados Indexada">
+        <param name="Local" value="base_indexada.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Escolhendo Quais Ativos Acompanhar">
+        <param name="Local" value="escolhendo_acompanhar.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Gerenciador de Conexão e Consistência">
+        <param name="Local" value="gerenciador_conexao.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Servidor DDE">
+        <param name="Local" value="servidor_dde.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Configurações Gerais">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Guia Aparência">
+        <param name="Local" value="guia_aparencia.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Guia Cores">
+        <param name="Local" value="guia_cores.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Guia Fibonacci">
+        <param name="Local" value="guia_fibonacci.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Guia Geral">
+        <param name="Local" value="guia_geral.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Guia Gráfico">
+        <param name="Local" value="Guia_Gr&aacute;fico.htm">
+        <param name="ImageNumber" value="9">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Guia Indicadores e Outros Indicadores">
+        <param name="Local" value="guia_indicadores.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Guia Internet">
+        <param name="Local" value="guia_internet.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Guia Sons">
+        <param name="Local" value="guia_sons.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Janela de Configurações">
+        <param name="Local" value="janela_opcoes.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Seviço DDE">
+        <param name="Local" value="Sevi&ccedil;o_DDE.htm">
+        <param name="ImageNumber" value="9">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Diário de Trades">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Diário de Trades">
+        <param name="Local" value="diario_trades.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Estudos Técnicos">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Escolhendo e Manipulando Estudos">
+        <param name="Local" value="escolhendo_estudos.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Estudos Técnicos">
+        <param name="Local" value="estudos_tecnicos.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Facilidade e Precisão com Magnético">
+        <param name="Local" value="magnetico.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Lista de Estudos">
+      </object>
+      <ul>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Andrew's Pitchfork">
+          <param name="Local" value="andrews_pitchfork.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Arcos de Fibonacci">
+          <param name="Local" value="arcos_fibonacci.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Canal">
+          <param name="Local" value="canal.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Canal de Desvio Padrão">
+          <param name="Local" value="Canal_de_Desvio_Padr&atilde;o.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Ciclos">
+          <param name="Local" value="ciclos.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Dias de Gann">
+          <param name="Local" value="Dias_de_Gann.htm">
+          <param name="ImageNumber" value="9">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Elipse">
+          <param name="Local" value="elipse.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Estudo Mão">
+          <param name="Local" value="Estudo_Mao.htm">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Fibonacci Fan">
+          <param name="Local" value="fibonacci_fan.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Gann Fan">
+          <param name="Local" value="gann_fan.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Linha">
+          <param name="Local" value="linha.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Linha Vertical">
+          <param name="Local" value="linha_vertical.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Linhas Automáticas de Resistência e Suporte">
+          <param name="Local" value="resistencia_suporte_automaticas.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Linhas Gêmeas">
+          <param name="Local" value="Linhas_G&ecirc;meas.htm">
+          <param name="ImageNumber" value="9">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Linha Zero">
+          <param name="Local" value="Linha_Zero.htm">
+          <param name="ImageNumber" value="9">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Preço/Retração de Fibonacci">
+          <param name="Local" value="preco_fibonacci.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Projeção de Fibonacci (Pivot)">
+          <param name="Local" value="projecao_fibonacci.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Regressão Linear">
+          <param name="Local" value="regressao_linear.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Resistência de Velocidade">
+          <param name="Local" value="resistencia_velocidade.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Resistência/Suporte">
+          <param name="Local" value="resistencia_suporte.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Retângulo">
+          <param name="Local" value="retangulo.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Sequência de Fibonacci">
+          <param name="Local" value="sequencia_fibonacci.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Setas de Sinalização">
+          <param name="Local" value="setas_sinalizacao.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Tempo de Fibonacci">
+          <param name="Local" value="tempo_fibonacci.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Triângulo">
+          <param name="Local" value="triangulo.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Texto">
+          <param name="Local" value="texto.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        </ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Propriedades dos Estudos">
+      </object>
+      <ul>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Estudos e suas Propriedades">
+          <param name="Local" value="estudos_propriedades.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Propriedade da Extensão">
+          <param name="Local" value="propriedade_extensao.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Propriedade da Posição">
+          <param name="Local" value="propriedade_posicao.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        <li><object type="text/sitemap">
+          <param name="Name" value="Propriedade da Visibilidade">
+          <param name="Local" value="propriedade_visibilidade.htm">
+          <param name="ImageNumber" value="11">
+        </object>
+        </ul>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Grade de Cotações">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Criando Carteiras e Personalizando a Grade de Cotações">
+        <param name="Local" value="favoritos_grade.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Grade de Cotações">
+        <param name="Local" value="grade_cotacoes.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Indicadores na Grade de Cotações">
+        <param name="Local" value="Indicadores_Grade.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Inserir Múltiplos Ativos">
+        <param name="Local" value="inserir_ativos.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Customização DDE">
+        <param name="Local" value="Customiza&ccedil;&atilde;o_DDE.htm">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Indicadores">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Indicadores">
+        <param name="Local" value="indicadores.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Livro de Ofertas">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Funcionalidades do Livro de Ofertas">
+        <param name="Local" value="funcionalidades_do_livro_de_ofertas.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Livro de Preço e Livro de Ofertas">
+        <param name="Local" value="Livro_de_Pre&ccedil;o_e_Livro_de_Ofertas.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Matriz de Ordens (Tecnologia Netrix)">
+        <param name="Local" value="netrix.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Livro de Profundidade">
+        <param name="Local" value="Livro_de_Profundidade.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Pressão de compra e venda">
+        <param name="Local" value="Press&atilde;o_de_compra_e_venda.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Livro Visual">
+        <param name="Local" value="Livro_Grafico.htm">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Notícias">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Criando Filtros e Alarmes de Notícias">
+        <param name="Local" value="criando_filtros_noticias.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Módulo de Notícias">
+        <param name="Local" value="modulo_noticias.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Pesquisando Notícias">
+        <param name="Local" value="pesquisando_noticias.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Ranking de Corretoras">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Ranking de Corretoras">
+        <param name="Local" value="Ranking.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Players">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Players">
+        <param name="Local" value="Players.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Volume at Price">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Volume at Price">
+        <param name="Local" value="Volume_at_Price.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Tipos de dados">
+        <param name="Local" value="VaP_Volume_Quantidade.htm">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Cotação Rápida">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Cotação Rápida">
+        <param name="Local" value="Cota&ccedil;&atilde;o_R&aacute;pida.htm">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Times &amp; Trades">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Ferramenta Times&amp;Trades">
+        <param name="Local" value="times_trades.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Pressão Times and Trades">
+        <param name="Local" value="Press&atilde;o_Times_and_Trades.htm">
+      </object>
+      </ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Utilizando os Recursos Básicos">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Janela de Gráficos">
+        <param name="Local" value="janela_graficos.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Janela Livre">
+        <param name="Local" value="Janela_Livre.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Analisando os Elementos de uma Janela">
+        <param name="Local" value="analisando_Janela.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="A Escala de Preços">
+        <param name="Local" value="escala_precos.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="A Escala de Tempo">
+        <param name="Local" value="escala_tempo.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="A Área do Gráfico">
+        <param name="Local" value="area_grafico.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Acessando as Propriedades de um Elemento Gráfico">
+        <param name="Local" value="acessando_propriedades.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="O Gráfico dos Preços">
+        <param name="Local" value="grafico_precos.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Mudando o Ativo do Gráfico">
+        <param name="Local" value="mudando_ativo.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Utilizando Zoom">
+        <param name="Local" value="utilizando_zoom.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Leiautes">
+        <param name="Local" value="leiautes.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Desktops">
+        <param name="Local" value="desktops.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Mudança do Tempo do Gráfico">
+        <param name="Local" value="mudanca_tempo.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Atalho para os Ativos e para Diferentes Periodicidades via Teclado">
+        <param name="Local" value="atalho_periodicidades.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Ferramenta de Destaque (&quot;Efeito Luminoso&quot;)">
+        <param name="Local" value="ferramenta_destaque.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Cursores">
+        <param name="Local" value="cursores.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Ferramenta de Seleção de Datas">
+        <param name="Local" value="ferramenta_datas.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Ferramenta de Medição">
+        <param name="Local" value="Ferramenta_de_Medicao.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Agrupamentos de Janelas">
+        <param name="Local" value="agrupamentos_janelas.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      </ul>
+    </ul>
+  <li><object type="text/sitemap">
+    <param name="Name" value="Guia de Menus">
+  </object>
+  <ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Menu Arquivo">
+      <param name="Local" value="menu_arquivo.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Menu Editar">
+      <param name="Local" value="menu_editar.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Menu Exibir">
+      <param name="Local" value="menu_exibir.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Menu Inserir">
+      <param name="Local" value="menu_inserir.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Menu Ferramentas">
+      <param name="Local" value="menu_ferramentas.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Menu Desktop">
+      <param name="Local" value="menu_desktop.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Menu Janela">
+      <param name="Local" value="menu_janela.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Menu Ajuda">
+      <param name="Local" value="menu_ajuda.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    </ul>
+  <li><object type="text/sitemap">
+    <param name="Name" value="Análise Técnica">
+  </object>
+  <ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Análise Técnica">
+      <param name="Local" value="analise_tecnica.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Canais">
+      <param name="Local" value="at_canais.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Construção dos Gráficos">
+      <param name="Local" value="construcao_graficos.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Detector de Níveis">
+      <param name="Local" value="Detector_de_N&iacute;veis.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Linhas de Suporte e Resistência">
+      <param name="Local" value="linhas_suporte_resistencia.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Linhas de Tendência">
+      <param name="Local" value="linhas_tendencia.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Técnicas de Fibonacci">
+      <param name="Local" value="tecnicas_fibonacci.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Triângulos">
+      <param name="Local" value="at_triangulos.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Relógio de Candle">
+      <param name="Local" value="Rel&oacute;gio_de_Candle.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Indicadores">
+    </object>
+    <ul>
+      <li><object type="text/sitemap">
+        <param name="Name" value="2MV Power">
+        <param name="Local" value="2MV_Power.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Acumulação/Distribuição">
+        <param name="Local" value="acumulacao_distribuicao.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Acumulação/Distribuição de William">
+        <param name="Local" value="Acumula&ccedil;&atilde;o_Distribui&ccedil;&atilde;o_de_William.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="ADX">
+        <param name="Local" value="Indicador_ADX.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Ajuste">
+        <param name="Local" value="Ajuste.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Arms Ease of Movement">
+        <param name="Local" value="arms_movement.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Aroon Linha">
+        <param name="Local" value="Aroon_Linha.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Aroon Oscilador">
+        <param name="Local" value="Aroon_Oscilador.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Balança de Poder">
+        <param name="Local" value="balanca_poder.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Bandas de Bollinger">
+        <param name="Local" value="bandas_bollinger.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Bear Power">
+        <param name="Local" value="bear_power.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Bollinger b%">
+        <param name="Local" value="Bollinger_b.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Bollinger Band Width">
+        <param name="Local" value="Bollinger_Band_Width.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Bull Power">
+        <param name="Local" value="bull_power.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Canal Donchian">
+        <param name="Local" value="Canal_Donchian.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="CandleCode">
+        <param name="Local" value="CandleCode.htm">
+        <param name="ImageNumber" value="9">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="CCI">
+        <param name="Local" value="cci.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Chaikin Money Flow">
+        <param name="Local" value="chaikin_money_flow.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Comparação">
+        <param name="Local" value="Compara&ccedil;&atilde;o.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Contratos em Aberto">
+        <param name="Local" value="Contratos_em_Aberto.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Darvas Box">
+        <param name="Local" value="Darvas_Box.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Desvio Padrão">
+        <param name="Local" value="desvio_padrao.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Detector de Topos e Fundos">
+        <param name="Local" value="Detector_de_Topos_e_Fundos.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="DI+/DI-/ADX">
+        <param name="Local" value="di_di_adx.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Didi Index">
+        <param name="Local" value="Didi_Index.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Envelopes">
+        <param name="Local" value="envelopes.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Estocástico">
+        <param name="Local" value="estocastico.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Force Index">
+        <param name="Local" value="force_index.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Frasson ATR">
+        <param name="Local" value="Frasson_ATR.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Frasson VH">
+        <param name="Local" value="Frasson_VH.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Fura-Chão">
+        <param name="Local" value="Fura-Ch&atilde;o.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Fura-Teto">
+        <param name="Local" value="Fura-Teto.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Heikin Ashi">
+        <param name="Local" value="Heikin_Ashi.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Highest">
+        <param name="Local" value="HIGHEST.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="HiLo Activator">
+        <param name="Local" value="HiLoActivator.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Ichimoku Cloud">
+        <param name="Local" value="Ichimoku_Cloud.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="IFR">
+        <param name="Local" value="ifr.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="IFR Estocástico">
+        <param name="Local" value="IFR_Estoc&aacute;stico.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Keltner Channels">
+        <param name="Local" value="Kaltner_Channels.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Klinger Volume Oscillator (KVO)">
+        <param name="Local" value="KVO.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Linha de avanço e declínio">
+        <param name="Local" value="Linha_de_avan&ccedil;o_e_declinio.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Lowest">
+        <param name="Local" value="LOWEST.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="MACD Histograma">
+        <param name="Local" value="macd_histograma.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="MACD Linha">
+        <param name="Local" value="macd_linha.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Market Facilitation Index">
+        <param name="Local" value="Market_Facilitation_Index.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Média Móvel Tillson T3">
+        <param name="Local" value="M&eacute;dia_M&oacute;vel_Tilson_T3.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Médias Móveis">
+        <param name="Local" value="medias_moveis.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Momento Estocástico">
+        <param name="Local" value="Momento_Estoc&aacute;stico.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Momentum">
+        <param name="Local" value="momentum.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Money Flow">
+        <param name="Local" value="money_flow.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Movimento Direcional DI+ DI-">
+        <param name="Local" value="di.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Movimento Direcional DX/ADX">
+        <param name="Local" value="adx.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Negócios">
+        <param name="Local" value="Neg&oacute;cios.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Nelogica Bottom Finder">
+        <param name="Local" value="Nelogica_Bottom_Finder.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Nelogica Pullback Finder">
+        <param name="Local" value="Nelogica_Pullback_Finder.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="OBV">
+        <param name="Local" value="obv.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="On-Balance True Range">
+        <param name="Local" value="On-Balance_True_Range.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Oscilador Aroon">
+        <param name="Local" value="Oscilador_Aroon.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Oscilador Chaikin">
+        <param name="Local" value="oscilador_chaikin.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Oscilador de Preços">
+        <param name="Local" value="oscilador_precos.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Pivot">
+        <param name="Local" value="indicador_pivot.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Preço">
+        <param name="Local" value="preco.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Prior Cote">
+        <param name="Local" value="Prior_Cote.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Rafi">
+        <param name="Local" value="Indicador_Rafi.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Ravi">
+        <param name="Local" value="Ravi.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="ROC">
+        <param name="Local" value="roc.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="SAR Parabólico">
+        <param name="Local" value="sar_parabolico.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Spread">
+        <param name="Local" value="Spread.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Stop ATR">
+        <param name="Local" value="Stop_ATR.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Stop SafeZone Downtrend">
+        <param name="Local" value="Stop_SafeZone_Downtrend.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Stop SafeZone Uptrend">
+        <param name="Local" value="Stop_SafeZone_Uptrend.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Tendência Preço/Volume">
+        <param name="Local" value="Tend&ecirc;ncia_Pre&ccedil;o_Volume.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Trix">
+        <param name="Local" value="trix.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="TrixM">
+        <param name="Local" value="trixm.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="True Range">
+        <param name="Local" value="true_range.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Volatilidade Historica">
+        <param name="Local" value="Volatilidade_Historica.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Volatilidade Implícita">
+        <param name="Local" value="Volatilidade_Impl&iacute;cita.htm">
+        <param name="ImageNumber" value="9">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Volume Financeiro">
+        <param name="Local" value="volume_financeiro.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Volume Financeiro Com Cor">
+        <param name="Local" value="Volume_Financeiro_Com_Cor.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Volume por Quantidade de Títulos">
+        <param name="Local" value="volume_quantidade.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Volume Profile">
+        <param name="Local" value="Volume_Profile.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="VSS">
+        <param name="Local" value="VSS.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="VVI">
+        <param name="Local" value="VVI.htm">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="VWAP">
+        <param name="Local" value="VWAP.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      <li><object type="text/sitemap">
+        <param name="Name" value="Williams %R">
+        <param name="Local" value="williams.htm">
+        <param name="ImageNumber" value="11">
+      </object>
+      </ul>
+    </ul>
+  <li><object type="text/sitemap">
+    <param name="Name" value="Guia Roteamento">
+  </object>
+  <ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Introdução">
+      <param name="Local" value="Introdu&ccedil;&atilde;o.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Boleta de compra">
+      <param name="Local" value="Boleta_de_Compra.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Boleta de venda">
+      <param name="Local" value="Boleta_de_Venda.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Boleta Day Trade">
+      <param name="Local" value="boletadaytrade.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Cesta de Ordens">
+      <param name="Local" value="Cesta_de_Ordens.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="SuperDom">
+      <param name="Local" value="SuperDom.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="PriceTrader">
+      <param name="Local" value="PriceTrader.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Chart Trading">
+      <param name="Local" value="Chart_Trading.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Lista de ordens">
+      <param name="Local" value="Lista_de_ordens.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Posição">
+      <param name="Local" value="Posicao.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Relatório de Performance">
+      <param name="Local" value="Est_Operacionais.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Mudar Senha">
+      <param name="Local" value="Mudar_Senha.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Ferramentas Auxiliares de Roteamento.">
+      <param name="Local" value="Ferramentas_Auxiliares_Roteamento..htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Visual Trading">
+      <param name="Local" value="Visual_Trading.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Gerar nova senha">
+      <param name="Local" value="gerar_nova_senha.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Ferramentas de operação via Livro de Ofertas">
+      <param name="Local" value="Ferramentas_de_opera&ccedil;&atilde;o_via_Livro_de_Ofertas.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Visualização de ordens no Livro de Ofertas">
+      <param name="Local" value="Visualiza&ccedil;&atilde;o_de_ordens_no_Livro_de_Ofertas.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Visualização de ordens no Times &amp; Trades">
+      <param name="Local" value="Visualização_de_ordens_no_Times_&amp;_Trades.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Configurações do Roteamento">
+      <param name="Local" value="Configura&ccedil;&otilde;es_do_Roteamento.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Ordens OCO">
+      <param name="Local" value="Stop_Gain_Loss.htm">
+    </object>
+    </ul>
+  <li><object type="text/sitemap">
+    <param name="Name" value="Registrando o ProfitChart">
+  </object>
+  <ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Registrando o ProfitChart">
+      <param name="Local" value="registrando.htm">
+      <param name="ImageNumber" value="12">
+    </object>
+    </ul>
+  <li><object type="text/sitemap">
+    <param name="Name" value="Módulo de Estratégias">
+  </object>
+  <ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Introdução">
+      <param name="Local" value="Introdu&ccedil;&atilde;o_Estrategia.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Estrutura de uma Estratégia">
+      <param name="Local" value="Estrutura_de_uma_Estrat&eacute;gia.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Fluxo de Execução de uma Estratégia">
+      <param name="Local" value="Fluxo_de_Execucao_de_uma_Estrategia.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Variáveis e séries de dados">
+      <param name="Local" value="Vari&aacute;veis_e_s&eacute;ries_de_dados.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Controle de Fluxo">
+      <param name="Local" value="Controle_de_Fluxo.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Operadores">
+      <param name="Local" value="Operadores.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Funções">
+      <param name="Local" value="Funcoes.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Funções de biblioteca">
+      <param name="Local" value="Funcoes_de_biblioteca.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Lista de Funções">
+      <param name="Local" value="lista_de_funcoes.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Back-Testing">
+      <param name="Local" value="Backtesting.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Abrir Estratégias">
+      <param name="Local" value="Abrir_Estrategia.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Gerenciador de Estratégias">
+      <param name="Local" value="Gerenciador_de_Estrategias.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Exportar/Importar Estratégia">
+      <param name="Local" value="Exportar_estrategia.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Criar Regra de Coloração">
+      <param name="Local" value="Criar_Regra.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Criar Regra de Alarme">
+      <param name="Local" value="Regra_Alarme.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Criar Regra de Execução">
+      <param name="Local" value="Criar_Regra_de_Execucao.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Screening">
+      <param name="Local" value="Grade_Filtro.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Inserir Regra de Coloração">
+      <param name="Local" value="Inserir_Regra.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Condições de Coloração">
+      <param name="Local" value="Condicoes_coloracao.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Editor de Estratégias">
+      <param name="Local" value="Editor_Estrategias.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Propriedades do Editor de Estratégias">
+      <param name="Local" value="propriedades_editor.htm">
+    </object>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Nova Estratégia">
+      <param name="Local" value="nova_estrategia.htm">
+    </object>
+    </ul>
+  <li><object type="text/sitemap">
+    <param name="Name" value="Sobre a Nelogica">
+  </object>
+  <ul>
+    <li><object type="text/sitemap">
+      <param name="Name" value="Nelogica">
+      <param name="Local" value="nelogica.htm">
+      <param name="ImageNumber" value="11">
+    </object>
+    </ul>
+</ul>
+</html>

@@ -1,0 +1,32 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 10">
+<title>Função Sellshortstop</title>
+<link rel="StyleSheet" href="nelogica.css" type="text/css">
+</head>
+
+<body>
+ <p style="text-align:left"><a href="Intro.htm">Home</a> &gt; Função Sellshortstop</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>Função SellShortStop</h1>
+<p>A função SellShortStop tem como funcionalidade enviar uma ordem do tipo 
+ Stop como utilizada na <a href="Boleta_de_Venda.htm">Boleta Stop</a> para 
+ abrir a posição de venda no determinado ativo.</p>
+<h3>Sintaxe</h3>
+<p><b>SellShortStop(Stop, Limite)</b></p>
+<h3>Parâmetros</h3>
+<ul>
+	<li><p><b>Stop:</b> Valor do tipo Float que será o limite da ordem;</p></li>
+	<li><p><b>Limite:</b> Valor do tipo float que será o gatilho do preço 
+	 aceitado para execução.</p></li>
+</ul>
+<h3>Exemplos</h3>
+<p>No exemplo, caso a máxima atual for maior do que anterior , será realizado 
+ uma simulação de ordem Stop utilizando a função SellShortStop.</p>
+<p><b>if(High &gt; High[1]) then SellShortStop(9.98, 10.00);</b></p>
+</body>
+</html>
